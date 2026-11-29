@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pine Script Trading Alerts: Complete 2026 Guide","datePublished":"2026-05-09","dateModified":"2026-11-27","author":{"@type":"Organization","name":"Gold Scalpers","url":"https://goldscalpers.com/"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"image":"https://goldscalpers.com/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/pine-script-trading-alerts-guide"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Pine Script?","acceptedAnswer":{"@type":"Answer","text":"Pine Script is TradingView's proprietary scripting language used to create custom indicators, strategies, and alerts. It runs server-side on TradingView's infrastructure and supports real-time market data, technical analysis functions, and webhook integrations."}},{"@type":"Question","name":"What is the difference between alert() and alertcondition()?","acceptedAnswer":{"@type":"Answer","text":"alert() is a Pine Script v4+ function that fires alerts dynamically with custom messages built from real-time variables. alertcondition() is the legacy method using static text strings. Use alert() for dynamic content, alertcondition() for simple boolean triggers."}},{"@type":"Question","name":"Do Pine Script alerts work with free TradingView?","acceptedAnswer":{"@type":"Answer","text":"Free TradingView accounts can use Pine Script alerts but only one active alert at a time and no webhook URLs. Webhook delivery to Telegram, Discord, or trade automation services requires TradingView Pro+ at $30 per month or higher."}},{"@type":"Question","name":"Can Pine Script execute trades automatically?","acceptedAnswer":{"@type":"Answer","text":"Pine Script cannot execute trades directly. It can output webhook JSON that relay services like PineConnector or TradersPost convert into broker orders via API."}},{"@type":"Question","name":"How do I prevent repainting alerts?","acceptedAnswer":{"@type":"Answer","text":"Use alert.freq_once_per_bar_close instead of alert.freq_once_per_bar. Wrap logic in barstate.isconfirmed checks. Avoid lookahead.on parameter in security() calls. Test by comparing bar history vs real-time behavior."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Pine Script?","acceptedAnswer":{"@type":"Answer","text":"Pine Script is TradingView's proprietary scripting language used to create custom indicators, strategies, and alerts. It runs server-side on TradingView's infrastructure and supports real-time market data, technical analysis functions, and webhook integrations."}},{"@type":"Question","name":"What is the difference between alert() and alertcondition()?","acceptedAnswer":{"@type":"Answer","text":"alert() is a Pine Script v4+ function that fires alerts dynamically with custom messages built from real-time variables. alertcondition() is the legacy method using static text strings. Use alert() for dynamic content, alertcondition() for simple boolean triggers."}},{"@type":"Question","name":"Do Pine Script alerts work with free TradingView?","acceptedAnswer":{"@type":"Answer","text":"Free TradingView accounts can use Pine Script alerts but only one active alert at a time and no webhook URLs. Webhook delivery to Telegram, Discord, or trade automation services requires a paid TradingView plan (Essential or higher) with two-factor authentication turned on."}},{"@type":"Question","name":"Can Pine Script execute trades automatically?","acceptedAnswer":{"@type":"Answer","text":"Pine Script cannot execute trades directly. It can output webhook JSON that relay services like PineConnector or TradersPost convert into broker orders via API."}},{"@type":"Question","name":"How do I prevent repainting alerts?","acceptedAnswer":{"@type":"Answer","text":"Use alert.freq_once_per_bar_close instead of alert.freq_once_per_bar. Wrap logic in barstate.isconfirmed checks. Avoid lookahead.on parameter in security() calls. Test by comparing bar history vs real-time behavior."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"Pine Script Trading Alerts Guide","item":"https://goldscalpers.com/blog/pine-script-trading-alerts-guide"}]}</script>
   <meta name="google-adsense-account" content="ca-pub-9114456539687234">
 </head>
@@ -69,7 +69,7 @@
 <article class="article-body">
 <p><strong>Pine Script trading alerts</strong> are notifications triggered by custom logic in TradingView indicators. Pine Script provides two alert mechanisms: the modern <code>alert()</code> function for dynamic messages, and the legacy <code>alertcondition()</code> for static boolean triggers.</p>
 
-  <p><strong>Short answer:</strong> Pine Script has two alert functions: <code>alert()</code> for dynamic messages that include live values, and the legacy <code>alertcondition()</code> for static text. To avoid repainting, fire once per bar close, wrap the logic in <code>barstate.isconfirmed</code> and avoid <code>lookahead.on</code>. To send alerts to a webhook, choose &ldquo;Any alert() function call&rdquo; and paste your URL; webhooks need a Premium or Pro+ plan.</p>
+  <p><strong>Short answer:</strong> Pine Script has two alert functions: <code>alert()</code> for dynamic messages that include live values, and the legacy <code>alertcondition()</code> for static text. To avoid repainting, fire once per bar close, wrap the logic in <code>barstate.isconfirmed</code> and avoid <code>lookahead.on</code>. To send alerts to a webhook, choose &ldquo;Any alert() function call&rdquo; and paste your URL; webhooks need a paid plan (Essential or higher) and two-factor authentication.</p>
 
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>What Are the Two Pine Script Alert Functions?</h2>
   <table>
@@ -107,16 +107,17 @@ if rsi &lt; 30
   <p>Where the webhook can send the order next, from relay services to an MT5 EA, is covered in <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>.</p>
 
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Many Alerts Does Each TradingView Plan Allow?</h2>
-  <table>
+  <div class="tbl-scroll"><table>
     <thead><tr><th>Plan</th><th>Active Alerts</th><th>Webhooks</th></tr></thead>
     <tbody>
-      <tr><td>Free / Basic</td><td>1</td><td>❌ No</td></tr>
-      <tr><td>Essential</td><td>20</td><td>❌ No</td></tr>
-      <tr><td>Plus</td><td>100</td><td>❌ No</td></tr>
-      <tr><td>Premium</td><td>400</td><td>✅ Yes</td></tr>
-      <tr><td>Pro+</td><td>800</td><td>✅ Yes</td></tr>
+      <tr><td>Basic (free)</td><td>A few price alerts</td><td>❌ No</td></tr>
+      <tr><td>Essential</td><td>About 20</td><td>✅ Yes</td></tr>
+      <tr><td>Plus</td><td>About 100</td><td>✅ Yes</td></tr>
+      <tr><td>Premium</td><td>About 400</td><td>✅ Yes</td></tr>
+      <tr><td>Ultimate</td><td>The most (up to about 1,000)</td><td>✅ Yes</td></tr>
     </tbody>
-  </table>
+  </table></div>
+  <p>TradingView changes its plans and limits from time to time, so check its pricing page for the current numbers. Webhook alerts also need two-factor authentication on your account.</p>
 
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Common Patterns</h2>
 
