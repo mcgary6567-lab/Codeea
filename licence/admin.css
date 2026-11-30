@@ -164,6 +164,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--pri);box-sh
 .min0{min-width:0}
 .badge.blocked{background:#1F2937;color:#fff}
 .tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--soft);color:var(--ink2);border:1px solid var(--line);vertical-align:1px}
+.tag.agency{background:var(--pri-soft);color:var(--pri);border-color:transparent}
 .av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;font:700 13px Inter,sans-serif;letter-spacing:.02em}
 .av.big{width:56px;height:56px;font-size:19px}
 .person{display:flex;align-items:center;gap:12px;min-width:0}.person .who{min-width:0}.person .who b,.person .who small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}

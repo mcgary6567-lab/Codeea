@@ -22,6 +22,17 @@ const FAIL_LIMIT = 30;           // wrong keys or passwords per IP per hour
 const LOGIN_FAIL_LIMIT = 8;      // wrong admin passwords per IP per 15 minutes
 const AUTO_ISSUE_LIMIT = 5;      // licences created automatically per IP per day
 const SESSION_HOURS = 12;
+// Plans: Standard ($47) and Agency ($250: 10 computers, more sending accounts, autopilot, CRM push).
+// Licences made before plans existed belong to people who paid $250, so they count as Agency.
+const AGENCY_DEVICES = 10;
+function lic_plan(array $l): string { return ($l['plan'] ?? 'agency') === 'standard' ? 'standard' : 'agency'; }
+function clean_plan($p): string { return $p === 'agency' ? 'agency' : 'standard'; }
+/** Move a licence to a plan. Agency always allows at least 10 computers; back to Standard returns to the default. */
+function set_plan(array &$l, string $plan, int $standardDevices): void {
+    $l['plan'] = clean_plan($plan);
+    if ($l['plan'] === 'agency') $l['maxDevices'] = max((int) $l['maxDevices'], AGENCY_DEVICES);
+    else $l['maxDevices'] = min((int) $l['maxDevices'], max(1, $standardDevices));
+}
 
 // ---------------------------------------------------------------- storage
 function data_dir(): string {
@@ -62,6 +73,11 @@ function default_store(): array {
             'requireEmailMatch' => false,
             'trackingOn' => true,
             'ipapiKey' => '',
+            // Payment notices: which products are the Agency plan, and the secrets that prove a notice is real.
+            'agencyProducts' => '',
+            'digistorePassphrase' => '',
+            'gumroadSecret' => '',
+            'upgradeUrl' => '',
             'messageTemplate' => "Hi {name},\n\nThank you for buying {product}!\n\nInstall it, open it, and enter your name and this email address: {email}. It activates in a few seconds and works on {devices} computers.\n\nIf you ever need it, your licence key is: {key}\n\nAny questions, just reply to this email.\n\n{seller}",
         ],
         'rate' => [],
@@ -86,11 +102,17 @@ function with_store(callable $fn) {
         && strpos((string) $store['settings']['messageTemplate'], 'Your licence key:') !== false) {
         $store['settings']['messageTemplate'] = default_store()['settings']['messageTemplate'];
     }
+    // One-time move to plans: every licence from before has its plan written down as Agency.
+    $migrated = false;
+    foreach ($store['licences'] as &$ml) {
+        if (!isset($ml['plan'])) { $ml['plan'] = 'agency'; $ml['maxDevices'] = max((int) ($ml['maxDevices'] ?? 2), AGENCY_DEVICES); $migrated = true; }
+    }
+    unset($ml);
     $save = false;
     try {
         $result = $fn($store, $save);
     } finally {
-        if ($save) {
+        if ($save || $migrated) {
             $tmp = json_encode($store, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
             ftruncate($fh, 0); rewind($fh); fwrite($fh, $tmp); fflush($fh);
         }
@@ -230,9 +252,9 @@ function issue_pass(array $lic, string $device, array $settings): array {
     $now = now_ms();
     $until = $now + max(1, (int) $settings['passDays']) * 86400000;
     if (!empty($lic['expiresAt'])) $until = min($until, (int) $lic['expiresAt']);
-    $payload = ['v' => 1, 'k' => $lic['key'], 'd' => $device, 'p' => 'full', 'iat' => $now, 'cu' => $until];
+    $payload = ['v' => 1, 'k' => $lic['key'], 'd' => $device, 'p' => lic_plan($lic), 'iat' => $now, 'cu' => $until];
     return ['token' => sign_pass($payload), 'payload' => $payload, 'devices' => count($lic['devices']), 'maxDevices' => (int) $lic['maxDevices'],
-        'licensedTo' => $lic['name'] ?: ($lic['email'] ?: '')];
+        'licensedTo' => $lic['name'] ?: ($lic['email'] ?: ''), 'plan' => lic_plan($lic), 'upgradeUrl' => (string) ($settings['upgradeUrl'] ?? '')];
 }
 
 // Throwaway inbox services: they get no automatic licence (setting "blockDisposable").
@@ -298,7 +320,7 @@ function api_activate(bool $claim = false): void {
                 count_fail($s, 'auto');
                 $now = now_ms();
                 do { $key = new_key(); } while (isset($s['licences'][$key]));
-                $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email, 'note' => 'Created automatically when they activated',
+                $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email, 'note' => 'Created automatically when they activated', 'plan' => 'standard',
                     'maxDevices' => max(1, min((int) $s['settings']['defaultMaxDevices'], 50)), 'expiresAt' => null, 'devices' => [], 'revoked' => false,
                     'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null, 'auto' => true];
                 bump_daily($s, 'created');
@@ -462,6 +484,7 @@ function admin_logout(): void { start_session(); $_SESSION = []; session_destroy
 // ---------------------------------------------------------------- admin data
 function lic_public(array $l): array {
     $l['status'] = lic_status($l);
+    $l['plan'] = lic_plan($l);
     $l['deviceCount'] = count($l['devices']);
     $l['lastSeen'] = 0;
     foreach ($l['devices'] as $d) $l['lastSeen'] = max($l['lastSeen'], (int) ($d['lastSeen'] ?? 0));
@@ -528,7 +551,8 @@ function admin_create(): void {
     $count = $buyers ? count($buyers) : max(1, min((int) ($b['count'] ?? 1), 200));
     $res = with_store(function (&$s, &$save) use ($b, $count, $buyers) {
         $out = []; $skipped = []; $bad = []; $now = now_ms();
-        $max = (int) ($b['maxDevices'] ?? 0) ?: (int) $s['settings']['defaultMaxDevices'];
+        $plan = clean_plan($b['plan'] ?? 'standard');
+        $max = (int) ($b['maxDevices'] ?? 0) ?: ($plan === 'agency' ? AGENCY_DEVICES : (int) $s['settings']['defaultMaxDevices']);
         $expires = !empty($b['expiresAt']) ? (int) $b['expiresAt'] : 0;
         $list = $buyers ?: array_fill(0, $count, ['name' => $count === 1 ? clean_text($b['name'] ?? '', 80) : '', 'email' => $count === 1 ? clean_email($b['email'] ?? '') : '']);
         $have = email_map($s); // one licence per email
@@ -537,7 +561,7 @@ function admin_create(): void {
             if (isset($who['bad'])) { $bad[] = $who['bad']; continue; }
             if ($buyers && isset($have[$who['email']])) { $skipped[] = $who['email']; continue; }
             do { $key = new_key(); } while (isset($s['licences'][$key]));
-            $s['licences'][$key] = ['key' => $key, 'name' => $who['name'], 'email' => $who['email'],
+            $s['licences'][$key] = ['key' => $key, 'name' => $who['name'], 'email' => $who['email'], 'plan' => $plan,
                 'note' => clean_text($b['note'] ?? '', 300), 'maxDevices' => max(1, min($max, 50)), 'expiresAt' => $expires ?: null,
                 'devices' => [], 'revoked' => false, 'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null];
             bump_daily($s, 'created');
@@ -573,6 +597,7 @@ function admin_licence_action(string $key, string $action): void {
                 }
                 if (array_key_exists('note', $b)) $l['note'] = clean_text($b['note'], 300);
                 if (array_key_exists('maxDevices', $b)) $l['maxDevices'] = max(1, min((int) $b['maxDevices'], 50));
+                if (array_key_exists('plan', $b) && clean_plan($b['plan']) !== lic_plan($l)) set_plan($l, (string) $b['plan'], (int) $s['settings']['defaultMaxDevices']);
                 if (array_key_exists('expiresAt', $b)) $l['expiresAt'] = $b['expiresAt'] ? (int) $b['expiresAt'] : null;
                 break;
             case 'get': return ['licence' => lic_public($l)];
@@ -610,9 +635,10 @@ function user_rows(array $s): array {
         $email = lic_owner($l);
         if ($email === '') continue;
         if (!isset($u[$email])) $u[$email] = ['email' => $email, 'name' => '', 'keys' => [], 'computers' => 0, 'maxComputers' => 0, 'firstSeen' => 0, 'lastSeen' => 0,
-            'createdAt' => PHP_INT_MAX, 'auto' => false, 'statuses' => [], 'browsers' => [], 'note' => ''];
+            'createdAt' => PHP_INT_MAX, 'auto' => false, 'statuses' => [], 'browsers' => [], 'note' => '', 'plan' => 'standard'];
         $r = &$u[$email];
         $r['keys'][] = $l['key'];
+        if (lic_plan($l) === 'agency') $r['plan'] = 'agency';
         $r['maxComputers'] += (int) $l['maxDevices'];
         $r['computers'] += count($l['devices']);
         $r['createdAt'] = min($r['createdAt'], (int) ($l['createdAt'] ?? 0));
@@ -662,6 +688,7 @@ function apply_user_action(array &$s, string $email, string $action, array $b): 
                 if (array_key_exists('name', $b)) $l['name'] = clean_text($b['name'], 80);
                 if (array_key_exists('note', $b)) $l['note'] = clean_text($b['note'], 300);
                 if (array_key_exists('maxDevices', $b)) $l['maxDevices'] = max(1, min((int) $b['maxDevices'], 50));
+                if (array_key_exists('plan', $b) && clean_plan($b['plan']) !== lic_plan($l)) set_plan($l, (string) $b['plan'], (int) $s['settings']['defaultMaxDevices']);
                 break;
             default: return 'Unknown action.';
         }
@@ -792,13 +819,126 @@ function admin_settings(): void {
         // The ipapi.is key is only ever written: a blank box keeps the saved one.
         if (isset($b['ipapiKey']) && trim((string) $b['ipapiKey']) !== '') $st['ipapiKey'] = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $b['ipapiKey']);
         if (!empty($b['ipapiKeyClear'])) $st['ipapiKey'] = '';
+        // Plans and payment notices
+        if (isset($b['agencyProducts'])) $st['agencyProducts'] = implode(', ', product_ids((string) $b['agencyProducts']));
+        if (isset($b['upgradeUrl'])) { $u = trim((string) $b['upgradeUrl']); $st['upgradeUrl'] = preg_match('#^https://[^\s"<>]+$#i', $u) ? $u : ''; }
+        if (isset($b['digistorePassphrase']) && trim((string) $b['digistorePassphrase']) !== '') $st['digistorePassphrase'] = trim((string) $b['digistorePassphrase']);
+        if (!empty($b['newGumroadSecret']) || $st['gumroadSecret'] === '') $st['gumroadSecret'] = bin2hex(random_bytes(16));
         $save = true;
         return $st;
     });
     log_event('settings', []);
     ok_out(['settings' => hide_secrets($out)]);
 }
-function hide_secrets(array $st): array { $st['ipapiKeySet'] = !empty($st['ipapiKey']); $st['ipapiKey'] = ''; return $st; }
+function hide_secrets(array $st): array {
+    $st['ipapiKeySet'] = !empty($st['ipapiKey']); $st['ipapiKey'] = '';
+    $st['digistorePassphraseSet'] = !empty($st['digistorePassphrase']); $st['digistorePassphrase'] = '';
+    // The admin needs these two addresses to paste into Digistore24 and Gumroad.
+    $base = track_base(); $base = substr($base, 0, -2); // …/licence/api/
+    $st['digistoreIpnUrl'] = $base . 'ipn/digistore';
+    $st['gumroadPingUrl'] = $st['gumroadSecret'] !== '' ? $base . 'ipn/gumroad?s=' . $st['gumroadSecret'] : '';
+    return $st;
+}
+
+// ---------------------------------------------------------------- payment notices (plans)
+// Digistore24 (IPN) and Gumroad (Ping) tell this server about each sale and refund. A sale of a
+// product listed under "Agency products" moves the buyer's licence to Agency; its refund moves it back.
+// The buyer is found by the licence key passed through the checkout link ("custom"), else by email.
+// A buyer who pays for Agency before activating gets an Agency licence ready for their email.
+
+/** "123, lead-agent-agency" → ["123", "lead-agent-agency"] */
+function product_ids(string $list): array {
+    $out = [];
+    foreach (preg_split('/[\s,;]+/', strtolower($list)) as $p) { $p = preg_replace('/[^a-z0-9_.-]/', '', $p); if ($p !== '') $out[$p] = true; }
+    return array_map('strval', array_keys($out)); // PHP turns numeric keys ("780999") into integers
+}
+
+/** The sha_sign Digistore24 puts on every IPN call (their documented method, SHA-512). */
+function digistore_sign(array $params, string $passphrase): string {
+    unset($params['sha_sign'], $params['SHA_SIGN']);
+    $keys = array_keys($params);
+    sort($keys, SORT_STRING);
+    $str = '';
+    foreach ($keys as $k) {
+        $v = $params[$k];
+        if (is_array($v) || $v === null || $v === '' || $v === false) continue;
+        $str .= $k . '=' . $v . $passphrase;
+    }
+    return strtoupper(hash('sha512', $str));
+}
+
+/** Apply one paid or refunded Agency sale. Returns what happened, for the log. */
+function apply_agency_sale(array &$s, string $email, string $keyHint, string $name, bool $paid, string $source, string $order): array {
+    $key = key_id($keyHint);
+    if ($key === '' || !isset($s['licences'][$key])) $key = $email !== '' ? (email_map($s)[$email] ?? '') : '';
+    if ($key === '' && !$email) return ['result' => 'no_buyer'];
+    if ($key === '') {
+        if (!$paid) return ['result' => 'no_licence'];
+        $now = now_ms();
+        do { $key = new_key(); } while (isset($s['licences'][$key]));
+        $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email, 'note' => "Agency bought on $source", 'plan' => 'agency',
+            'maxDevices' => AGENCY_DEVICES, 'expiresAt' => null, 'devices' => [], 'revoked' => false, 'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null];
+        bump_daily($s, 'created');
+    }
+    $l = &$s['licences'][$key];
+    set_plan($l, $paid ? 'agency' : 'standard', (int) $s['settings']['defaultMaxDevices']);
+    $l['orders'] = array_slice(array_merge($l['orders'] ?? [], [['at' => now_ms(), 'source' => $source, 'order' => $order, 'paid' => $paid]]), -20);
+    $l['updatedAt'] = now_ms();
+    return ['result' => $paid ? 'upgraded' : 'downgraded', 'key' => $key];
+}
+
+/** POST api/ipn/digistore — answers "OK" (plain text) as Digistore24 expects. */
+function ipn_digistore(): void {
+    $p = $_POST;
+    $s0 = read_store();
+    $pass = (string) ($s0['settings']['digistorePassphrase'] ?? '');
+    $sig = strtoupper((string) ($p['sha_sign'] ?? $p['SHA_SIGN'] ?? ''));
+    if ($pass === '' || $sig === '' || !hash_equals(digistore_sign($p, $pass), $sig)) {
+        log_event('ipn_rejected', ['source' => 'digistore', 'why' => $pass === '' ? 'no passphrase saved' : 'bad signature']);
+        http_response_code(403); header('Content-Type: text/plain'); echo 'ERROR: signature'; exit;
+    }
+    $event = (string) ($p['event'] ?? '');
+    $product = strtolower((string) ($p['product_id'] ?? ''));
+    $done = ['result' => 'ignored'];
+    if (in_array($event, ['on_payment', 'on_refund', 'on_chargeback'], true) && in_array($product, product_ids((string) $s0['settings']['agencyProducts']), true)) {
+        $email = clean_email($p['email'] ?? ''); $paid = $event === 'on_payment';
+        $name = clean_text(trim(($p['address_first_name'] ?? '') . ' ' . ($p['address_last_name'] ?? '')), 80);
+        $done = with_store(function (&$s, &$save) use ($email, $p, $name, $paid) {
+            $r = apply_agency_sale($s, $email, (string) ($p['custom'] ?? ''), $name, $paid, 'Digistore24', clean_text($p['order_id'] ?? '', 40));
+            $save = isset($r['key']);
+            return $r;
+        });
+        $done['email'] = $email;
+    }
+    log_event('ipn', ['source' => 'digistore', 'event' => $event, 'product' => $product] + $done);
+    header('Content-Type: text/plain'); echo 'OK'; exit;
+}
+
+/** POST api/ipn/gumroad?s=<secret> — Gumroad's Ping for each sale (and its refund resource). */
+function ipn_gumroad(): void {
+    $p = $_POST;
+    $s0 = read_store();
+    $secret = (string) ($s0['settings']['gumroadSecret'] ?? '');
+    if ($secret === '' || !hash_equals($secret, (string) ($_GET['s'] ?? ''))) {
+        log_event('ipn_rejected', ['source' => 'gumroad', 'why' => 'bad secret']);
+        http_response_code(403); echo 'ERROR'; exit;
+    }
+    $ids = array_filter(array_map('strtolower', [(string) ($p['permalink'] ?? ''), (string) ($p['short_product_id'] ?? ''), (string) ($p['product_id'] ?? '')]));
+    $done = ['result' => 'ignored'];
+    if (array_intersect($ids, product_ids((string) $s0['settings']['agencyProducts']))) {
+        $refund = ($p['resource_name'] ?? '') === 'refund' || ($p['refunded'] ?? '') === 'true' || ($p['disputed'] ?? '') === 'true';
+        $email = clean_email($p['email'] ?? ''); $name = clean_text($p['full_name'] ?? '', 80);
+        $hint = (string) ($p['url_params']['custom'] ?? $p['custom'] ?? '');
+        $done = with_store(function (&$s, &$save) use ($email, $hint, $name, $refund, $p) {
+            $r = apply_agency_sale($s, $email, $hint, $name, !$refund, 'Gumroad', clean_text($p['sale_id'] ?? $p['order_number'] ?? '', 40));
+            $save = isset($r['key']);
+            return $r;
+        });
+        $done['email'] = $email;
+    }
+    log_event('ipn', ['source' => 'gumroad', 'product' => implode('/', $ids)] + $done);
+    echo 'OK'; exit;
+}
 
 function admin_password(): void {
     $b = body();
@@ -1119,6 +1259,8 @@ try {
         if ($method !== 'POST') fail_out('bad_request', 'Use POST.', 405);
         $route === 'track/links' ? api_track_links() : api_track_clicks();
     }
+    if ($route === 'ipn/digistore' && $method === 'POST') ipn_digistore();
+    if ($route === 'ipn/gumroad' && $method === 'POST') ipn_gumroad();
     if ($route === 'health') ok_out(['service' => 'lead-agent-licence', 'time' => now_ms(), 'ready' => is_file(key_file())]);
     if ($route === 'public-key') { $k = public_jwk(); $k ? ok_out(['publicKey' => $k]) : fail_out('not_set_up', 'Finish setup in the admin panel first.', 404); }
     if (in_array($route, ['activate', 'claim', 'check', 'release'], true)) {

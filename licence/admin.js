@@ -393,10 +393,12 @@
         <label data-for="many" hidden>Buyer emails<textarea name="emails" rows="6" placeholder="one per line, e.g.&#10;jane@company.com&#10;Mike Lee &lt;mike@agency.com&gt;"></textarea><span class="hint">Emails that already have a licence are skipped.</span></label>
         <label data-for="blank" hidden>How many keys<input name="count" type="number" min="1" max="200" value="5"><span class="hint">Keys with no email, for resellers or bundles. Buyers activate these with the key.</span></label>
         <label>Note<input name="note" placeholder="e.g. paid via PayPal, order #1042"></label>
+        <label>Plan<select name="plan" id="new-plan"><option value="standard">Standard ($47)</option><option value="agency">Agency ($250, 10 computers)</option></select></label>
         <div class="row"><label>Computers<input name="maxDevices" type="number" min="1" max="50" value="${esc(st.defaultMaxDevices || 2)}"></label><label>Expires<input name="expires" type="date"><span class="hint">Leave empty for lifetime</span></label></div>
         <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit" id="new-go">Add buyer</button></div>
       </form>`);
     let mode = 'one';
+    $('#new-plan').addEventListener('change', (e) => { $('#new-form').elements.maxDevices.value = e.target.value === 'agency' ? 10 : (st.defaultMaxDevices || 2); });
     $('#new-mode').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
       mode = b.dataset.m;
@@ -408,7 +410,7 @@
       e.preventDefault();
       const f = new FormData(e.target);
       const exp = f.get('expires') ? new Date(`${f.get('expires')}T23:59:59`).getTime() : null;
-      const common = { note: f.get('note'), maxDevices: Number(f.get('maxDevices')), expiresAt: exp };
+      const common = { note: f.get('note'), plan: f.get('plan'), maxDevices: Number(f.get('maxDevices')), expiresAt: exp };
       const body = mode === 'one' ? { ...common, name: f.get('name'), email: f.get('email'), count: 1 }
         : mode === 'many' ? { ...common, emails: f.get('emails') } : { ...common, count: Number(f.get('count')) };
       if (mode === 'one' && !String(f.get('email') || '').trim()) { toast('Enter the email the buyer paid with', true); return; }
@@ -525,7 +527,7 @@
     $('#user-table tbody').innerHTML = rows.map((u) => `<tr data-email="${esc(u.email)}" class="${state.selUsers.has(u.email) ? 'sel' : ''}">
       <td class="ck"><input type="checkbox" aria-label="Select ${esc(u.email)}" data-sel="${esc(u.email)}" ${state.selUsers.has(u.email) ? 'checked' : ''}></td>
       <td><div class="person">${avatar(u)}<div class="who"><b>${esc(u.name || '–')}</b><small>${esc(u.email)}</small></div></div></td>
-      <td>${badge(u.status)}${u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : ''}</td>
+      <td>${badge(u.status)} <span class="tag${u.plan === 'agency' ? ' agency' : ''}" title="Plan">${u.plan === 'agency' ? 'Agency' : 'Standard'}</span>${u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : ''}</td>
       <td><div class="meter"><em><i style="width:${u.maxComputers ? Math.min(100, (u.computers / u.maxComputers) * 100) : 0}%"></i></em>${u.computers} / ${u.maxComputers}</div><small class="muted">${esc(u.browsers.join(', '))}</small></td>
       <td>${fmtDate(u.createdAt)}</td>
       <td>${u.lastSeen ? ago(u.lastSeen) : '<span class="muted">–</span>'}</td>
@@ -640,6 +642,7 @@
         <form id="u-edit" class="form-grid" style="grid-template-columns:1fr 1fr">
           <label>Name<input name="name" value="${esc(u.name)}"></label>
           <label>Computers allowed<input name="maxDevices" type="number" min="1" max="50" value="${lic[0]?.maxDevices || 2}"></label>
+          <label>Plan<select name="plan"><option value="standard"${u.plan === 'agency' ? '' : ' selected'}>Standard</option><option value="agency"${u.plan === 'agency' ? ' selected' : ''}>Agency (10 computers)</option></select></label>
           <label class="full">Private note<input name="note" value="${esc(u.note)}" placeholder="e.g. paid via PayPal, order #1042"></label>
           <div class="full"><button class="btn small" type="submit">Save</button></div>
         </form></section>
@@ -659,7 +662,8 @@
     $('#u-edit').addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
-      try { await api(`users/${encodeURIComponent(email)}/edit`, { method: 'POST', body: { name: f.get('name'), note: f.get('note'), maxDevices: Number(f.get('maxDevices')) } }); toast('Saved'); openUser(email); if (state.view === 'users') renderUsers(); } catch (err) { toast(err.message, true); }
+      const planChanged = f.get('plan') !== u.plan;
+      try { await api(`users/${encodeURIComponent(email)}/edit`, { method: 'POST', body: { name: f.get('name'), note: f.get('note'), ...(planChanged ? { plan: f.get('plan') } : { maxDevices: Number(f.get('maxDevices')) }) } }); toast('Saved'); openUser(email); if (state.view === 'users') renderUsers(); } catch (err) { toast(err.message, true); }
     });
   }
 
@@ -691,6 +695,8 @@
     const f = $('#settings-form'), st = state.settings;
     for (const [k, v] of Object.entries(st)) { const el = f.elements[k]; if (!el) continue; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; }
     f.elements.ipapiKey.placeholder = st.ipapiKeySet ? 'Saved (type a new key to replace it)' : 'Not set';
+    f.elements.digistorePassphrase.placeholder = st.digistorePassphraseSet ? 'Saved (type a new one to replace it)' : 'Not set';
+    $('#ipn-ds').value = st.digistoreIpnUrl || ''; $('#ipn-gr').value = st.gumroadPingUrl || 'Press Save settings to create it';
     renderBlocked().catch(() => {});
     $('#pubkey').textContent = state.publicKey ? JSON.stringify(state.publicKey) : 'Not created yet.';
     $('#server-info').textContent = `PHP ${state.serverInfo.php} · data saved privately outside the website folder`;
@@ -698,7 +704,7 @@
   $('#settings-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target, body = {};
-    for (const el of f.elements) { if (!el.name) continue; body[el.name] = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value; }
+    for (const el of f.elements) { if (!el.name || el.readOnly) continue; body[el.name] =el.type === 'checkbox' ? el.checked : el.type === 'number' ? Number(el.value) : el.value; }
     try { await api('settings', { method: 'POST', body }); await loadSettings(); toast('Settings saved'); } catch (err) { toast(err.message, true); }
   });
   $('#password-form').addEventListener('submit', async (e) => {
