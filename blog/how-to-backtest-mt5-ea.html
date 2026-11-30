@@ -9,41 +9,25 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F59E0B">
-<title>How to Backtest an MT5 Expert Advisor (2026 Guide)</title>
-<meta name="description" content="A step-by-step guide to backtesting an MT5 Expert Advisor in the Strategy Tester — modelling quality, the metrics that matter, and the mistakes to avoid.">
-<meta name="keywords" content="how to backtest MT5 EA, MetaTrader 5 strategy tester, backtest expert advisor, EA modelling quality, profit factor drawdown, forward test demo">
+<title>How to Backtest an MT5 EA: Strategy Tester Guide (2026)</title>
+<meta name="description" content="Backtest an MT5 EA properly: every Strategy Tester setting, the five modelling modes, the report lines that matter, and what the tester cannot simulate.">
+<meta name="keywords" content="how to backtest mt5 ea, mt5 strategy tester, backtest expert advisor, every tick based on real ticks, mt5 modelling quality, profit factor drawdown, forward test">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://goldscalpers.com/blog/how-to-backtest-mt5-ea">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Backtest an MT5 Expert Advisor (Step-by-Step 2026)">
-<meta property="og:description" content="Backtest any MT5 EA properly — Strategy Tester setup, modelling quality, the metrics that matter, and the mistakes that fool beginners.">
+<meta property="og:description" content="Backtest an MT5 EA properly: every Strategy Tester setting, the five modelling modes, the report lines that matter, and what the tester cannot simulate.">
 <meta property="og:url" content="https://goldscalpers.com/blog/how-to-backtest-mt5-ea">
 <meta property="og:image" content="https://goldscalpers.com/og-image.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Backtest an MT5 Expert Advisor (Step-by-Step 2026)">
-<meta name="twitter:description" content="Backtest any MT5 EA properly — setup, metrics, and the mistakes that fool beginners.">
+<meta name="twitter:description" content="Backtest an MT5 EA properly: every Strategy Tester setting, the five modelling modes, the report lines that matter, and what the tester cannot simulate.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Backtest an MT5 Expert Advisor (Step-by-Step 2026)","datePublished":"2026-06-24","dateModified":"2026-11-27","author":{"@type":"Organization","name":"Gold Scalpers Research Team","url":"https://goldscalpers.com"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/how-to-backtest-mt5-ea"},"image":"https://goldscalpers.com/og-image.png"}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HowTo","name":"How to Backtest an MT5 Expert Advisor","totalTime":"PT15M","step":[
-{"@type":"HowToStep","position":1,"name":"Open the Strategy Tester","text":"In MetaTrader 5, press Ctrl+R or View > Strategy Tester to open the testing panel."},
-{"@type":"HowToStep","position":2,"name":"Select the EA and symbol","text":"Choose the Expert Advisor, set the symbol (e.g. XAUUSD) and the timeframe (e.g. M15)."},
-{"@type":"HowToStep","position":3,"name":"Set the date range and modelling","text":"Pick a multi-year date range and set modelling to 'Every tick based on real ticks' for the most accurate test."},
-{"@type":"HowToStep","position":4,"name":"Set deposit and inputs","text":"Set a realistic deposit and leverage, configure the EA inputs, and disable optimization for a single run."},
-{"@type":"HowToStep","position":5,"name":"Run and review","text":"Run the test, then review the report — net profit, profit factor, max drawdown, number of trades, and the equity curve."}
-]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How do I backtest an EA in MetaTrader 5?","acceptedAnswer":{"@type":"Answer","text":"Open the Strategy Tester (Ctrl+R), select your Expert Advisor, choose the symbol and timeframe, set a multi-year date range, set modelling to 'Every tick based on real ticks', enter a realistic deposit and the EA inputs, then run. Review the report's net profit, profit factor, maximum drawdown, number of trades, and equity curve."}},
-{"@type":"Question","name":"What is a good profit factor for an EA?","acceptedAnswer":{"@type":"Answer","text":"A profit factor above 1.3 is generally considered decent, and above 1.5 is good, provided the result comes from a large number of trades over several years with realistic spread and commission. A high profit factor from only a handful of trades is statistically meaningless."}},
-{"@type":"Question","name":"Is backtesting enough before going live?","acceptedAnswer":{"@type":"Answer","text":"No. A backtest shows how an EA would have behaved on historical data, but real fills, spreads, slippage and latency differ. Always forward-test on a demo account on your own broker for several weeks after a good backtest, then go live with small size."}},
-{"@type":"Question","name":"What modelling quality should I use in MT5?","acceptedAnswer":{"@type":"Answer","text":"Use 'Every tick based on real ticks' when your broker provides real tick history — it is the most accurate. The plain 'Every tick' generated model is acceptable for a rough idea, but avoid drawing strong conclusions from the lowest-quality models, especially for scalping EAs sensitive to spread."}},
-{"@type":"Question","name":"Why do my backtest and live results differ?","acceptedAnswer":{"@type":"Answer","text":"Differences come from spread and commission not modelled accurately, slippage, requotes, latency, broker execution, and over-optimisation (curve fitting) of the EA to past data. This is exactly why forward-testing on demo and starting live with small risk is essential."}}
-]}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Backtest an MT5 Expert Advisor (Step-by-Step 2026)","datePublished":"2026-06-24","dateModified":"2026-11-30","author":{"@type":"Organization","name":"Gold Scalpers Research Team","url":"https://goldscalpers.com"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/how-to-backtest-mt5-ea"},"image":"https://goldscalpers.com/og-image.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Backtest an MT5 Expert Advisor","totalTime":"PT15M","step":[{"@type":"HowToStep","position":1,"name":"Open the Strategy Tester","text":"In MetaTrader 5, press Ctrl+R or choose View > Strategy Tester."},{"@type":"HowToStep","position":2,"name":"Select the EA, symbol and timeframe","text":"Choose the Expert Advisor, your broker's symbol (for example XAUUSD) and the timeframe the EA was built for (for example M5)."},{"@type":"HowToStep","position":3,"name":"Set the date range and modelling","text":"Pick a long date range that ends recently and set modelling to 'Every tick based on real ticks'."},{"@type":"HowToStep","position":4,"name":"Set deposit, leverage and inputs","text":"Enter the balance and leverage you will trade, set the EA inputs, and leave optimisation disabled."},{"@type":"HowToStep","position":5,"name":"Run and read the report","text":"Click Start, check History Quality, then read profit factor, equity drawdown, total trades, average win and loss, and the equity curve."},{"@type":"HowToStep","position":6,"name":"Forward-test on demo","text":"Run the EA on a demo account with your broker for at least a month and compare it with the backtest before going live."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I backtest an EA in MetaTrader 5?","acceptedAnswer":{"@type":"Answer","text":"Open the Strategy Tester (Ctrl+R), pick the EA, symbol and timeframe, set a long date range with 'Every tick based on real ticks' modelling, enter a realistic deposit, leverage and inputs, leave optimisation off, then run. Read the report's profit factor, drawdown, number of trades and equity curve, not just net profit."}},{"@type":"Question","name":"What is a good profit factor for an EA?","acceptedAnswer":{"@type":"Answer","text":"Above 1.3 is decent and above 1.5 is good, but only over 100 or more trades, several market conditions and realistic costs. A profit factor near 1.0 means the EA is close to breakeven."}},{"@type":"Question","name":"Which modelling mode should I use in the MT5 Strategy Tester?","acceptedAnswer":{"@type":"Answer","text":"'Every tick based on real ticks' whenever your broker provides tick history. It replays recorded ticks and spreads. '1 minute OHLC' and 'Open prices only' are faster but can badly misjudge stops and targets on scalping EAs."}},{"@type":"Question","name":"How many trades does a backtest need?","acceptedAnswer":{"@type":"Answer","text":"At least 100, and more is better. Fewer trades can look excellent by luck. Also check that the result holds across several months, not one good stretch."}},{"@type":"Question","name":"Can I set the spread in the MT5 Strategy Tester?","acceptedAnswer":{"@type":"Answer","text":"Not directly as in MT4. In real-tick mode MT5 uses the spread recorded in your broker's history, so test on the same broker and account type you will trade. To test a different spread you need a custom symbol."}},{"@type":"Question","name":"Can the Strategy Tester test news filters?","acceptedAnswer":{"@type":"Answer","text":"Not when the filter reads the MT5 economic calendar, because the tester cannot replay calendar events. WebRequest calls are also blocked in the tester. Any EA feature that depends on live news or web data is effectively off in a backtest."}},{"@type":"Question","name":"Is backtesting enough before going live?","acceptedAnswer":{"@type":"Answer","text":"No. Forward-test on a demo account with your own broker for at least a month, or until the EA has taken a meaningful number of trades, then go live with a small size."}}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"How to Backtest an MT5 EA","item":"https://goldscalpers.com/blog/how-to-backtest-mt5-ea"}]}
 </script>
@@ -82,7 +66,7 @@
   <div class="article-hero-inner">
     <span class="blog-tag">How-To</span>
     <h1>How to Backtest an MT5 Expert Advisor</h1>
-    <div class="article-meta"><span>📅 June 24, 2026</span><span>⏱ 10 min read</span></div>
+    <div class="article-meta"><span>📅 June 24, 2026</span><span>⏱ 12 min read</span></div>
     <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By Gold Scalpers Research Team · Step-by-step in the MT5 Strategy Tester</div>
   </div>
   <div class="article-hero-svg">
@@ -98,71 +82,157 @@
 </section>
 
 <article class="article-body">
-  <p>Before you trust any robot with real money, you have to <strong>backtest it</strong>. A backtest replays a <strong>MetaTrader 5 Expert Advisor</strong> over historical price data so you can see how it would have behaved — its profit, its drawdowns, and how often it traded. This step-by-step guide shows you how to backtest an MT5 EA properly in 2026, which metrics actually matter, and the mistakes that fool beginners into trusting a robot that later fails live.</p>
-  <p>This is the verification step we recommend in every guide, including the <a href="/blog/best-mt5-expert-advisors-2026">best MT5 EAs of 2026</a> and the <a href="/blog/how-to-choose-mt5-ea">safe-EA buyer's guide</a>.</p>
-  <p><strong>Short answer:</strong> to backtest an MT5 EA, open the Strategy Tester (Ctrl+R), pick the EA, symbol and timeframe, choose a multi-year date range with &ldquo;Every tick based on real ticks&rdquo; modelling, set a realistic deposit, spread and inputs, and run a single non-optimised test. Judge profit against max drawdown and trade count (100+ trades), then forward-test on demo before going live.</p>
+  <p>Before you trust any robot with real money, you have to <strong>backtest it</strong>. A backtest replays a <strong>MetaTrader 5 Expert Advisor</strong> over historical prices so you can see how it would have behaved: its profit, its drawdowns and how often it traded. This guide shows you how to backtest an MT5 EA properly in 2026, setting by setting, which numbers in the report matter, what the Strategy Tester cannot simulate, and how to read a result using our own EA&rsquo;s published tests as a worked example.</p>
+  <p>This is the verification step we recommend in every guide, including the <a href="/blog/best-mt5-expert-advisors-2026">best MT5 EAs of 2026</a> and the <a href="/blog/how-to-choose-mt5-ea">safe-EA buyer&rsquo;s guide</a>.</p>
+  <p><strong>Short answer:</strong> to backtest an MT5 EA, open the Strategy Tester (Ctrl+R), pick the EA, symbol and timeframe, choose a long date range with &ldquo;Every tick based on real ticks&rdquo; modelling, set a realistic deposit and inputs, and run a single test with optimisation off. Judge profit against maximum drawdown and trade count (100+ trades), check that it holds across several months, then forward-test on a demo before going live.</p>
 
-  <h2 id="step-by-step"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>How do you run a backtest in the MT5 Strategy Tester?</h2>
+  <h2 id="step-by-step"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>How do you run a backtest in the MT5 Strategy Tester?</h2>
   <ol>
-    <li><strong>Open the Strategy Tester</strong> — press <code>Ctrl+R</code> or <em>View → Strategy Tester</em>.</li>
-    <li><strong>Select the EA</strong> from the Expert dropdown. If it is not listed, it is not in the Experts folder yet: see <a href="/blog/how-to-install-ea-on-mt5">how to install an EA on MT5</a>.</li>
-    <li><strong>Set the symbol and timeframe</strong> — e.g. <code>XAUUSD</code> and <code>M15</code>.</li>
-    <li><strong>Choose a date range</strong> — use several years to capture different conditions (trending, ranging, news-heavy).</li>
-    <li><strong>Set modelling to "Every tick based on real ticks"</strong> when your broker provides real tick history — it's the most accurate model.</li>
-    <li><strong>Set a realistic deposit, leverage and currency</strong>, and configure the EA inputs (lot/risk, etc.). Use the balance you will really trade; on gold, a <a href="/blog/gold-ea-small-account">small account changes the risk of a fixed lot</a>.</li>
-    <li><strong>Disable optimisation</strong> for a single, honest run.</li>
-    <li><strong>Run it</strong>, then open the <em>Backtest</em> and <em>Graph</em> tabs to read the report.</li>
+    <li><strong>Open the Strategy Tester</strong> &ndash; press <code>Ctrl+R</code> or choose <em>View &rarr; Strategy Tester</em>.</li>
+    <li><strong>Select the EA</strong> from the Expert list. If it is not there, it is not in the Experts folder yet: see <a href="/blog/how-to-install-ea-on-mt5">how to install an EA on MT5</a>.</li>
+    <li><strong>Set the symbol and timeframe</strong> &ndash; for a gold scalper, <code>XAUUSD</code> and <code>M5</code>.</li>
+    <li><strong>Choose a date range</strong> long enough to include trending, ranging and news-heavy periods. A year is a reasonable minimum for a scalper.</li>
+    <li><strong>Set modelling to &ldquo;Every tick based on real ticks&rdquo;</strong> if your broker provides tick history.</li>
+    <li><strong>Set the deposit, currency and leverage</strong> you will really trade, then open the Inputs tab and set the lot or risk. On gold, a <a href="/blog/gold-ea-small-account">small account changes the risk of a fixed lot</a>.</li>
+    <li><strong>Leave optimisation off</strong> for a single, honest run.</li>
+    <li><strong>Click Start</strong>, then read the <em>Backtest</em> and <em>Graph</em> tabs.</li>
   </ol>
 
-  <h2 id="metrics-that-matter"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Which backtest metrics actually matter?</h2>
-  <table>
-    <thead><tr><th>Metric</th><th>What it tells you</th><th>Rough guide</th></tr></thead>
+  <h2 id="tester-settings"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Which Strategy Tester settings should you choose?</h2>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Setting</th><th>What to choose</th><th>Why</th></tr></thead>
     <tbody>
-      <tr><td>Net profit</td><td>Total gain over the period</td><td>Positive, but read with drawdown</td></tr>
-      <tr><td>Profit factor</td><td>Gross profit ÷ gross loss</td><td>&gt;1.3 decent, &gt;1.5 good</td></tr>
-      <tr><td>Max drawdown %</td><td>Worst peak-to-trough drop</td><td>Lower is better; can you stomach it?</td></tr>
-      <tr><td>Total trades</td><td>Sample size</td><td>100+ for any statistical meaning</td></tr>
-      <tr><td>Expected payoff</td><td>Avg profit per trade</td><td>Positive after costs</td></tr>
-      <tr><td>Recovery factor</td><td>Net profit ÷ max drawdown</td><td>Higher = more efficient</td></tr>
+      <tr><td>Expert</td><td>The EA file you will trade</td><td>Test the exact version and build you will run live</td></tr>
+      <tr><td>Symbol</td><td>Your broker&rsquo;s symbol, e.g. XAUUSD or XAUUSDm</td><td>Spread, contract size and tick history differ by broker and account type</td></tr>
+      <tr><td>Timeframe</td><td>The one the EA was built for (M5 for most gold scalpers)</td><td>A different timeframe changes every signal</td></tr>
+      <tr><td>Date</td><td>A long custom range, ending recently</td><td>Several market conditions, including the most recent one</td></tr>
+      <tr><td>Forward</td><td>No for a single test; 1/4 or 1/3 when optimising</td><td>Holds back data the optimiser never saw</td></tr>
+      <tr><td>Delays</td><td>Zero latency for a first run, then a realistic delay</td><td>Shows how sensitive the EA is to slower execution</td></tr>
+      <tr><td>Modelling</td><td>Every tick based on real ticks</td><td>Replays the recorded ticks and spreads</td></tr>
+      <tr><td>Deposit and leverage</td><td>Your real balance and leverage</td><td>Margin, lot steps and drawdown % all depend on them</td></tr>
+      <tr><td>Optimization</td><td>Disabled</td><td>One run with fixed inputs is the honest baseline</td></tr>
+      <tr><td>Visual mode</td><td>Off for speed; on to watch individual trades</td><td>Useful to check the EA does what its description says</td></tr>
     </tbody>
-  </table>
-  <p><strong>The trap:</strong> a huge net profit with a 70% drawdown and only 25 trades is not a good EA — it's a small, lucky (or curve-fit) sample. Always read profit <em>against</em> drawdown and trade count.</p>
+  </table></div>
 
-  <h2 id="modelling-quality"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Why do modelling and data quality matter?</h2>
-  <p>Garbage data produces garbage results. For scalping EAs especially, use real tick data and set a realistic spread — testing on an unrealistically tight spread will overstate results. If you can only use generated ticks, treat the numbers as a rough sketch, not proof.</p>
+  <h2 id="modelling-modes"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Which modelling mode is most accurate?</h2>
+  <p>MT5 offers five ways to model price. For any EA that uses stops, targets or trailing within a candle, only the first is reliable.</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Modelling mode</th><th>What it does</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td>Every tick based on real ticks</td><td>Replays the broker&rsquo;s recorded ticks, with their real spreads</td><td>Final decisions, and any scalper</td></tr>
+      <tr><td>Every tick</td><td>Generates ticks from one-minute candles</td><td>When real ticks are not available; treat results as approximate</td></tr>
+      <tr><td>1 minute OHLC</td><td>Uses only the open, high, low and close of each minute</td><td>Quick checks of slower EAs</td></tr>
+      <tr><td>Open prices only</td><td>Uses only each bar&rsquo;s open price</td><td>EAs that act only on bar opens; fast optimisation</td></tr>
+      <tr><td>Math calculations</td><td>No price data at all</td><td>Testing calculations, not trading</td></tr>
+    </tbody>
+  </table></div>
+  <p>After the test, check <strong>History Quality</strong> at the top of the report. With real ticks it should be close to 100%. Gaps in the broker&rsquo;s history lower it, and a low figure means the test skipped real price action.</p>
 
-  <h2 id="common-mistakes"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>5 common backtesting mistakes</h2>
+  <h2 id="spread-costs"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>How do spread and commission work in an MT5 backtest?</h2>
+  <p>Unlike MT4, the MT5 tester has no box to type a fixed spread. In real-tick mode it uses the spread recorded in your broker&rsquo;s history, so a test on a raw-spread account and a test on a standard account can give very different results for the same EA. Test on the broker and account type you will actually trade. Commission comes from the broker&rsquo;s symbol settings; if your account pays commission and the test shows none, the result is overstated.</p>
+  <p>Spread matters most for scalpers. On gold in 2026 the average spread was about $0.18 while an M5 candle averaged $4&ndash;9 depending on the hour (see <a href="/blog/xauusd-volatility-by-hour">XAUUSD volatility by hour</a>). For a strategy with a small edge, that cost alone can turn a profit into a loss: our <a href="/blog/xauusd-scalping-strategy">test of a classic EMA + RSI gold scalping strategy</a> paid about 3% of its risk in spread on every trade and finished close to breakeven.</p>
+
+  <h2 id="metrics-that-matter"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Which backtest metrics actually matter?</h2>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Report line</th><th>What it tells you</th><th>Rough guide</th></tr></thead>
+    <tbody>
+      <tr><td>Total Net Profit</td><td>Total gain over the period</td><td>Positive, but read it with drawdown</td></tr>
+      <tr><td>Profit Factor</td><td>Gross profit &divide; gross loss</td><td>&gt;1.3 decent, &gt;1.5 good; near 1.0 = breakeven</td></tr>
+      <tr><td>Equity Drawdown Maximal</td><td>Worst fall including open trades</td><td>The one prop firms care about; can you live with it?</td></tr>
+      <tr><td>Balance Drawdown Maximal</td><td>Worst fall in closed-trade balance</td><td>Lower than equity drawdown; don&rsquo;t quote it alone</td></tr>
+      <tr><td>Total Trades</td><td>Sample size</td><td>100+ before the numbers mean much</td></tr>
+      <tr><td>Profit Trades (% of total)</td><td>Win rate</td><td>Meaningless without average win and loss</td></tr>
+      <tr><td>Average profit / loss trade</td><td>Size of a typical win and loss</td><td>A high win rate with small wins needs very few losses</td></tr>
+      <tr><td>Maximum consecutive losses</td><td>Worst losing streak</td><td>Size so you can survive twice this</td></tr>
+      <tr><td>Expected Payoff</td><td>Average profit per trade</td><td>Must be comfortably above your costs</td></tr>
+      <tr><td>Recovery Factor</td><td>Net profit &divide; maximum drawdown</td><td>Higher = more profit per unit of pain</td></tr>
+      <tr><td>Sharpe Ratio</td><td>Return relative to its volatility</td><td>Useful for comparing EAs tested on the same period</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>The trap:</strong> a huge net profit with a 70% drawdown and only 25 trades is not a good EA. It is a small, lucky (or curve-fitted) sample. Always read profit <em>against</em> drawdown and trade count.</p>
+
+  <h2 id="read-a-report"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How do you read a backtest report? A worked example</h2>
+  <p>Here is how we read the published tests of our own EA, Gold Scalpers Pro. All are Strategy Tester runs on real XAUUSD ticks, 0.01 lot on a $1,000 deposit; they are backtests, not live results.</p>
+  <div style="overflow-x:auto"><table>
+    <thead><tr><th>Test period</th><th>Net profit</th><th>Profit factor</th><th>Max drawdown</th><th>Trades</th></tr></thead>
+    <tbody>
+      <tr><td>14 Sep &ndash; 14 Oct 2026 (v4.50 defaults)</td><td>+$77.81</td><td>1.33</td><td>5.37%</td><td>127</td></tr>
+      <tr><td>12 Jan &ndash; 14 Sep 2026</td><td>+$99.33</td><td>1.06</td><td>25.6%</td><td>727</td></tr>
+      <tr><td>Within that: 12 Jan &ndash; 14 May 2026</td><td>&minus;$181.94</td><td colspan="3">a four-month losing stretch</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>The period changes the verdict.</strong> One month looks good (profit factor 1.33, 5% drawdown). Eight months are close to breakeven (1.06) with a 25.6% drawdown, and include a four-month stretch that lost $181.94. Had you only seen the short test, you would have expected far less pain.</li>
+    <li><strong>The win rate hides the risk.</strong> The one-month test won 83.5% of its trades, yet the average win was $2.99 against an average loss of $11.40. One loss wipes out nearly four wins, so a few bad days decide the month.</li>
+    <li><strong>Trade count gives confidence.</strong> 727 trades is a solid sample; 127 is a reasonable one. Neither proves the future, but both are far more telling than a 25-trade screenshot.</li>
+  </ul>
+  <p>The full report and the eight-month table are on our <a href="/results">backtest results</a> page, and the <a href="/blog/gold-scalpers-pro-review">developer-written review</a> lists the weaknesses.</p>
+
+  <h2 id="optimisation"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>How do you optimise without curve fitting?</h2>
   <ol>
-    <li><strong>Curve fitting</strong> — optimising inputs until the past looks perfect. It won't repeat. Test on data the EA wasn't tuned on.</li>
-    <li><strong>Ignoring spread &amp; commission</strong> — add your broker's real costs; they erode scalping edges fast.</li>
-    <li><strong>Too short a period</strong> — a few months can't show how an EA handles different regimes.</li>
-    <li><strong>Lowest-quality modelling</strong> — fine for a glance, misleading for decisions.</li>
-    <li><strong>Trusting the backtest alone</strong> — see below.</li>
+    <li><strong>Run the default inputs first</strong> and save that report as your baseline.</li>
+    <li><strong>Optimise few inputs, in sensible ranges.</strong> Every extra input gives the optimiser more ways to fit noise.</li>
+    <li><strong>Use the Forward setting</strong> (1/4 or 1/3). MT5 optimises on the first part of the range and then tests the best results on the part it never saw.</li>
+    <li><strong>Prefer plateaus to peaks.</strong> If an input of 14 is great but 13 and 15 are poor, the result is luck. Choose values where the neighbours also work.</li>
+    <li><strong>Re-test the chosen inputs on a different period</strong> with real ticks before you trust them.</li>
   </ol>
 
-  <h2 id="forward-test"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Why forward-test on demo after a backtest?</h2>
-  <p>A backtest is necessary but never sufficient. Real fills, slippage, latency and live spreads differ from history. After a solid multi-year backtest, <strong>forward-test on a demo account</strong> on your own broker for several weeks, then go live with small size under the <a href="/blog/forex-risk-management-1-percent-rule">1% risk rule</a>. This is the same honest sequence we recommend instead of trusting advertised win rates — see the debate in <a href="/blog/mt5-ea-vs-manual-trading">EA vs manual trading</a>.</p>
+  <h2 id="tester-limits"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>What can&rsquo;t the MT5 Strategy Tester simulate?</h2>
+  <ul>
+    <li><strong>News filters that read the economic calendar.</strong> The tester cannot replay MT5 calendar events, so these filters are effectively off. A backtest of such an EA includes trades it would have skipped live around news. (This applies to our EA too: its published backtests include news-time trades.)</li>
+    <li><strong>Anything that needs the internet.</strong> WebRequest calls are blocked in the tester, so licence checks, AI features, web news and Telegram messages do not run.</li>
+    <li><strong>Your real fills.</strong> Real ticks replay the market, not your orders. Slippage on fast moves, requotes and partial fills are not reproduced; the Delays setting is only an approximation.</li>
+    <li><strong>Future broker conditions.</strong> Spreads, commissions, swaps and leverage change. A test reflects the conditions recorded in the history.</li>
+  </ul>
+  <p>This is why the gap between a backtest and a live account is normal, and why the next step matters.</p>
 
-  <h2 id="backtest-gold-scalpers"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Backtesting Gold Scalpers EA</h2>
-  <p>One practical advantage of <a href="/#features">Gold Scalpers EA</a> is that the EMA indicator it uses is <strong>bundled inside the EA</strong> — so it runs in the Strategy Tester and on any PC with no extra files or "indicator not found" errors. Drop it on <code>XAUUSD</code>, set <code>M5</code>, pick a recent range with real ticks, and you can verify exactly how the colour-turn entries (the Slope line turns green = buy, red = sell) and the stop from the turn would have behaved — then demo-test before going live. That's the whole point: <strong>judge it on your own data, not our word.</strong></p>
+  <h2 id="common-mistakes"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>7 common backtesting mistakes</h2>
+  <ol>
+    <li><strong>Curve fitting</strong> &ndash; optimising inputs until the past looks perfect. It will not repeat.</li>
+    <li><strong>Testing on the wrong account type</strong> &ndash; a raw-spread test overstates a standard account, and vice versa.</li>
+    <li><strong>Forgetting commission</strong> &ndash; it erodes scalping edges fast.</li>
+    <li><strong>Too short a period</strong> &ndash; a few months cannot show how an EA handles different conditions.</li>
+    <li><strong>Low-quality modelling</strong> &ndash; Open prices only is fine for a glance, misleading for decisions.</li>
+    <li><strong>Reading the win rate on its own</strong> &ndash; always compare average win and average loss.</li>
+    <li><strong>Trusting the backtest alone</strong> &ndash; see below.</li>
+  </ol>
 
-  <h2 id="frequently-asked-questions"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Frequently asked questions</h2>
+  <h2 id="forward-test"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Why forward-test on demo after a backtest?</h2>
+  <p>A backtest is necessary but never sufficient. After a solid long backtest, <strong>forward-test on a demo account</strong> with your own broker for at least a month, or until the EA has taken enough trades to compare with the backtest. Check that the trade frequency, average win and loss and drawdown look like the test. Then go live with a small size under the <a href="/blog/forex-risk-management-1-percent-rule">1% risk rule</a>, ideally on a VPS so MT5 stays running. This is the same honest sequence we recommend instead of trusting advertised win rates; see <a href="/blog/mt5-ea-vs-manual-trading">EA vs manual trading</a>.</p>
+
+  <h2 id="backtest-gold-scalpers"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>How do you backtest Gold Scalpers Pro?</h2>
+  <p>Gold Scalpers Pro carries its three indicators (the Slope Direction Line, a ZeroLag MACD and the 50 EMA) inside the EA file, so it runs in the Strategy Tester with no extra files and no &ldquo;indicator not found&rdquo; errors. The licence check is skipped in the tester, so you can test before you activate anything.</p>
+  <ul>
+    <li>Symbol <code>XAUUSD</code> (your broker&rsquo;s name for gold), timeframe <code>M5</code>, modelling <em>Every tick based on real ticks</em>.</li>
+    <li>A recent range of at least several months; our eight-month test used 12 Jan to 14 Sep 2026.</li>
+    <li>FixedLot 0.01 per $1,000 of deposit to compare with our published figures.</li>
+    <li>Remember the news filter and the optional AI news trading do not run in the tester, as explained above.</li>
+  </ul>
+  <p>Then demo-test it on your own broker. That is the point: <strong>judge it on your own data, not our word.</strong> The <a href="/blog/gold-scalpers-pro-settings-guide">settings guide</a> explains each input.</p>
+
+  <h2 id="frequently-asked-questions"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Frequently asked questions</h2>
+
   <h3>How do I backtest an EA in MetaTrader 5?</h3>
-  <p>Open the Strategy Tester (Ctrl+R), pick the EA, symbol and timeframe, set a multi-year range with real-tick modelling, enter a realistic deposit and inputs, then run and review the report.</p>
-  <h3>What is a good profit factor?</h3>
-  <p>Above 1.3 is decent, above 1.5 is good — but only with 100+ trades over several years and realistic costs.</p>
+  <p>Open the Strategy Tester (Ctrl+R), pick the EA, symbol and timeframe, set a long date range with 'Every tick based on real ticks' modelling, enter a realistic deposit, leverage and inputs, leave optimisation off, then run. Read the report's profit factor, drawdown, number of trades and equity curve, not just net profit.</p>
+  <h3>What is a good profit factor for an EA?</h3>
+  <p>Above 1.3 is decent and above 1.5 is good, but only over 100 or more trades, several market conditions and realistic costs. A profit factor near 1.0 means the EA is close to breakeven.</p>
+  <h3>Which modelling mode should I use in the MT5 Strategy Tester?</h3>
+  <p>'Every tick based on real ticks' whenever your broker provides tick history. It replays recorded ticks and spreads. '1 minute OHLC' and 'Open prices only' are faster but can badly misjudge stops and targets on scalping EAs.</p>
+  <h3>How many trades does a backtest need?</h3>
+  <p>At least 100, and more is better. Fewer trades can look excellent by luck. Also check that the result holds across several months, not one good stretch.</p>
+  <h3>Can I set the spread in the MT5 Strategy Tester?</h3>
+  <p>Not directly as in MT4. In real-tick mode MT5 uses the spread recorded in your broker's history, so test on the same broker and account type you will trade. To test a different spread you need a custom symbol.</p>
+  <h3>Can the Strategy Tester test news filters?</h3>
+  <p>Not when the filter reads the MT5 economic calendar, because the tester cannot replay calendar events. WebRequest calls are also blocked in the tester. Any EA feature that depends on live news or web data is effectively off in a backtest.</p>
   <h3>Is backtesting enough before going live?</h3>
-  <p>No. Always forward-test on demo afterward, then start live small.</p>
-  <h3>What modelling quality should I use?</h3>
-  <p>"Every tick based on real ticks" when available; avoid drawing strong conclusions from the lowest-quality model.</p>
-  <h3>Why do backtest and live results differ?</h3>
-  <p>Spread/commission, slippage, latency, broker execution, and curve fitting. Forward-testing bridges the gap.</p>
+  <p>No. Forward-test on a demo account with your own broker for at least a month, or until the EA has taken a meaningful number of trades, then go live with a small size.</p>
 
   <div class="cta-banner">
-    <h3>An EA you can actually backtest — no extra files</h3>
-    <p>The EMA indicator is bundled inside, so Gold Scalpers EA runs in the Strategy Tester anywhere. One-time $140 · 30-day money-back guarantee.</p>
-    <a href="/checkout" class="btn btn-primary">Get Lifetime &ndash; $140 →</a>
-    <a href="/blog/best-mt5-expert-advisors-2026" class="btn btn-ghost" style="margin-left:0.5rem">Best MT5 EAs 2026</a>
+    <h3>An EA you can backtest with no extra files</h3>
+    <p>Gold Scalpers Pro carries its indicators inside, so it runs in the Strategy Tester anywhere. One-time $140 &middot; 30-day money-back guarantee.</p>
+    <a href="/checkout" class="btn btn-primary">Get Lifetime &ndash; $140</a>
+    <a href="/results" class="btn btn-ghost" style="margin-left:0.5rem">See the backtests</a>
   </div>
 </article>
 
