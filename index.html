@@ -108,10 +108,10 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Gold Scalpers EA — MetaTrader 5 Expert Advisor",
+  "name": "Gold Scalpers Pro — MetaTrader 5 Expert Advisor",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "MetaTrader 5 (Windows)",
-  "softwareVersion": "4.10",
+  "softwareVersion": "4.50",
   "applicationSubCategory": "Automated Trading Robot (Expert Advisor)",
   "description": "Gold Scalpers EA is a fully automated MetaTrader 5 Expert Advisor for XAUUSD (Gold) — a pure 5-minute (M5) gold scalper built on the Slope Direction Line and a 50-period EMA. Two triggers can open a trade and you choose which are live: the slope line crossing the 50 EMA, and the slope line changing direction. Every signal is then confirmed — the ZeroLag MACD must be on the matching side of its zero line, a range filter skips price hugging the EMA, and an optional confirmation candle must close in the signal direction. Signals are read on closed candles only. The stop loss sits at the most recent swing beyond the 50 EMA with a buffer — real market structure — and an optional width cap is there if you want one; break-even moves the stop to entry plus a locked amount once the trade is far enough ahead, and a step stop tightens it again as a position is added to. One signal opens one market order - momentum pyramiding is available and ships off, because eight months of XAUUSD tick testing came out ahead without it. An optional Prop-Firm Mode enforces percentage-based daily-loss and max-drawdown limits from the real balance baselines. It filters wide spreads, off-session hours (with a late-New-York cutoff) and high-impact news, pauses after a losing streak, and a pre-flight self-check verifies the whole setup on attach. It executes hands-free and includes a live on-chart dashboard that sizes itself to any screen, BUY/SELL signal arrows plus Telegram, mobile push and terminal alerts.",
   "url": "https://goldscalpers.com",
@@ -127,7 +127,7 @@
     "Pre-flight self-check that verifies permissions, history, spread, indicator and licence on attach",
     "Loss-streak cooldown, late-New-York cutoff and a dashboard that sizes itself to any screen",
     "Session and high-impact-news filters, plus a wide-spread guard",
-    "Risk controls: daily profit/loss limits, max-drawdown guard, spread cap, fixed-lot or %-risk sizing",
+    "Risk controls: daily profit/loss limits, max-drawdown guard, spread cap, fixed-lot sizing",
     "Live on-chart dashboard with BUY/SELL signal arrows and manual Buy/Sell/Pause/Close controls",
     "Telegram, MT5 mobile push and terminal alerts",
     "Self-contained — the indicators are bundled, so it backtests and runs anywhere"
@@ -148,7 +148,7 @@
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://goldscalpers.com/checkout",
-      "priceValidUntil": "2027-01-01"
+      "priceValidUntil": "2027-12-31"
     }
   ],
   "alternateName": [
