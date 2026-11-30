@@ -153,17 +153,18 @@
   if (laCard) {
     var LA_GETS = ['Google Maps, LinkedIn, Yelp, YellowPages, any directory', 'Email finder, website audit, activity score',
       'Live phone check: active numbers only', 'Cold email from your own account, with follow-ups',
-      'Up to 10 Gmail accounts per campaign, a daily number for each', 'Inbox safety checks before every campaign',
+      '2 Gmail accounts per campaign, a daily number for each', 'Inbox safety checks before every campaign',
       'Click tracking: who clicked, city, country, device, VPN or proxy', 'Campaign report with reply, click and bounce rates',
-      'Autopilot: daily searches, sending and summaries', '2 computers, Windows, Mac and Linux'];
+      'Daily morning summary of replies and to-dos', '2 computers, Windows, Mac and Linux'];
     var la = document.createElement('div');
     la.className = 'od-inline od-la'; la.id = 'od-inline';
     laCard.id = laCard.id || 'od-la-card';
-    la.innerHTML = '<div class="od-read"><strong>Lead Agent</strong><em>$250<small>one-time</small></em></div>' +
-      '<p class="od-fit">Lifetime access to every feature. No monthly fee, no limit on searches or leads.</p>' +
+    la.innerHTML = '<div class="od-read"><strong>Lead Agent Standard</strong><em>$47<small>one-time</small></em></div>' +
+      '<p class="od-fit">Lifetime access. No monthly fee, no limit on searches or leads.</p>' +
       '<ul class="od-gets">' + LA_GETS.map(function (g) { return '<li>' + tick + '<span>' + g + '</span></li>'; }).join('') + '</ul>' +
-      '<a class="od-pay" href="' + G + 'lead-agent?wanted=true" rel="noopener">Pay $250 for lifetime access</a>' +
+      '<a class="od-pay" href="' + G + 'lead-agent?wanted=true" rel="noopener">Pay $47 for lifetime access</a>' +
       '<p class="od-note">Checkout opens on Gumroad, a secure payment page. 14-day money-back guarantee.</p>' +
+      '<p class="od-note"><a href="https://www.digistore24.com/product/780097" rel="noopener">Agency, $250</a>: 10 Gmail accounts, autopilot, CRM push, 10 computers.</p>' +
       '<button type="button" class="od-more od-cmp" aria-expanded="false" aria-controls="' + laCard.id + '">See every feature</button>';
     laCard.classList.add('od-target');
     laCard.parentNode.insertBefore(la, laCard);
