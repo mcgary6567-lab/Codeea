@@ -842,7 +842,8 @@ function hide_secrets(array $st): array {
     $base = track_base(); $base = substr($base, 0, -2); // …/licence/api/
     $st['digistoreIpnUrl'] = $base . 'ipn/digistore';
     $st['gumroadPingUrl'] = $st['gumroadSecret'] !== '' ? $base . 'ipn/gumroad?s=' . $st['gumroadSecret'] : '';
-    $st['adsCsvUrl'] = $st['adsSecret'] !== '' ? $base . 'ads/conversions.csv?k=' . $st['adsSecret'] : '';
+    // Google Ads only accepts addresses ending in .csv, so the secret sits in the path.
+    $st['adsCsvUrl'] = $st['adsSecret'] !== '' ? $base . 'ads/' . $st['adsSecret'] . '/conversions.csv' : '';
     return $st;
 }
 
@@ -965,11 +966,11 @@ function record_ad_sale(array $params, float $value, string $currency, string $o
     });
 }
 
-/** GET api/ads/conversions.csv?k=<secret> — sales from Google ads in the 90 days, in Google Ads' upload format. */
-function ads_conversions_csv(): void {
+/** GET api/ads/<secret>/conversions.csv (or api/ads/conversions.csv?k=<secret>) — sales from Google ads in the last 90 days, in Google Ads' upload format. */
+function ads_conversions_csv(string $given): void {
     $s = read_store();
     $secret = (string) ($s['settings']['adsSecret'] ?? '');
-    if ($secret === '' || !hash_equals($secret, (string) ($_GET['k'] ?? ''))) { http_response_code(403); header('Content-Type: text/plain'); echo 'Forbidden'; exit; }
+    if ($secret === '' || !hash_equals($secret, $given)) { http_response_code(403); header('Content-Type: text/plain'); echo 'Forbidden'; exit; }
     $name = str_replace([',', '"', "\n", "\r"], ' ', (string) ($s['settings']['adsConversionName'] ?: 'Lead Agent purchase'));
     $since = now_ms() - 90 * 86400000;
     header('Content-Type: text/csv; charset=utf-8');
@@ -1304,7 +1305,8 @@ try {
     }
     if ($route === 'ipn/digistore' && $method === 'POST') ipn_digistore();
     if ($route === 'ipn/gumroad' && $method === 'POST') ipn_gumroad();
-    if ($route === 'ads/conversions.csv' && $method === 'GET') ads_conversions_csv();
+    if ($route === 'ads/conversions.csv' && $method === 'GET') ads_conversions_csv((string) ($_GET['k'] ?? ''));
+    if (($parts[0] ?? '') === 'ads' && count($parts) === 3 && $parts[2] === 'conversions.csv' && $method === 'GET') ads_conversions_csv((string) $parts[1]);
     if ($route === 'health') ok_out(['service' => 'lead-agent-licence', 'time' => now_ms(), 'ready' => is_file(key_file())]);
     if ($route === 'public-key') { $k = public_jwk(); $k ? ok_out(['publicKey' => $k]) : fail_out('not_set_up', 'Finish setup in the admin panel first.', 404); }
     if (in_array($route, ['activate', 'claim', 'check', 'release'], true)) {
