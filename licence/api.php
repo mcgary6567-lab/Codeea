@@ -978,8 +978,13 @@ function ads_conversions_csv(string $given): void {
     // Google Ads Data Manager reads the first line as the column names, so there is no "Parameters:" line;
     // each time carries its own time zone instead.
     echo "Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency,Order ID,Event Source\r\n";
-    foreach ($s['adSales'] ?? [] as $r) {
-        if (($r['at'] ?? 0) < $since) continue;
+    $rows = array_values(array_filter($s['adSales'] ?? [], fn($r) => ($r['at'] ?? 0) >= $since));
+    if (!$rows) {
+        // Data Manager needs one data row to read the column types. This example has a made-up click ID and a
+        // date in 2000, so Google rejects it and never counts it; it disappears once a real sale is listed.
+        echo "EXAMPLE_ROW_NOT_A_REAL_CLICK," . $name . ",2000-01-01 00:00:00+00:00,0.00,USD,example-row,WEB\r\n";
+    }
+    foreach ($rows as $r) {
         $order = str_replace([',', '"', "\n", "\r"], '', (string) ($r['order'] ?? '')) ?: ('LA' . (int) $r['at']);
         echo $r['gclid'] . ',' . $name . ',' . gmdate('Y-m-d H:i:s', (int) floor($r['at'] / 1000)) . '+00:00,'
             . number_format((float) $r['value'], 2, '.', '') . ',' . $r['currency'] . ',' . $order . ",WEB\r\n";
