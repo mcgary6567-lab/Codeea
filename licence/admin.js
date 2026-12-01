@@ -697,6 +697,7 @@
     f.elements.ipapiKey.placeholder = st.ipapiKeySet ? 'Saved (type a new key to replace it)' : 'Not set';
     f.elements.digistorePassphrase.placeholder = st.digistorePassphraseSet ? 'Saved (type a new one to replace it)' : 'Not set';
     $('#ipn-ds').value = st.digistoreIpnUrl || ''; $('#ipn-gr').value = st.gumroadPingUrl || 'Press Save settings to create it';
+    $('#ads-csv').value = st.adsCsvUrl || 'Press Save settings to create it';
     renderBlocked().catch(() => {});
     $('#pubkey').textContent = state.publicKey ? JSON.stringify(state.publicKey) : 'Not created yet.';
     $('#server-info').textContent = `PHP ${state.serverInfo.php} · data saved privately outside the website folder`;

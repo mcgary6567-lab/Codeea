@@ -188,6 +188,9 @@
         <label>Digistore24 IPN passphrase<input name="digistorePassphrase" type="password" autocomplete="off" placeholder="Not set"><span class="hint">The "SHA passphrase" you set on the Digistore24 IPN connection. Leave blank to keep the saved one.</span></label>
         <label>Digistore24 IPN address<input id="ipn-ds" readonly><span class="hint">Paste into Digistore24: Settings → Integrations (IPN) → Generic.</span></label>
         <label class="full">Gumroad Ping address<input id="ipn-gr" readonly><span class="hint">Paste into Gumroad: Settings → Advanced → Ping. Keep it private: it contains a secret.</span></label>
+        <h2>Google Ads sales</h2>
+        <label>Conversion name<input name="adsConversionName" placeholder="Lead Agent purchase"><span class="hint">Must match the name of the "import from clicks" conversion action in Google Ads exactly.</span></label>
+        <label class="full">Google Ads upload address<input id="ads-csv" readonly><span class="hint">Google Ads → Goals → Uploads → Schedules → HTTPS. Lists Gumroad sales that came from a Google ad (last 90 days). Keep it private: it contains a secret.</span></label>
         <h2>Click tracking</h2>
         <label class="switch"><input type="checkbox" name="trackingOn"><span></span>Record link clicks for buyers who switch on click tracking (each buyer sees only their own clicks)</label>
         <label>ipapi.is API key<input name="ipapiKey" type="password" autocomplete="off" placeholder="Not set"><span class="hint">For city, VPN, proxy and Tor detection on clicks: a free account at ipapi.is gives 1,000 lookups a day, commercial use allowed. Without a key only the country and city of about 30 clicks a day are found, and VPNs are guessed from the network name. Leave blank to keep the saved key.</span></label>
@@ -228,6 +231,6 @@
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="modal-card" id="modal-card"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="admin.js?v=2026113001"></script>
+<script src="admin.js?v=2026113003"></script>
 </body>
 </html>

@@ -77,6 +77,9 @@ function default_store(): array {
             'agencyProducts' => '',
             'digistorePassphrase' => '',
             'gumroadSecret' => '',
+            // Google Ads: the secret in the address Google Ads reads sales from (api/ads/conversions.csv?k=…)
+            'adsSecret' => '',
+            'adsConversionName' => 'Lead Agent purchase',
             'upgradeUrl' => '',
             'messageTemplate' => "Hi {name},\n\nThank you for buying {product}!\n\nInstall it, open it, and enter your name and this email address: {email}. It activates in a few seconds and works on {devices} computers.\n\nIf you ever need it, your licence key is: {key}\n\nAny questions, just reply to this email.\n\n{seller}",
         ],
@@ -824,6 +827,8 @@ function admin_settings(): void {
         if (isset($b['upgradeUrl'])) { $u = trim((string) $b['upgradeUrl']); $st['upgradeUrl'] = preg_match('#^https://[^\s"<>]+$#i', $u) ? $u : ''; }
         if (isset($b['digistorePassphrase']) && trim((string) $b['digistorePassphrase']) !== '') $st['digistorePassphrase'] = trim((string) $b['digistorePassphrase']);
         if (!empty($b['newGumroadSecret']) || $st['gumroadSecret'] === '') $st['gumroadSecret'] = bin2hex(random_bytes(16));
+        if (!empty($b['newAdsSecret']) || $st['adsSecret'] === '') $st['adsSecret'] = bin2hex(random_bytes(16));
+        if (isset($b['adsConversionName'])) $st['adsConversionName'] = clean_text($b['adsConversionName'], 100) ?: 'Lead Agent purchase';
         $save = true;
         return $st;
     });
@@ -837,6 +842,7 @@ function hide_secrets(array $st): array {
     $base = track_base(); $base = substr($base, 0, -2); // …/licence/api/
     $st['digistoreIpnUrl'] = $base . 'ipn/digistore';
     $st['gumroadPingUrl'] = $st['gumroadSecret'] !== '' ? $base . 'ipn/gumroad?s=' . $st['gumroadSecret'] : '';
+    $st['adsCsvUrl'] = $st['adsSecret'] !== '' ? $base . 'ads/conversions.csv?k=' . $st['adsSecret'] : '';
     return $st;
 }
 
@@ -924,6 +930,10 @@ function ipn_gumroad(): void {
         http_response_code(403); echo 'ERROR'; exit;
     }
     $ids = array_filter(array_map('strtolower', [(string) ($p['permalink'] ?? ''), (string) ($p['short_product_id'] ?? ''), (string) ($p['product_id'] ?? '')]));
+    // Any paid sale that came from a Google ad (the site adds gclid to the Gumroad link) is kept for Google Ads.
+    $isSale = ($p['resource_name'] ?? 'sale') === 'sale' && ($p['refunded'] ?? '') !== 'true' && ($p['test'] ?? '') !== 'true';
+    $adClick = $isSale ? record_ad_sale(is_array($p['url_params'] ?? null) ? $p['url_params'] : [], ((int) ($p['price'] ?? 0)) / 100,
+        (string) ($p['currency'] ?? 'usd'), clean_text($p['sale_id'] ?? $p['order_number'] ?? '', 40), 'Gumroad') : false;
     $done = ['result' => 'ignored'];
     if (array_intersect($ids, product_ids((string) $s0['settings']['agencyProducts']))) {
         $refund = ($p['resource_name'] ?? '') === 'refund' || ($p['refunded'] ?? '') === 'true' || ($p['disputed'] ?? '') === 'true';
@@ -936,8 +946,41 @@ function ipn_gumroad(): void {
         });
         $done['email'] = $email;
     }
-    log_event('ipn', ['source' => 'gumroad', 'product' => implode('/', $ids)] + $done);
+    log_event('ipn', ['source' => 'gumroad', 'product' => implode('/', $ids), 'adClick' => $adClick] + $done);
     echo 'OK'; exit;
+}
+
+/** Keep a paid sale that carries a Google click ID. Returns true when one was saved. */
+function record_ad_sale(array $params, float $value, string $currency, string $order, string $source): bool {
+    $gclid = preg_replace('/[^A-Za-z0-9_-]/', '', (string) ($params['gclid'] ?? ''));
+    if ($gclid === '' || strlen($gclid) > 200) return false;
+    $currency = strtoupper(preg_replace('/[^a-z]/i', '', $currency)) ?: 'USD';
+    return (bool) with_store(function (&$s, &$save) use ($gclid, $value, $currency, $order, $source) {
+        $list = $s['adSales'] ?? [];
+        foreach ($list as $r) if ($order !== '' && ($r['order'] ?? '') === $order) return false; // Gumroad retries a ping
+        $list[] = ['at' => now_ms(), 'gclid' => $gclid, 'value' => round($value, 2), 'currency' => $currency, 'order' => $order, 'source' => $source];
+        $s['adSales'] = array_slice($list, -1000);
+        $save = true;
+        return true;
+    });
+}
+
+/** GET api/ads/conversions.csv?k=<secret> — sales from Google ads in the 90 days, in Google Ads' upload format. */
+function ads_conversions_csv(): void {
+    $s = read_store();
+    $secret = (string) ($s['settings']['adsSecret'] ?? '');
+    if ($secret === '' || !hash_equals($secret, (string) ($_GET['k'] ?? ''))) { http_response_code(403); header('Content-Type: text/plain'); echo 'Forbidden'; exit; }
+    $name = str_replace([',', '"', "\n", "\r"], ' ', (string) ($s['settings']['adsConversionName'] ?: 'Lead Agent purchase'));
+    $since = now_ms() - 90 * 86400000;
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo "Parameters:TimeZone=+0000\r\n";
+    echo "Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency\r\n";
+    foreach ($s['adSales'] ?? [] as $r) {
+        if (($r['at'] ?? 0) < $since) continue;
+        echo $r['gclid'] . ',' . $name . ',' . gmdate('Y-m-d H:i:s', (int) floor($r['at'] / 1000)) . ',' . number_format((float) $r['value'], 2, '.', '') . ',' . $r['currency'] . "\r\n";
+    }
+    exit;
 }
 
 function admin_password(): void {
@@ -1261,6 +1304,7 @@ try {
     }
     if ($route === 'ipn/digistore' && $method === 'POST') ipn_digistore();
     if ($route === 'ipn/gumroad' && $method === 'POST') ipn_gumroad();
+    if ($route === 'ads/conversions.csv' && $method === 'GET') ads_conversions_csv();
     if ($route === 'health') ok_out(['service' => 'lead-agent-licence', 'time' => now_ms(), 'ready' => is_file(key_file())]);
     if ($route === 'public-key') { $k = public_jwk(); $k ? ok_out(['publicKey' => $k]) : fail_out('not_set_up', 'Finish setup in the admin panel first.', 404); }
     if (in_array($route, ['activate', 'claim', 'check', 'release'], true)) {
