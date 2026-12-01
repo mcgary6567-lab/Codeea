@@ -1309,7 +1309,8 @@ try {
     if ($route === 'ipn/digistore' && $method === 'POST') ipn_digistore();
     if ($route === 'ipn/gumroad' && $method === 'POST') ipn_gumroad();
     if ($route === 'ads/conversions.csv' && $method === 'GET') ads_conversions_csv((string) ($_GET['k'] ?? ''));
-    if (($parts[0] ?? '') === 'ads' && count($parts) === 3 && $parts[2] === 'conversions.csv' && $method === 'GET') ads_conversions_csv((string) $parts[1]);
+    // Any …/ads/<secret>/<name>.csv works: Google Ads caches the columns per address, so a new name forces a fresh read.
+    if (($parts[0] ?? '') === 'ads' && count($parts) === 3 && preg_match('/^[a-z0-9_-]{1,40}\.csv$/i', $parts[2]) && $method === 'GET') ads_conversions_csv((string) $parts[1]);
     if ($route === 'health') ok_out(['service' => 'lead-agent-licence', 'time' => now_ms(), 'ready' => is_file(key_file())]);
     if ($route === 'public-key') { $k = public_jwk(); $k ? ok_out(['publicKey' => $k]) : fail_out('not_set_up', 'Finish setup in the admin panel first.', 404); }
     if (in_array($route, ['activate', 'claim', 'check', 'release'], true)) {
