@@ -975,11 +975,14 @@ function ads_conversions_csv(string $given): void {
     $since = now_ms() - 90 * 86400000;
     header('Content-Type: text/csv; charset=utf-8');
     header('Cache-Control: no-store');
-    echo "Parameters:TimeZone=+0000\r\n";
-    echo "Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency\r\n";
+    // Google Ads Data Manager reads the first line as the column names, so there is no "Parameters:" line;
+    // each time carries its own time zone instead.
+    echo "Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency,Order ID,Event Source\r\n";
     foreach ($s['adSales'] ?? [] as $r) {
         if (($r['at'] ?? 0) < $since) continue;
-        echo $r['gclid'] . ',' . $name . ',' . gmdate('Y-m-d H:i:s', (int) floor($r['at'] / 1000)) . ',' . number_format((float) $r['value'], 2, '.', '') . ',' . $r['currency'] . "\r\n";
+        $order = str_replace([',', '"', "\n", "\r"], '', (string) ($r['order'] ?? '')) ?: ('LA' . (int) $r['at']);
+        echo $r['gclid'] . ',' . $name . ',' . gmdate('Y-m-d H:i:s', (int) floor($r['at'] / 1000)) . '+00:00,'
+            . number_format((float) $r['value'], 2, '.', '') . ',' . $r['currency'] . ',' . $order . ",WEB\r\n";
     }
     exit;
 }
