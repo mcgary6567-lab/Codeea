@@ -164,7 +164,6 @@
       '<ul class="od-gets">' + LA_GETS.map(function (g) { return '<li>' + tick + '<span>' + g + '</span></li>'; }).join('') + '</ul>' +
       '<a class="od-pay" href="' + G + 'lead-agent?wanted=true" rel="noopener">Pay $47 for lifetime access</a>' +
       '<p class="od-note">Checkout opens on Gumroad, a secure payment page. 14-day money-back guarantee.</p>' +
-      '<p class="od-note"><a href="https://www.digistore24.com/product/780097" rel="noopener">Agency, $250</a>: 10 Gmail accounts, autopilot, CRM push, 10 computers.</p>' +
       '<button type="button" class="od-more od-cmp" aria-expanded="false" aria-controls="' + laCard.id + '">See every feature</button>';
     laCard.classList.add('od-target');
     laCard.parentNode.insertBefore(la, laCard);
