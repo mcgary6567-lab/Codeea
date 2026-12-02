@@ -7,7 +7,7 @@ Last updated: 2026-11-14. The product is also referred to as "Gold Scalpers EA".
 ## Product facts: Gold Scalpers Pro
 - Type: automated trading robot (Expert Advisor) for MetaTrader 5. Gold (XAUUSD) only, M5 chart. Version 4.50 (October 2026) on the website.
 - Price: $99 one-time, lifetime licence, all updates, 30-day money-back guarantee. No subscription.
-- Where it is sold: goldscalpers.com/checkout (card and wallet payments through Gumroad, or PayPal) and the MQL5 Market (product 191087). A free edition, "Gold Scalpers EA", is on the MQL5 Market (product 184515).
+- Where it is sold: goldscalpers.com/checkout (card and wallet payments through Gumroad, PayPal, or crypto) and the MQL5 Market (product 191087). A free edition, "Gold Scalpers EA", is on the MQL5 Market (product 184515).
 - Entries: two triggers, both on by default. (1) The Slope Direction Line crosses the 50 EMA. (2) The Slope line changes direction on the correct side of the 50 EMA. Every signal must also pass a ZeroLag MACD filter, a chop filter, a confirmation candle, a spread cap and a news pause. Only closed candles count.
 - Exits: a stop loss on every trade, set when the order is sent. Break-even lock at +300 pips. Targets of 1,200 pips (cross entries) and 300 pips (turn entries).
 - Position sizing: a fixed lot (FixedLot). The backtests use 0.01 lot per $1,000.
