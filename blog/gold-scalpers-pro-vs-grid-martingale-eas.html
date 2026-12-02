@@ -24,9 +24,7 @@
 <meta name="twitter:description" content="Why grid and martingale gold EAs look smooth until they blow up, the maths of one gold spike, and how a stop-loss EA like Gold Scalpers Pro compares.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Gold Scalpers Pro vs Grid and Martingale Gold EAs: What the Smooth Curve Hides", "datePublished": "2026-10-26", "dateModified": "2026-11-27", "author": {"@type": "Organization", "name": "Gold Scalpers", "url": "https://goldscalpers.com"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/apple-touch-icon.png"}}, "mainEntityOfPage": "https://goldscalpers.com/blog/gold-scalpers-pro-vs-grid-martingale-eas", "image": "https://goldscalpers.com/og-image.png", "description": "Why grid and martingale gold EAs look smooth until they blow up, the maths of one gold spike, and how a stop-loss EA like Gold Scalpers Pro compares."}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Gold Scalpers Pro vs Grid and Martingale Gold EAs: What the Smooth Curve Hides", "datePublished": "2026-10-26", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://goldscalpers.com/author/ihsan-ullah#person", "name": "Ihsan Ullah", "url": "https://goldscalpers.com/author/ihsan-ullah"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/apple-touch-icon.png"}}, "mainEntityOfPage": "https://goldscalpers.com/blog/gold-scalpers-pro-vs-grid-martingale-eas", "image": "https://goldscalpers.com/og-image.png", "description": "Why grid and martingale gold EAs look smooth until they blow up, the maths of one gold spike, and how a stop-loss EA like Gold Scalpers Pro compares."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do martingale gold EAs have such smooth equity curves?", "acceptedAnswer": {"@type": "Answer", "text": "Because they hide losing trades by adding bigger positions instead of closing them. Small wins keep printing until a move is large enough that the stacked positions cannot recover, and the account loses months of gains in hours."}}, {"@type": "Question", "name": "How do I know if an EA uses a grid or martingale?", "acceptedAnswer": {"@type": "Answer", "text": "Look for no stop loss, many positions open at once, lot sizes that grow after a loss, an average loss far larger than the average win in the full report, and a balance curve that is perfectly straight while the equity curve dips deeply."}}, {"@type": "Question", "name": "Is Gold Scalpers Pro a grid EA?", "acceptedAnswer": {"@type": "Answer", "text": "No. It opens one entry per signal with a stop loss set at market structure when the order is sent. Its optional pyramiding only adds to winning trades and ships switched off."}}, {"@type": "Question", "name": "What is the difference between the free Gold Scalpers EA and Gold Scalpers Pro?", "acceptedAnswer": {"@type": "Answer", "text": "The free edition is a simpler EMA 9/21 crossover EA with a 50 EMA trend filter and a hard stop. Pro adds the M5 Slope / 50 EMA system, structure stops, session and news filters, Prop-Firm Mode, the drawdown warning, the dashboard and the AI news reader."}}]}</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://goldscalpers.com"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://goldscalpers.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Gold Scalpers Pro vs Grid & Martingale Gold EAs", "item": "https://goldscalpers.com/blog/gold-scalpers-pro-vs-grid-martingale-eas"}]}
@@ -69,7 +67,7 @@
     <span class="blog-tag">Expert Advisors</span>
     <h1>Gold Scalpers Pro vs Grid and Martingale Gold EAs: What the Smooth Curve Hides</h1>
     <div class="article-meta"><span>&#128197; October 26, 2026</span><span>&#9201; 8 min read</span></div>
-    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By the Gold Scalpers developer &middot; Disclosure: we sell Gold Scalpers Pro &middot; 2026-10-26</div>
+    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By <a href="/author/ihsan-ullah">Ihsan Ullah</a>, the developer of Gold Scalpers Pro &middot; Disclosure: we sell Gold Scalpers Pro &middot; 2026-10-26</div>
   </div>
 </section>
 
@@ -128,6 +126,13 @@
   <p>No. It opens one entry per signal with a stop loss set at market structure when the order is sent. Its optional pyramiding only adds to winning trades and ships switched off.</p>
   <h3>What is the difference between the free Gold Scalpers EA and Gold Scalpers Pro?</h3>
   <p>The free edition is a simpler EMA 9/21 crossover EA with a 50 EMA trend filter and a hard stop. Pro adds the M5 Slope / 50 EMA system, structure stops, session and news filters, Prop-Firm Mode, the drawdown warning, the dashboard and the AI news reader.</p>
+
+  <h2 id="sources"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Sources and further reading</h2>
+  <ul class="sources-list">
+    <li><a href="https://www.mql5.com/en/market/rules" target="_blank" rel="noopener">MQL5 Market rules</a> &ndash; what MetaQuotes checks before a product is published</li>
+    <li><a href="https://www.metatrader5.com/en/terminal/help/algotrading/testing_report" target="_blank" rel="noopener">MetaTrader 5 help: testing report</a> &ndash; what each line of the report means</li>
+    <li><a href="https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/fraudadv_forex.html" target="_blank" rel="noopener">CFTC: forex fraud advisory</a> &ndash; warning signs of trading scams</li>
+  </ul>
 </article>
 
 <!-- related-posts:start -->

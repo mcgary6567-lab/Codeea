@@ -23,8 +23,8 @@
 <meta name="twitter:description" content="How to create TradingView Pine Script alerts: alert() vs alertcondition(), stop repainting with barstate.isconfirmed, webhooks and plan limits, with code.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pine Script Trading Alerts: Complete 2026 Guide","datePublished":"2026-05-09","dateModified":"2026-11-27","author":{"@type":"Organization","name":"Gold Scalpers","url":"https://goldscalpers.com/"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"image":"https://goldscalpers.com/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/pine-script-trading-alerts-guide"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Pine Script?","acceptedAnswer":{"@type":"Answer","text":"Pine Script is TradingView's proprietary scripting language used to create custom indicators, strategies, and alerts. It runs server-side on TradingView's infrastructure and supports real-time market data, technical analysis functions, and webhook integrations."}},{"@type":"Question","name":"What is the difference between alert() and alertcondition()?","acceptedAnswer":{"@type":"Answer","text":"alert() is a Pine Script v4+ function that fires alerts dynamically with custom messages built from real-time variables. alertcondition() is the legacy method using static text strings. Use alert() for dynamic content, alertcondition() for simple boolean triggers."}},{"@type":"Question","name":"Do Pine Script alerts work with free TradingView?","acceptedAnswer":{"@type":"Answer","text":"Free TradingView accounts can use Pine Script alerts but only one active alert at a time and no webhook URLs. Webhook delivery to Telegram, Discord, or trade automation services requires a paid TradingView plan (Essential or higher) with two-factor authentication turned on."}},{"@type":"Question","name":"Can Pine Script execute trades automatically?","acceptedAnswer":{"@type":"Answer","text":"Pine Script cannot execute trades directly. It can output webhook JSON that relay services like PineConnector or TradersPost convert into broker orders via API."}},{"@type":"Question","name":"How do I prevent repainting alerts?","acceptedAnswer":{"@type":"Answer","text":"Use alert.freq_once_per_bar_close instead of alert.freq_once_per_bar. Wrap logic in barstate.isconfirmed checks. Avoid lookahead.on parameter in security() calls. Test by comparing bar history vs real-time behavior."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pine Script Trading Alerts: Complete 2026 Guide", "datePublished": "2026-05-09", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://goldscalpers.com/author/ihsan-ullah#person", "name": "Ihsan Ullah", "url": "https://goldscalpers.com/author/ihsan-ullah"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/og-image.png", "width": 1200, "height": 630}}, "image": "https://goldscalpers.com/og-image.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://goldscalpers.com/blog/pine-script-trading-alerts-guide"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use alertcondition() in a strategy?","acceptedAnswer":{"@type":"Answer","text":"No. A strategy with alertcondition() calls compiles, but TradingView will not let you create alerts from them. In a strategy, use alert() calls, order-fill alerts, or both."}},{"@type":"Question","name":"Why did my alert fire when the signal is not on the chart?","acceptedAnswer":{"@type":"Answer","text":"The signal most likely appeared while the bar was still open and disappeared by the close. This is repainting. Fire alerts once per bar close and check barstate.isconfirmed so alerts only use closed bars."}},{"@type":"Question","name":"Do I need to recreate an alert after editing my script?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you create an alert, TradingView saves a copy of the script, its inputs, the symbol and the timeframe. Later changes do not reach the existing alert, so delete it and create a new one."}},{"@type":"Question","name":"Can a free TradingView account send webhook alerts?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView's pricing page lists webhook notifications for paid plans only, and webhooks also need two-factor authentication on the account. The free Basic plan currently lists price alerts but no technical alerts."}},{"@type":"Question","name":"What is the difference between {{time}} and {{timenow}}?","acceptedAnswer":{"@type":"Answer","text":"{{time}} is the time of the bar that triggered the alert, in UTC. {{timenow}} is the moment the alert actually fired, rounded to the nearest second. Both use the format yyyy-MM-ddTHH:mm:ssZ."}},{"@type":"Question","name":"Can Pine Script place trades on its own?","acceptedAnswer":{"@type":"Answer","text":"No. Pine Script does not send live orders to a broker by itself. An alert can post a message to a webhook, and a separate service or program you choose has to turn that message into an order."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"Pine Script Trading Alerts Guide","item":"https://goldscalpers.com/blog/pine-script-trading-alerts-guide"}]}</script>
   <meta name="google-adsense-account" content="ca-pub-9114456539687234">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9114456539687234" crossorigin="anonymous"></script>
@@ -63,82 +63,166 @@
   <div class="article-hero-inner">
     <span class="blog-tag">Pine Script</span>
     <h1>Pine Script Trading Alerts: Complete 2026 Guide for TradingView</h1>
-    <div class="article-meta"><span>📅 May 9, 2026</span><span>⏱ 8 min read</span></div>
-    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By Gold Scalpers Research Team · Reviewed for accuracy 2026-07-07</div>
+    <div class="article-meta"><span>📅 May 9, 2026</span><span>⏱ 9 min read</span></div>
+    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By <a href="/author/ihsan-ullah">Ihsan Ullah</a> · Updated 2 December 2026</div>
   </div>
 </section>
 
 <article class="article-body">
-<p><strong>Pine Script trading alerts</strong> are notifications triggered by custom logic in TradingView indicators. Pine Script provides two alert mechanisms: the modern <code>alert()</code> function for dynamic messages, and the legacy <code>alertcondition()</code> for static boolean triggers.</p>
+  <p><strong>Short answer:</strong> In Pine Script v5 and v6, <code>alertcondition()</code> works only in indicators and takes a fixed message with placeholders such as <code>{{ticker}}</code> and <code>{{close}}</code>. <code>alert()</code> works in indicators and strategies and builds its message in code. Fire alerts on bar close to avoid repainting. Webhooks need a paid plan and two-factor authentication.</p>
 
-  <p><strong>Short answer:</strong> Pine Script has two alert functions: <code>alert()</code> for dynamic messages that include live values, and the legacy <code>alertcondition()</code> for static text. To avoid repainting, fire once per bar close, wrap the logic in <code>barstate.isconfirmed</code> and avoid <code>lookahead.on</code>. To send alerts to a webhook, choose &ldquo;Any alert() function call&rdquo; and paste your URL; webhooks need a paid plan (Essential or higher) and two-factor authentication.</p>
+  <p>A Pine Script alert is a message TradingView sends when your script's logic says so. TradingView's servers run the alert around the clock and deliver it by app notification, email or webhook, even when you are logged out.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>What Are the Two Pine Script Alert Functions?</h2>
-  <table>
-    <thead><tr><th>Function</th><th>Version</th><th>Best For</th></tr></thead>
-    <tbody>
-      <tr><td><code>alert()</code></td><td>v4+</td><td>Dynamic messages with real-time variables</td></tr>
-      <tr><td><code>alertcondition()</code></td><td>v3+ (legacy)</td><td>Static text alerts</td></tr>
-    </tbody>
-  </table>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>The alert() Function</h2>
-  <pre>//@version=6
-indicator("Custom Alert", overlay=true)
-rsi = ta.rsi(close, 14)
-if rsi &lt; 30
-    msg = "BUY @ " + str.tostring(close)
-    alert(msg, alert.freq_once_per_bar_close)</pre>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>How Do You Avoid Repainting Alerts?</h2>
-  <ol>
-    <li>Use <code>alert.freq_once_per_bar_close</code></li>
-    <li>Wrap logic in <code>if barstate.isconfirmed</code></li>
-    <li>Avoid <code>lookahead.on</code></li>
-    <li>Test history vs real-time behavior – they should match</li>
-  </ol>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Do You Send Pine Script Alerts to a Webhook?</h2>
-  <ol>
-    <li>Build alert message as JSON or HTML in Pine Script</li>
-    <li>Click ⏰ → Create Alert in TradingView</li>
-    <li>Set Condition to "Any alert() function call"</li>
-    <li>Enable Notifications → Webhook URL</li>
-    <li>Paste your endpoint URL</li>
-  </ol>
-  <p>Where the webhook can send the order next, from relay services to an MT5 EA, is covered in <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>.</p>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Many Alerts Does Each TradingView Plan Allow?</h2>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>What is the difference between alertcondition() and alert()?</h2>
+  <p><code>alertcondition()</code> declares a condition that shows up in the alert dialog. You create one alert per condition and choose how often it can fire. <code>alert()</code> is a normal function call. Whenever the script runs it, an alert event is raised, and one alert in the dialog catches every <code>alert()</code> call in the script.</p>
   <div class="tbl-scroll"><table>
-    <thead><tr><th>Plan</th><th>Active Alerts</th><th>Webhooks</th></tr></thead>
+    <thead><tr><th>Feature</th><th><code>alertcondition()</code></th><th><code>alert()</code></th></tr></thead>
     <tbody>
-      <tr><td>Basic (free)</td><td>A few price alerts</td><td>❌ No</td></tr>
-      <tr><td>Essential</td><td>About 20</td><td>✅ Yes</td></tr>
-      <tr><td>Plus</td><td>About 100</td><td>✅ Yes</td></tr>
-      <tr><td>Premium</td><td>About 400</td><td>✅ Yes</td></tr>
-      <tr><td>Ultimate</td><td>The most (up to about 1,000)</td><td>✅ Yes</td></tr>
+      <tr><td>Script types</td><td>Indicators only. It compiles in a strategy, but no alert can be created from it.</td><td>Indicators and strategies</td></tr>
+      <tr><td>Where you write it</td><td>Global scope only, starting at column zero. It cannot go inside an <code>if</code> block.</td><td>Anywhere, usually inside an <code>if</code> block</td></tr>
+      <tr><td>Message</td><td>A constant string fixed at compile time. Live values come from placeholders.</td><td>A series string built in code, for example with <code>str.tostring()</code></td></tr>
+      <tr><td>Trigger frequency</td><td>Chosen in the alert dialog</td><td>Set in code with <code>alert.freq_*</code></td></tr>
+      <tr><td>In the alert dialog</td><td>Each call appears as its own condition, listed by its title</td><td>One option: &ldquo;Any alert() function call&rdquo;</td></tr>
+      <tr><td>Best for</td><td>Simple yes/no signals that other people will set up from your indicator</td><td>Messages with live values, several signals in one alert, strategy alerts and JSON for webhooks</td></tr>
     </tbody>
   </table></div>
-  <p>TradingView changes its plans and limits from time to time, so check its pricing page for the current numbers. Webhook alerts also need two-factor authentication on your account.</p>
+  <p>A practical rule: if you share an indicator and want users to pick &ldquo;Buy signal&rdquo; or &ldquo;Sell signal&rdquo; from a list, use <code>alertcondition()</code>. If you need the price, a stop level or a JSON payload in the message, use <code>alert()</code>.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Common Patterns</h2>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>How often does alert() fire?</h2>
+  <p>The second argument of <code>alert()</code> sets the frequency. There are three options:</p>
+  <ul>
+    <li><code>alert.freq_once_per_bar</code> is the default. Only the first call on each realtime bar triggers an alert.</li>
+    <li><code>alert.freq_once_per_bar_close</code> triggers only when the realtime bar closes and the call runs on that final update.</li>
+    <li><code>alert.freq_all</code> triggers on every call during the realtime bar, which can mean many alerts per bar.</li>
+  </ul>
+  <p>Alerts only fire on realtime bars. Historical bars never send anything. Strategies are a special case: by default they calculate once at the close of each bar, so an <code>alert()</code> in a strategy fires at most once, at bar close. Setting <code>calc_on_every_tick = true</code> in <code>strategy()</code> lets calls run while the bar is still forming.</p>
 
-  <h3>Pattern 1: Multi-filter signal</h3>
-  <pre>signal = isOversold and isVolumeSpike and isRangeFilter and twoGreens
-if signal
-    msg = '{"action":"buy","entry":' + str.tostring(close) + '}'
-    alert(msg, alert.freq_once_per_bar_close)</pre>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>What does a working Pine Script alert look like?</h2>
+  <p>This Pine v6 indicator shows both methods side by side. It plots two EMAs and raises an alert when they cross.</p>
+  <pre><code>//@version=6
+indicator("EMA cross alerts", overlay = true)
 
-  <h3>Pattern 2: HTML formatting (Telegram)</h3>
-  <pre>msg = "🎯 &lt;b&gt;BUY SIGNAL&lt;/b&gt;\n📍 Entry: &lt;code&gt;" + str.tostring(close) + "&lt;/code&gt;"
-alert(msg, alert.freq_once_per_bar_close)</pre>
-  <p>To receive these messages in a Telegram chat, follow the <a href="/blog/telegram-trading-alerts-setup">Telegram trading alerts setup</a>.</p>
+fastLen = input.int(9, "Fast EMA")
+slowLen = input.int(21, "Slow EMA")
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+plot(fast, "Fast EMA", color.orange)
+plot(slow, "Slow EMA", color.blue)
+
+longSignal  = ta.crossover(fast, slow)
+shortSignal = ta.crossunder(fast, slow)
+
+// Method 1: alertcondition() in global scope, fixed text plus placeholders
+alertcondition(longSignal, "EMA cross up", "{{ticker}} {{interval}}: EMA cross up at {{close}}")
+alertcondition(shortSignal, "EMA cross down", "{{ticker}} {{interval}}: EMA cross down at {{close}}")
+
+// Method 2: alert() with a JSON message built in code, sent at bar close
+if barstate.isconfirmed and (longSignal or shortSignal)
+    side = longSignal ? "buy" : "sell"
+    msg = '{"symbol":"' + syminfo.ticker + '","side":"' + side + '","price":' + str.tostring(close) + ',"tf":"' + timeframe.period + '"}'
+    alert(msg, alert.freq_once_per_bar_close)</code></pre>
+  <p>The <code>barstate.isconfirmed</code> check and <code>alert.freq_once_per_bar_close</code> both mean &ldquo;only on a closed bar&rdquo;; using both is belt and braces. The EMA cross is only an example. For an RSI version, see <a href="/blog/what-is-rsi-in-trading">what RSI is in trading</a>.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>How do you create the alert in TradingView?</h2>
+  <p>Adding a script to a chart does not create an alert. You make one in the alert dialog:</p>
+  <ol>
+    <li>Add the script to the chart and open the Create alert dialog from the alarm-clock icon.</li>
+    <li>In the Condition field, select your script.</li>
+    <li>For an indicator that uses <code>alert()</code>, choose <strong>Any alert() function call</strong>, usually the first option. For an <code>alertcondition()</code>, choose its title instead.</li>
+    <li>For a strategy, choose <strong>Order fills and alert() function calls</strong>, <strong>Order fills only</strong> or <strong>alert() function calls only</strong>.</li>
+    <li>For <code>alertcondition()</code> alerts, set the trigger frequency, such as once per bar close.</li>
+    <li>Choose how to be notified (app, email, webhook URL) and save.</li>
+  </ol>
+  <p>When you create an alert, TradingView saves a copy of the script, its inputs, the symbol and the timeframe. Later edits to the code or the chart do not reach that alert. After changing anything, delete the old alert and create a new one.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>Which placeholders can you use in alert messages?</h2>
+  <p>Placeholders are words in double curly braces that TradingView replaces with live values when the alert fires. They are documented for <code>alertcondition()</code> messages and for text you type into the alert dialog's Message box. The common ones:</p>
+  <ul>
+    <li><code>{{ticker}}</code> and <code>{{exchange}}</code>: the symbol and its exchange.</li>
+    <li><code>{{open}}</code>, <code>{{high}}</code>, <code>{{low}}</code>, <code>{{close}}</code>, <code>{{volume}}</code>: values of the bar that triggered the alert.</li>
+    <li><code>{{time}}</code>: the bar's time in UTC, in the format <code>yyyy-MM-ddTHH:mm:ssZ</code>.</li>
+    <li><code>{{timenow}}</code>: the time the alert actually fired, in the same format.</li>
+    <li><code>{{interval}}</code>: the chart timeframe.</li>
+    <li><code>{{plot_0}}</code> to <code>{{plot_19}}</code>, or <code>{{plot("Title")}}</code>: values of the script's plots.</li>
+  </ul>
+  <p>With <code>alert()</code>, the message comes from your code, not from the dialog. The documented way to add live values is to build the string yourself, as in the example above, with <code>syminfo.ticker</code>, <code>timeframe.period</code> and <code>str.tostring()</code>.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>How do strategy alerts work?</h2>
+  <p>A strategy can send two kinds of events: <code>alert()</code> calls and order fills. Order-fill alerts fire when the strategy's simulated orders fill. Their message is written in the alert dialog and can use strategy-only placeholders, for example:</p>
+  <ul>
+    <li><code>{{strategy.order.action}}</code>: buy or sell.</li>
+    <li><code>{{strategy.order.contracts}}</code> and <code>{{strategy.order.price}}</code>: the size and price of the fill.</li>
+    <li><code>{{strategy.order.id}}</code> and <code>{{strategy.order.comment}}</code>: the order's ID and comment.</li>
+    <li><code>{{strategy.position_size}}</code> and <code>{{strategy.market_position}}</code>: the position after the fill.</li>
+  </ul>
+  <p>For a custom message per order, pass <code>alert_message</code> to <code>strategy.entry()</code>, <code>strategy.exit()</code>, <code>strategy.close()</code> or <code>strategy.order()</code>, then put <code>{{strategy.order.alert_message}}</code> in the dialog's Message box. Orders without an <code>alert_message</code> send an empty string there. Other placeholders cannot be used inside <code>alert_message</code> itself.</p>
+  <p>A typical order-fill message for a webhook looks like this:</p>
+  <pre><code>{"action":"{{strategy.order.action}}","contracts":"{{strategy.order.contracts}}","symbol":"{{ticker}}","price":"{{strategy.order.price}}","time":"{{timenow}}"}</code></pre>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>How do you send Pine Script alerts to a webhook?</h2>
+  <p>A webhook is a URL that receives the alert as an HTTP POST request, with your message as the request body. Paste the URL into the Webhook URL field under Notifications when you create the alert. Points from TradingView's webhook help page worth knowing:</p>
+  <ul>
+    <li>Webhooks are only allowed when two-factor authentication is on for your account, and the pricing page lists them for paid plans only.</li>
+    <li>If the message is valid JSON, it is sent with an <code>application/json</code> header. Anything else goes as <code>text/plain</code>.</li>
+    <li>Only ports 80 and 443 are accepted, and IPv6 is not supported.</li>
+    <li>If your server takes longer than three seconds to respond, the request is cancelled. Reply quickly and do slow work afterwards.</li>
+    <li>TradingView advises against putting credentials or other sensitive data in the message body.</li>
+    <li>Delivery can occasionally fail. The alert log has a Webhook status column for checking.</li>
+  </ul>
+  <p>One missing quote turns JSON into plain text, so validate it. For where the message can go next, see <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>, or the <a href="/blog/telegram-trading-alerts-setup">Telegram trading alerts setup</a> if you only want the signal on your phone.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Why do alerts repaint, and why alert on bar close?</h2>
+  <p>While a bar is open, its <code>close</code> is just the latest price, and <code>high</code> and <code>low</code> can still change. A cross can appear halfway through a bar, fire an alert, and be gone by the close. On the chart's history that signal never existed, so the alert looks like a false one. This is repainting.</p>
+  <ul>
+    <li>Use <code>alert.freq_once_per_bar_close</code> for <code>alert()</code>, or once per bar close in the dialog for <code>alertcondition()</code>. TradingView's docs call this the simplest fix.</li>
+    <li>Guard logic with <code>barstate.isconfirmed</code> so it only runs on the bar's final update.</li>
+    <li>Treat higher-timeframe values from <code>request.security()</code> with care. They change until the higher-timeframe bar closes. Do not use <code>lookahead = barmerge.lookahead_on</code> unless you also offset the series by <code>[1]</code>.</li>
+    <li>Compare live alerts with the chart history for a few days. They should match.</li>
+  </ul>
+  <p>Bar-close alerts arrive later than intrabar ones, because they wait for the bar to finish. TradingView also notes that firing on bar close does not prevent every kind of repainting.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>How many alerts does each TradingView plan allow?</h2>
+  <p>Pine Script alerts count as technical alerts, which are separate from simple price alerts. These are the limits shown on TradingView's pricing page on 2 December 2026:</p>
+  <div class="tbl-scroll"><table>
+    <thead><tr><th>Plan</th><th>Active technical alerts</th><th>Active price alerts</th><th>Webhooks</th><th>Alert duration</th></tr></thead>
+    <tbody>
+      <tr><td>Basic (free)</td><td>Not included</td><td>3</td><td>No</td><td>1 month</td></tr>
+      <tr><td>Essential</td><td>20</td><td>20</td><td>Yes</td><td>2 months</td></tr>
+      <tr><td>Plus</td><td>100</td><td>100</td><td>Yes</td><td>2 months</td></tr>
+      <tr><td>Premium</td><td>400</td><td>400</td><td>Yes</td><td>No expiry</td></tr>
+      <tr><td>Ultimate</td><td>1,000</td><td>1,000</td><td>Yes</td><td>No expiry</td></tr>
+    </tbody>
+  </table></div>
+  <p>TradingView changes plans and limits from time to time, so check the <a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">pricing page</a> before you buy. If you are still choosing a platform, our <a href="/blog/tradingview-vs-metatrader">TradingView vs MetaTrader 5 comparison</a> covers alerts and automation on both.</p>
 
   <div class="cta-banner">
-    <h3>Want a Robot That Trades for You?</h3>
-    <p>Gold Scalpers Pro is an MT5 Expert Advisor for gold (XAUUSD) on M5, not a TradingView indicator. Like a non-repainting alert, it acts only on closed candles. $99 one-time, 30-day money-back guarantee.</p>
-    <p><a href="/checkout" class="btn btn-primary">Get Lifetime &ndash; $99</a></p>
+    <h3>Want a robot that trades for you?</h3>
+    <p>Gold Scalpers Pro is a MetaTrader 5 Expert Advisor for gold (XAUUSD) on the M5 chart, not a TradingView script. Like a bar-close alert, it acts only on closed candles, and every trade has a stop loss. 30-day money-back guarantee.</p>
+    <p><a href="/checkout" class="btn btn-primary">See Gold Scalpers Pro</a></p>
   </div>
+
+  <h2 id="faq"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Frequently asked questions</h2>
+  <h3>Can I use alertcondition() in a strategy?</h3>
+  <p>No. A strategy with alertcondition() calls compiles, but TradingView will not let you create alerts from them. In a strategy, use alert() calls, order-fill alerts, or both.</p>
+  <h3>Why did my alert fire when the signal is not on the chart?</h3>
+  <p>The signal most likely appeared while the bar was still open and disappeared by the close. This is repainting. Fire alerts once per bar close and check barstate.isconfirmed so alerts only use closed bars.</p>
+  <h3>Do I need to recreate an alert after editing my script?</h3>
+  <p>Yes. When you create an alert, TradingView saves a copy of the script, its inputs, the symbol and the timeframe. Later changes do not reach the existing alert, so delete it and create a new one.</p>
+  <h3>Can a free TradingView account send webhook alerts?</h3>
+  <p>No. TradingView's pricing page lists webhook notifications for paid plans only, and webhooks also need two-factor authentication on the account. The free Basic plan currently lists price alerts but no technical alerts.</p>
+  <h3>What is the difference between {{time}} and {{timenow}}?</h3>
+  <p>{{time}} is the time of the bar that triggered the alert, in UTC. {{timenow}} is the moment the alert actually fired, rounded to the nearest second. Both use the format yyyy-MM-ddTHH:mm:ssZ.</p>
+  <h3>Can Pine Script place trades on its own?</h3>
+  <p>No. Pine Script does not send live orders to a broker by itself. An alert can post a message to a webhook, and a separate service or program you choose has to turn that message into an order.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Sources and further reading</h2>
+  <ul>
+    <li><a href="https://www.tradingview.com/pine-script-docs/concepts/alerts/" target="_blank" rel="noopener">Pine Script User Manual: Alerts</a> &ndash; alert(), alertcondition(), frequencies and order-fill events.</li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000597494-how-to-create-alerts-from-pine-scripts/" target="_blank" rel="noopener">TradingView Help: Alerts on alert() function</a> &ndash; the condition options in the alert dialog.</li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000531021-how-to-use-a-variable-value-in-alert/" target="_blank" rel="noopener">TradingView Help: Variable values in alerts</a> &ndash; the full list of placeholders.</li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000529348-about-webhooks/" target="_blank" rel="noopener">TradingView Help: About webhooks</a> &ndash; two-factor authentication, ports, timeout and IP addresses.</li>
+    <li><a href="https://www.tradingview.com/pricing/" target="_blank" rel="noopener">TradingView pricing</a> &ndash; current alert limits and features by plan.</li>
+  </ul>
 </article>
 
 <!-- related-posts:start -->

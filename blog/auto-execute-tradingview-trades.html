@@ -23,8 +23,8 @@
 <meta name="twitter:description" content="Three ways to auto-execute trades from TradingView signals – relay services, MT4/MT5 EAs, and self-hosted webhooks. Complete pros, cons, and setup steps.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Auto-Execute Trades from TradingView: Complete 2026 Setup Guide","datePublished":"2026-05-05","dateModified":"2026-11-27","author":{"@type":"Organization","name":"Gold Scalpers","url":"https://goldscalpers.com/"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"image":"https://goldscalpers.com/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/auto-execute-tradingview-trades"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can TradingView auto-execute trades?","acceptedAnswer":{"@type":"Answer","text":"TradingView itself cannot auto-execute trades from indicator signals. Auto-execution requires a webhook relay service (PineConnector, TradersPost) that receives TradingView alerts and forwards orders to your broker via API. A paid TradingView plan (Essential or higher) with two-factor authentication is required for webhook support."}},{"@type":"Question","name":"What is PineConnector?","acceptedAnswer":{"@type":"Answer","text":"PineConnector is a webhook relay service that forwards TradingView alerts to MetaTrader 4 and MetaTrader 5 via an Expert Advisor. It costs $25/month and supports any MT4/MT5 broker. Setup takes 30-60 minutes and requires a VPS running MT4/MT5 24/7."}},{"@type":"Question","name":"How fast is auto-execution?","acceptedAnswer":{"@type":"Answer","text":"Typical signal-to-fill latency is 1-3 seconds: TradingView fires alert (instant), webhook reaches relay service (less than 500ms), relay forwards to broker EA (less than 500ms), EA places order with broker (less than 1 second). VPS latency to broker matters most for scalping strategies."}},{"@type":"Question","name":"Do prop firms allow auto-execution?","acceptedAnswer":{"@type":"Answer","text":"Rules differ by firm and change often. Some firms restrict third-party copy and relay tools, while others, such as FTMO, allow algorithmic trading and EAs with conditions. Read your firm's own rules before using auto-execution. Violations void your account without payout. Some firms allow proprietary EAs you build yourself."}},{"@type":"Question","name":"What VPS should I use for auto-trading?","acceptedAnswer":{"@type":"Answer","text":"For latency-sensitive strategies, use Forex-specialized VPS providers like ForexVPS ($19/month) or Beeks Financial ($35/month) which co-locate near major broker servers. For less latency-sensitive use, Contabo ($7/month) works fine. Avoid generic AWS/Azure for trading VPS due to higher latency."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Auto-Execute Trades from TradingView: Complete 2026 Setup Guide", "datePublished": "2026-05-05", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://goldscalpers.com/author/ihsan-ullah#person", "name": "Ihsan Ullah", "url": "https://goldscalpers.com/author/ihsan-ullah"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/og-image.png", "width": 1200, "height": 630}}, "image": "https://goldscalpers.com/og-image.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://goldscalpers.com/blog/auto-execute-tradingview-trades"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can TradingView auto-execute trades by itself?","acceptedAnswer":{"@type":"Answer","text":"Not from alerts alone. An alert can send a webhook, but something outside TradingView must turn it into an order: a broker that accepts webhooks, a bridge service, or your own receiver plus an MT5 Expert Advisor."}},{"@type":"Question","name":"Do TradingView webhooks need a paid plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Webhook alerts need a paid TradingView plan, and TradingView only allows them when two-factor authentication is turned on. Check the TradingView pricing page for the plans that currently include them."}},{"@type":"Question","name":"Can MetaTrader 5 receive a TradingView webhook directly?","acceptedAnswer":{"@type":"Answer","text":"Not in a simple way. An EA has no built-in web server to accept incoming requests. The usual pattern is a small receiver that stores each signal and an EA that polls it with WebRequest."}},{"@type":"Question","name":"Is it safe to put a secret token in the alert message?","acceptedAnswer":{"@type":"Answer","text":"A token that only your receiver recognises is the usual way to reject fake requests. Never put a broker password or TradingView login in the message. Use HTTPS and replace the token if it leaks."}},{"@type":"Question","name":"What happens if a webhook fails to arrive?","acceptedAnswer":{"@type":"Answer","text":"The trade does not happen. TradingView cancels the request if your server takes longer than three seconds and says webhooks can occasionally fail. Check the Webhook status column in the alert log."}},{"@type":"Question","name":"Do prop firms allow auto-executed TradingView trades?","acceptedAnswer":{"@type":"Answer","text":"It depends on the firm and account type, and rules change often. Some allow EAs with conditions, others restrict third-party tools. Read your firm's own rules before connecting any automation."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"How to Auto-Execute TradingView Trades","item":"https://goldscalpers.com/blog/auto-execute-tradingview-trades"}]}</script>
   <meta name="google-adsense-account" content="ca-pub-9114456539687234">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9114456539687234" crossorigin="anonymous"></script>
@@ -63,87 +63,154 @@
   <div class="article-hero-inner">
     <span class="blog-tag">Automation</span>
     <h1>Auto-Execute Trades from TradingView: Complete 2026 Setup Guide</h1>
-    <div class="article-meta"><span>📅 May 5, 2026</span><span>⏱ 10 min read</span></div>
-    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By Gold Scalpers Research Team · Reviewed for accuracy 2026-07-07</div>
+    <div class="article-meta"><span>📅 May 5, 2026</span><span>⏱ 8 min read</span></div>
+    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By <a href="/author/ihsan-ullah">Ihsan Ullah</a> · Updated 2 December 2026</div>
   </div>
 </section>
 
 <article class="article-body">
-<p>Manual trading from TradingView signals works – until you miss one because you stepped away, slept, or got distracted. Auto-execution removes the human bottleneck. Signal fires → broker executes within 3 seconds, while you sleep.</p>
-  <p><strong>Short answer:</strong> TradingView cannot send indicator alerts straight to a broker, so auto-execution needs a relay: signal, webhook, relay service, broker API. The most accessible path is PineConnector with MT4/MT5 and a VPS, about $60 a month in total. TradersPost suits US brokers, and a self-hosted Cloudflare Worker costs $0 but needs coding. Test on demo for 30+ days before going live.</p>
+  <p><strong>Short answer:</strong> TradingView does not place trades from alerts on its own. To auto-execute, a Pine Script alert sends a webhook (an HTTP POST) to a bridge service or your own receiver, which passes the order to a broker API or a MetaTrader 5 Expert Advisor. Webhooks need a paid TradingView plan with two-factor authentication.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Why Can&rsquo;t TradingView Execute Trades on Its Own?</h2>
-  <p><a href="/blog/tradingview-vs-metatrader">TradingView's broker integration</a> is for <strong>manual click trading only</strong>. <a href="/blog/pine-script-trading-alerts-guide">Indicator alerts</a> cannot directly trigger broker orders. Auto-execution requires a relay service:</p>
-  <p><code>TradingView signal → Webhook → Relay → Broker API → Order filled</code></p>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>How Does a TradingView Alert Become a Trade?</h2>
+  <p>Every working setup follows the same chain, and each link can fail on its own:</p>
+  <ol>
+    <li><strong>Pine Script alert.</strong> Your indicator or strategy meets a condition and TradingView fires an alert on its servers. Our <a href="/blog/pine-script-trading-alerts-guide">Pine Script alerts guide</a> covers alerts that do not repaint.</li>
+    <li><strong>Webhook URL.</strong> TradingView sends a POST request to that address with your alert message as the body.</li>
+    <li><strong>Bridge or receiver.</strong> A service checks the request is genuine and turns it into an order instruction.</li>
+    <li><strong>Execution.</strong> A broker API, or an MT5 Expert Advisor, places the order on your account.</li>
+  </ol>
+  <p>TradingView&rsquo;s trading panel lets you connect a supported broker and trade from the chart, but that is click trading. Alerts do not route orders through it.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Path 1: PineConnector (MT4/MT5)</h2>
-  <p><strong>Best for:</strong> Forex traders using MetaTrader (90% of retail forex).</p>
-  <ul>
-    <li>✅ Works with any MT4/MT5 broker</li>
-    <li>✅ 30-60 min setup</li>
-    <li>✅ $25/month</li>
-    <li>❌ Requires VPS ($7-15/month)</li>
-  </ul>
-  <p><strong>Monthly cost:</strong> a paid TradingView plan, a PineConnector subscription and a VPS (check each provider&rsquo;s current pricing).</p>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>What Are the Three Ways to Auto-Execute TradingView Alerts?</h2>
+  <p><strong>1. A broker or exchange that accepts webhooks.</strong> Some brokers and crypto exchanges run their own endpoint for TradingView alerts. You paste their URL and message format into the alert. It is the shortest chain, but only if your broker offers it, and only with the order types they support.</p>
+  <p><strong>2. A third-party bridge service.</strong> A bridge receives your webhook and forwards it to your broker, often through an EA you install in MetaTrader, usually for a monthly fee. You are giving a company the power to place orders on your account, so check its security and whether your broker or prop firm allows it.</p>
+  <p><strong>3. Your own receiver plus an MT5 EA.</strong> You run a small web service that accepts the webhook, and an Expert Advisor collects the signal and trades. It is the most work, but every rule is yours and nothing sits in between.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Path 2: TradersPost (US Brokers)</h2>
-  <p><strong>Best for:</strong> US traders using Interactive Brokers, Tradier, Alpaca.</p>
-  <ul>
-    <li>✅ No VPS required</li>
-    <li>✅ Supports stocks, options, futures, crypto</li>
-    <li>❌ $29-99/month</li>
-    <li>❌ US brokers only</li>
-  </ul>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Path 3: Self-Hosted Cloudflare Worker</h2>
-  <p><strong>Best for:</strong> Developers wanting full control.</p>
-  <ul>
-    <li>✅ $0/month (Cloudflare free tier)</li>
-    <li>✅ Full control</li>
-    <li>❌ Requires coding (~150 lines TS)</li>
-    <li>❌ You handle security and uptime</li>
-  </ul>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>How Do the Three Methods Compare?</h2>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>How Do the Three Approaches Compare?</h2>
   <table>
-    <thead><tr><th>Method</th><th>Brokers</th><th>Cost/mo</th><th>Setup</th></tr></thead>
+    <thead><tr><th>Approach</th><th>Setup effort</th><th>Cost type</th><th>Reliability</th><th>Control</th></tr></thead>
     <tbody>
-      <tr><td>PineConnector</td><td>MT4, MT5</td><td>$25 + VPS</td><td>30-60 min</td></tr>
-      <tr><td>TradersPost</td><td>IBKR, Tradier, Alpaca</td><td>$29-99</td><td>15-30 min</td></tr>
-      <tr><td>Self-Hosted</td><td>Any with API</td><td>$0</td><td>4-8 hours</td></tr>
+      <tr><td>Broker or exchange webhook</td><td>Low</td><td>Usually part of your broker account</td><td>Depends on the broker; fewest moving parts</td><td>Low: their format and order types</td></tr>
+      <tr><td>Third-party bridge</td><td>Low to medium</td><td>Subscription, plus a VPS if it needs MT5 running</td><td>Depends on the service and on MT5 staying online</td><td>Medium: their features and limits</td></tr>
+      <tr><td>Self-hosted receiver + MT5 EA</td><td>High: you write and maintain code</td><td>Hosting and a VPS, plus your time</td><td>As good as your code and monitoring</td><td>Full</td></tr>
     </tbody>
   </table>
+  <p>None of them improves the signal. A weak strategy just loses faster when automated. Our <a href="/blog/tradingview-vs-metatrader">TradingView vs MetaTrader comparison</a> covers what each platform does well.</p>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>What Are the Risks of Auto-Execution?</h2>
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>How Does a Self-Hosted Receiver Connect to MT5?</h2>
+  <p>An MT5 Expert Advisor has no simple way to listen for incoming web requests, so TradingView cannot call it directly. The usual design flips the direction:</p>
+  <ul>
+    <li><strong>The receiver</strong> is a small HTTPS endpoint. It checks the token, saves the signal with an ID and a time, and replies at once.</li>
+    <li><strong>The EA</strong> runs on a timer and asks the receiver for new signals with MQL5&rsquo;s <code>WebRequest</code> function, then checks each one and places the order.</li>
+  </ul>
+  <p>Details from the documentation that shape the design:</p>
+  <ul>
+    <li>TradingView only sends webhooks to ports 80 and 443, and cancels the request if your server takes longer than three seconds. Store the signal and answer first.</li>
+    <li><code>WebRequest</code> only reaches URLs added to the allowed list under Tools, Options, Expert Advisors. It cannot be called from an indicator and does not run in the Strategy Tester.</li>
+    <li><code>WebRequest</code> pauses the EA until the server replies, so keep the timeout short.</li>
+  </ul>
+  <p>Polling more often cuts delay but sends more requests. Every few seconds is a reasonable start for strategies that trade closed candles.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>What Should the Webhook Message Contain?</h2>
+  <p>If the message is valid JSON, TradingView sends it as <code>application/json</code>; otherwise as plain text. TradingView fills placeholders such as <code>{{ticker}}</code>, <code>{{close}}</code> and <code>{{timenow}}</code> when the alert fires, and strategy alerts add values such as <code>{{strategy.order.action}}</code>.</p>
+  <pre><code>{
+  "token": "replace-with-a-long-random-secret",
+  "id": "{{ticker}}-{{timenow}}",
+  "symbol": "{{ticker}}",
+  "action": "{{strategy.order.action}}",
+  "price": "{{close}}",
+  "sl_points": 300,
+  "tp_points": 600,
+  "sent_at": "{{timenow}}"
+}</code></pre>
+  <ul>
+    <li><strong>token</strong> lets the receiver reject requests that did not come from your alert.</li>
+    <li><strong>id</strong> lets the EA skip a signal it has already traded, so a double alert does not open two positions.</li>
+    <li><strong>symbol</strong> needs mapping: your broker may call gold XAUUSD, GOLD or XAUUSD with a suffix.</li>
+    <li><strong>price</strong> and <strong>sent_at</strong> let the EA reject signals that are too old or where price has moved too far.</li>
+    <li><strong>sl_points</strong> and <strong>tp_points</strong> are distances, so the EA sets stops from its own fill price, not TradingView&rsquo;s feed.</li>
+  </ul>
+  <p>Leave lot size out, or treat it as a maximum. Let the EA size each trade from balance and stop distance; see the <a href="/blog/forex-risk-management-1-percent-rule">1% risk rule</a>.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>How Do You Keep a Trading Webhook Secure?</h2>
+  <ul>
+    <li><strong>Use HTTPS</strong> so the message and token are encrypted in transit.</li>
+    <li><strong>Check a secret token</strong> on every request. Make it long and random, and change it if it ever appears in public, such as in a screenshot.</li>
+    <li><strong>Never send passwords.</strong> TradingView warns against putting login details in the webhook body.</li>
+    <li><strong>Allow-list TradingView&rsquo;s IP addresses</strong>, which it publishes, so your server can refuse others. IPv6 is not supported for webhooks.</li>
+    <li><strong>Cap what a signal can do.</strong> The EA should enforce allowed symbols, a maximum lot and a maximum number of open trades.</li>
+  </ul>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>How Much Latency and Slippage Should You Expect?</h2>
+  <p>There is no fixed number. Delay builds up at each step: the alert firing, the webhook crossing the internet, any bridge, the EA&rsquo;s polling interval and your broker&rsquo;s execution. The polling interval is often the largest part you control.</p>
+  <p>Slippage, the gap between the alert price and your fill, grows in fast markets, around news and in thin hours. To limit it:</p>
+  <ul>
+    <li>Set a maximum price deviation in the EA and skip the trade beyond it.</li>
+    <li>Alert on closed candles, so a signal cannot vanish before the bar ends.</li>
+  </ul>
+  <p>Fast scalping strategies suffer most. A good TradingView backtest can look very different once real delay and spreads are added.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>What Happens When Your PC or VPS Is Off?</h2>
+  <p>Alerts run on TradingView&rsquo;s servers, so they fire whether or not your browser is open. What breaks depends on which link is down:</p>
+  <ul>
+    <li><strong>Receiver or bridge down:</strong> the webhook fails and the signal is lost.</li>
+    <li><strong>Receiver up, MT5 off:</strong> signals pile up. On restart the EA must discard old ones, or it opens stale trades all at once.</li>
+    <li><strong>Open trades:</strong> a stop loss and take profit sent with the order sit at your broker and still work. Exits the EA manages itself, such as trailing stops, do not.</li>
+  </ul>
+  <p>That is why MT5 setups usually run on a VPS. Alerts also expire: TradingView says standard alerts last up to two months, with open-ended alerts on higher plans.</p>
+
+  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>How Should You Test Before Going Live?</h2>
   <ol>
-    <li><strong>Slippage:</strong> 1-2 pips on 1M scalping = 5-10% of TP target</li>
-    <li><strong>Spreads:</strong> theoretical entries differ from real fills</li>
-    <li><strong>VPS downtime:</strong> reboots = missed trades</li>
-    <li><strong>News events:</strong> auto-execution doesn't pause for NFP/FOMC</li>
-    <li><strong>Prop firm rules:</strong> many restrict relay or copy tools; check your firm&rsquo;s own rules (see <a href="/prop-firms/">prop firm EA rules</a>)</li>
+    <li>Send alerts to a test receiver and confirm every placeholder arrives filled in.</li>
+    <li>Connect the EA to a <strong>demo account</strong> at the broker you plan to use live. New to EAs? Start with <a href="/blog/how-to-install-ea-on-mt5">installing an EA on MT5</a>.</li>
+    <li>Send a wrong token, a duplicate ID, an old timestamp and an unknown symbol. Each should be rejected and logged.</li>
+    <li>Restart MT5 and the VPS while signals arrive, and check nothing trades twice or late.</li>
+    <li>Compare demo fills with the TradingView signals to see what delay and slippage cost you.</li>
+    <li>Go live at the smallest size your broker allows, and increase only once live matches demo.</li>
   </ol>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Position Sizing</h2>
-  <p>Your indicator outputs entry/SL/TP. It does NOT calculate lot size. Most account blow-ups in auto-trading come from this gap. Use a lot size calculator add-on or set fixed lot sizes.</p>
-
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Which Path Should Most Traders Choose?</h2>
-  <ol>
-    <li>A paid TradingView plan with webhooks (Essential or higher)</li>
-    <li>PineConnector ($25/mo)</li>
-    <li>VPS ($7-15/mo)</li>
-    <li><a href="/blog/how-to-install-ea-on-mt5">Install PineConnector EA on MT5</a></li>
-    <li>Test on demo for 30+ days</li>
-    <li>Go live at 0.5% risk for first 50 trades</li>
-  </ol>
+  <h2 id="checklist"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>What Should You Check Before Trusting It With Real Money?</h2>
+  <ul>
+    <li>Alerts fire on closed candles and the strategy does not repaint.</li>
+    <li>The receiver uses HTTPS, checks a token and replies within three seconds.</li>
+    <li>The EA rejects duplicate IDs and stale signals.</li>
+    <li>Symbols are mapped to your broker&rsquo;s names.</li>
+    <li>Lots are sized from account risk, with caps on lot size and open trades.</li>
+    <li>Every order is sent with a stop loss.</li>
+    <li>You have a news rule: pause around high-impact releases or accept wider spreads knowingly.</li>
+    <li>MT5 runs on a VPS and you are notified if the EA or receiver stops.</li>
+    <li>You check the Webhook status column and the EA journal daily at first.</li>
+    <li>Your broker and prop firm allow it (see our <a href="/prop-firms/">prop firm EA rules</a>), and you know when your alerts expire.</li>
+  </ul>
 
   <div class="cta-banner">
     <h3>Prefer a Gold Robot That Runs Inside MT5?</h3>
-    <p>Gold Scalpers Pro is an Expert Advisor for MetaTrader 5 that trades gold (XAUUSD) on the M5 chart itself, with a stop loss on every trade, so no TradingView webhook or relay is needed. It does need MT5 running, which in practice means a VPS.</p>
-    <p><a href="/checkout" class="btn btn-primary">Get Lifetime &ndash; $99</a></p>
+    <p>Gold Scalpers Pro is an Expert Advisor for MetaTrader 5 that trades gold (XAUUSD) on the M5 chart. It makes its own decisions and does not take TradingView webhooks, so there is no alert or bridge to maintain. Every trade has a stop loss, with no grid or martingale. It needs MT5 running, which in practice means a VPS.</p>
+    <p><a href="/checkout" class="btn btn-primary">Get Gold Scalpers Pro</a></p>
   </div>
 
-  <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusion</h2>
-  <p>Auto-execution from TradingView is genuinely possible. PineConnector + MT4/MT5 + VPS is the most accessible path at ~$60/month total. Forward-test 30 days before going live. Never skip news pauses or position sizing rules.</p>
+  <h2 id="faq"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Frequently Asked Questions</h2>
+  <h3>Can TradingView auto-execute trades by itself?</h3>
+  <p>Not from alerts alone. An alert can send a webhook, but something outside TradingView must turn it into an order: a broker that accepts webhooks, a bridge service, or your own receiver plus an MT5 Expert Advisor.</p>
+  <h3>Do TradingView webhooks need a paid plan?</h3>
+  <p>Yes. Webhook alerts need a paid TradingView plan, and TradingView only allows them when two-factor authentication is turned on. Check the TradingView pricing page for the plans that currently include them.</p>
+  <h3>Can MetaTrader 5 receive a TradingView webhook directly?</h3>
+  <p>Not in a simple way. An EA has no built-in web server to accept incoming requests. The usual pattern is a small receiver that stores each signal and an EA that polls it with WebRequest.</p>
+  <h3>Is it safe to put a secret token in the alert message?</h3>
+  <p>A token that only your receiver recognises is the usual way to reject fake requests. Never put a broker password or TradingView login in the message. Use HTTPS and replace the token if it leaks.</p>
+  <h3>What happens if a webhook fails to arrive?</h3>
+  <p>The trade does not happen. TradingView cancels the request if your server takes longer than three seconds and says webhooks can occasionally fail. Check the Webhook status column in the alert log.</p>
+  <h3>Do prop firms allow auto-executed TradingView trades?</h3>
+  <p>It depends on the firm and account type, and rules change often. Some allow EAs with conditions, others restrict third-party tools. Read your firm's own rules before connecting any automation.</p>
+
+  <h2 id="sources"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Sources and Further Reading</h2>
+  <ul>
+    <li><a href="https://www.tradingview.com/support/solutions/43000529348-about-webhooks/" target="_blank" rel="noopener">TradingView: About webhooks</a></li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000520149-about-tradingview-alerts/" target="_blank" rel="noopener">TradingView: Introduction to TradingView alerts</a></li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000531021-how-to-use-a-variable-value-in-alert/" target="_blank" rel="noopener">TradingView: How to use a variable value in alert</a></li>
+    <li><a href="https://www.tradingview.com/pine-script-docs/concepts/alerts/" target="_blank" rel="noopener">Pine Script User Manual: Alerts</a></li>
+    <li><a href="https://www.mql5.com/en/docs/network/webrequest" target="_blank" rel="noopener">MQL5 Reference: WebRequest</a></li>
+  </ul>
 </article>
 
 <!-- related-posts:start -->

@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Send TradingView alerts to Telegram with entry, stop and target: make a bot with BotFather, get your chat ID, add the webhook. Needs a paid TradingView plan.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Set Up Telegram Trading Alerts in 5 Minutes","datePublished":"2026-05-05","dateModified":"2026-11-27","author":{"@type":"Organization","name":"Gold Scalpers","url":"https://goldscalpers.com/"},"publisher":{"@type":"Organization","name":"Gold Scalpers","logo":{"@type":"ImageObject","url":"https://goldscalpers.com/og-image.png","width":1200,"height":630}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://goldscalpers.com/blog/telegram-trading-alerts-setup"},"image":"https://goldscalpers.com/og-image.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Set Up Telegram Trading Alerts in 5 Minutes", "datePublished": "2026-05-05", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://goldscalpers.com/author/ihsan-ullah#person", "name": "Ihsan Ullah", "url": "https://goldscalpers.com/author/ihsan-ullah"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/og-image.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://goldscalpers.com/blog/telegram-trading-alerts-setup"}, "image": "https://goldscalpers.com/og-image.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I send TradingView alerts to Telegram?","acceptedAnswer":{"@type":"Answer","text":"Create a Telegram bot via @BotFather, get the bot token, get your chat ID via @userinfobot, then configure the TradingView alert webhook URL to https://api.telegram.org/bot[TOKEN]/sendMessage with chat_id and HTML-formatted message text in the payload."}},{"@type":"Question","name":"Are Telegram trading alerts free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Telegram Bot API is free and unlimited for personal use. The only paid component is TradingView Pro tier, which is required to send webhook alerts."}},{"@type":"Question","name":"Can I use Telegram alerts for free TradingView accounts?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView free tier does not support webhook alerts to external URLs. You need at least Pro ($14.95/month) to use Telegram alert integration."}},{"@type":"Question","name":"Why are my Telegram alerts not arriving?","acceptedAnswer":{"@type":"Answer","text":"Most common causes: wrong chat ID, bot has not been started in your chat (send /start to the bot first), webhook URL has typos in the bot token, or message body uses special HTML characters that break the parse_mode."}},{"@type":"Question","name":"How do I format Telegram alerts with entry, stop loss, and take profit?","acceptedAnswer":{"@type":"Answer","text":"Use HTML parse_mode in the webhook payload. Format the message with line breaks (\\n) and bold tags around price levels."}}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"Telegram Trading Alerts Setup","item":"https://goldscalpers.com/blog/telegram-trading-alerts-setup"}]}
@@ -67,7 +67,7 @@
     <span class="blog-tag">Setup Guide</span>
     <h1>How to Set Up Telegram Trading Alerts in 5 Minutes</h1>
     <div class="article-meta"><span>📅 May 5, 2026</span><span>⏱ 6 min read</span></div>
-    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By Gold Scalpers Research Team · Reviewed for accuracy 2026-05-05</div>
+    <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By <a href="/author/ihsan-ullah">Ihsan Ullah</a> · Updated 2 December 2026</div>
   </div>
   <div class="article-hero-svg">
     <svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg">
@@ -192,6 +192,13 @@
 
   <h2 id="conclusion"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusion</h2>
   <p>Telegram alerts free you from your screen. Set them up once, get notified the moment any indicator fires, and never miss a setup again. The full setup takes 5 minutes – it's the highest-leverage 5 minutes you'll spend on your trading workflow. When you want the alert to place the trade as well, see <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>.</p>
+
+  <h2 id="sources"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Sources and further reading</h2>
+  <ul class="sources-list">
+    <li><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram Bot API</a> &ndash; how bots send messages</li>
+    <li><a href="https://www.mql5.com/en/docs/network/webrequest" target="_blank" rel="noopener">MQL5 reference: WebRequest</a> &ndash; why a URL must be on the allowed list</li>
+    <li><a href="https://www.tradingview.com/support/solutions/43000529348-about-webhooks/" target="_blank" rel="noopener">TradingView help: webhooks</a> &ndash; how alert webhooks work</li>
+  </ul>
 </article>
 
 <!-- related-posts:start -->

@@ -25,54 +25,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 
 <!-- FAQPage schema for AI citation (ChatGPT, Perplexity, Google AI Overviews) -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "The EA isn't trading — what's wrong?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Most likely causes: (1) Algorithmic Trading is off — click the Algo Trading button so it's green and tick Allow Algorithmic Trading in the EA dialog; (2) the licence URL isn't whitelisted under Tools > Options > Expert Advisors; (3) your account isn't on the authorised list; (4) it's outside the EA's allowed sessions or a news/spread filter is pausing entries; or (5) there's simply no valid EMA-cross signal yet. Check the Experts and Journal tabs for the reason."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "My Telegram alerts are not arriving — what's wrong?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Check that use_telegram is true in the EA inputs, that your bot token and chat ID are correct, and that https://api.telegram.org is allowed under Tools > Options > Expert Advisors > Allow WebRequest for listed URL. On attach the EA sends a 'connected' test message; if that doesn't arrive, the Experts tab shows the exact error. Full troubleshooting is in the Telegram Setup Guide."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I request a refund for Gold Scalpers EA?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Email support@goldscalpers.com within 30 days of purchase with your order number. No questions asked. Full terms are on the Refund Policy page."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How long does Gold Scalpers support take to respond?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Standard email support responds within 48 hours. Priority customers receive responses within 24 hours. Affiliate partners also receive 24-hour response times."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What pair and timeframe does Gold Scalpers EA trade?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "XAUUSD (Gold) on the M5 (5-minute) timeframe — it's a pure gold scalper, built and tuned for gold only. No preset file is needed: the EA's built-in defaults are the tuned configuration. The indicators are bundled inside the EA, so you can backtest it in the MetaTrader 5 Strategy Tester and forward-test on demo before going live."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "The EA isn't trading — what's wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely causes: (1) Algorithmic Trading is off — click the Algo Trading button so it's green and tick Allow Algorithmic Trading in the EA dialog; (2) the licence URL isn't whitelisted under Tools > Options > Expert Advisors; (3) your account isn't on the authorised list; (4) it's outside the EA's allowed sessions or a news/spread filter is pausing entries; or (5) there's simply no valid signal yet (the Slope line crossing or turning on the correct side of the 50 EMA). Check the Experts and Journal tabs for the reason."}}, {"@type": "Question", "name": "My Telegram alerts are not arriving — what's wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Check that TelegramAlert is true in the EA inputs, that your bot token and chat ID are correct, and that https://api.telegram.org is allowed under Tools > Options > Expert Advisors > Allow WebRequest for listed URL. On attach the EA sends a 'connected' test message; if that doesn't arrive, the Experts tab shows the exact error. Full troubleshooting is in the Telegram Setup Guide."}}, {"@type": "Question", "name": "How do I request a refund for Gold Scalpers EA?", "acceptedAnswer": {"@type": "Answer", "text": "Email support@goldscalpers.com within 30 days of purchase with your order number. No questions asked. Full terms are on the Refund Policy page."}}, {"@type": "Question", "name": "How long does Gold Scalpers support take to respond?", "acceptedAnswer": {"@type": "Answer", "text": "Standard email support responds within 48 hours. Priority customers receive responses within 24 hours. Affiliate partners also receive 24-hour response times."}}, {"@type": "Question", "name": "What pair and timeframe does Gold Scalpers EA trade?", "acceptedAnswer": {"@type": "Answer", "text": "XAUUSD (Gold) on the M5 (5-minute) timeframe — it's a pure gold scalper, built and tuned for gold only. No preset file is needed: the EA's built-in defaults are the tuned configuration. The indicators are bundled inside the EA, so you can backtest it in the MetaTrader 5 Strategy Tester and forward-test on demo before going live."}}], "dateModified": "2026-12-02"}</script>
 <style>
 .support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin:2rem 0}
 .support-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.8rem;transition:all 0.3s;text-decoration:none;color:inherit;display:block}
@@ -126,9 +79,11 @@
     <span class="page-eyebrow">💬 Help Center</span>
     <h1 class="page-title">We're here to <span class="accent">help.</span></h1>
     <p class="page-subtitle">Most issues resolve in under 10 minutes with our self-service guides. Direct email support responds within 48 hours.</p>
+    <p class="page-updated" style="font-size:.85rem;color:var(--text-muted);margin:.6rem 0 0">Last updated 2 December 2026 by <a href="/author/ihsan-ullah">Ihsan Ullah</a></p>
   </div>
 </section>
 
+<div class="content-wrap" style="padding-bottom:0"><p style="background:#FFFBEB;border-left:3px solid #F59E0B;padding:.8rem 1rem;border-radius:6px;margin:0 0 1.4rem"><strong>Short answer:</strong> if the EA is not trading, check that Algo Trading is on, that https://goldscalpers.com is on the WebRequest list in Tools &rarr; Options &rarr; Expert Advisors, and that a session, news or spread filter is not pausing entries. The Experts tab always logs the reason. Email support@goldscalpers.com for anything else; we reply within 48 hours.</p></div>
 <div class="content-wrap">
 
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Self-Service Resources</h2>
@@ -164,14 +119,14 @@
       <li>Algo Trading is off — the toolbar button must be green and <strong>Allow Algorithmic Trading</strong> ticked in the EA dialog</li>
       <li>The licence URL isn't whitelisted under <strong>Tools → Options → Expert Advisors</strong>, or your account isn't authorised</li>
       <li>It's outside the allowed sessions, or a news / spread filter is pausing entries</li>
-      <li>There simply isn't a valid EMA-cross signal yet</li>
+      <li>There simply isn't a valid signal yet (the Slope line crossing or turning on the correct side of the 50 EMA)</li>
     </ol>
     <p style="margin:0">The <strong>Experts</strong> and <strong>Journal</strong> tabs always log the reason. Full guide: <a href="/telegram-setup-guide">Telegram Setup Guide</a></p>
   </div>
 
   <div class="callout gold">
     <h4>📩 Telegram alerts not arriving?</h4>
-    <p style="margin:0">Set <code>use_telegram=true</code> with the correct bot token and chat ID, and allow <code>https://api.telegram.org</code> under Tools → Options → Expert Advisors. On attach the EA sends a "connected" test message — if it doesn't arrive, the Experts tab shows the exact error code.</p>
+    <p style="margin:0">Set <code>TelegramAlert = true</code> with the correct bot token and chat ID, and allow <code>https://api.telegram.org</code> under Tools → Options → Expert Advisors. On attach the EA sends a "connected" test message — if it doesn't arrive, the Experts tab shows the exact error code.</p>
   </div>
 
   <div class="callout gold">
@@ -180,7 +135,7 @@
   </div>
 
   <h2 id="contact"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Direct Contact</h2>
-  <p>Can't find your answer? Send us a message. We respond within 48 hours (24h for Elite tier).</p>
+  <p>Can't find your answer? Send us a message. We respond within 48 hours.</p>
 
   <div id="supportFormWrap">
     <form id="supportForm" class="contact-form" action="https://formsubmit.co/support@goldscalpers.com?subject=Support%20Request" method="POST" >
@@ -218,7 +173,7 @@
   <div id="supportSuccess" style="display:none;background:linear-gradient(135deg,var(--card),rgba(16,185,129,0.06));border:1px solid var(--green);border-radius:16px;padding:2.5rem;text-align:center;margin-top:2rem">
     <div style="font-size:3rem;margin-bottom:0.5rem">✉️</div>
     <h3 style="font-size:1.4rem;margin-bottom:0.5rem;color:var(--green)">Message Sent!</h3>
-    <p style="color:var(--text-muted);margin-bottom:1rem">We've received your support request and will respond within 48 hours (24h for Elite tier).</p>
+    <p style="color:var(--text-muted);margin-bottom:1rem">We've received your support request and will respond within 48 hours.</p>
     <p style="font-size:0.85rem;color:var(--text-dim)">Need to follow up? Email us at <a href="mailto:support@goldscalpers.com" style="color:var(--gold)">support@goldscalpers.com</a></p>
     <button type="button" id="supportReset" style="margin-top:1.2rem;background:transparent;color:var(--text-muted);border:1px solid var(--border);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-size:0.85rem">Send another message</button>
   </div>

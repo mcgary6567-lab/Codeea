@@ -25,26 +25,10 @@
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="assets/styles.css">
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HowTo","name":"How to Set Up Telegram Alerts for Gold Scalpers EA","description":"Complete 5-minute setup guide to receive Gold Scalpers EA trade alerts on Telegram in MetaTrader 5.","totalTime":"PT5M","step":[
-{"@type":"HowToStep","position":1,"name":"Create Telegram Bot","text":"Open Telegram, find @BotFather, send the /newbot command, and copy the bot token."},
-{"@type":"HowToStep","position":2,"name":"Get Chat ID","text":"Search @userinfobot in Telegram, click Start, and copy your numeric chat ID."},
-{"@type":"HowToStep","position":3,"name":"Activate Bot","text":"Send any message to your new bot so it is allowed to message you back."},
-{"@type":"HowToStep","position":4,"name":"Configure the EA","text":"In the Gold Scalpers EA inputs set use_telegram to true and paste your bot token and chat ID."},
-{"@type":"HowToStep","position":5,"name":"Allow WebRequest","text":"In MetaTrader 5, go to Tools > Options > Expert Advisors, tick Allow WebRequest for listed URL, and add https://api.telegram.org. Reattach the EA to send a connected test message."}
-]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Set Up Telegram Alerts for Gold Scalpers EA", "description": "Complete 5-minute setup guide to receive Gold Scalpers EA trade alerts on Telegram in MetaTrader 5.", "totalTime": "PT5M", "step": [{"@type": "HowToStep", "position": 1, "name": "Create Telegram Bot", "text": "Open Telegram, find @BotFather, send the /newbot command, and copy the bot token."}, {"@type": "HowToStep", "position": 2, "name": "Get Chat ID", "text": "Search @userinfobot in Telegram, click Start, and copy your numeric chat ID."}, {"@type": "HowToStep", "position": 3, "name": "Activate Bot", "text": "Send any message to your new bot so it is allowed to message you back."}, {"@type": "HowToStep", "position": 4, "name": "Configure the EA", "text": "In the Gold Scalpers Pro inputs set TelegramAlert to true and paste your bot token and chat ID."}, {"@type": "HowToStep", "position": 5, "name": "Allow WebRequest", "text": "In MetaTrader 5, go to Tools > Options > Expert Advisors, tick Allow WebRequest for listed URL, and add https://api.telegram.org. Reattach the EA to send a connected test message."}], "dateModified": "2026-12-02"}</script>
 
 <!-- FAQPage schema for AI citation -->
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Do I need a paid subscription for Telegram alerts?","acceptedAnswer":{"@type":"Answer","text":"No. The EA sends Telegram messages itself from MetaTrader 5, so you only need a free Telegram account and a free bot. There is no TradingView or webhook subscription involved."}},
-{"@type":"Question","name":"Why isn't my Telegram bot sending messages?","acceptedAnswer":{"@type":"Answer","text":"Check three things: (1) you sent your bot a message first so it can reply, (2) use_telegram is true with the correct token and chat ID in the EA inputs, and (3) https://api.telegram.org is allowed under Tools > Options > Expert Advisors. The EA's Experts log shows the exact error if a message fails."}},
-{"@type":"Question","name":"How long does Telegram setup take?","acceptedAnswer":{"@type":"Answer","text":"About 5 minutes total: 2 minutes to create the bot, 1 minute to get your Chat ID, 30 seconds to message the bot, 1 minute to paste the token and chat ID into the EA, and 30 seconds to whitelist the Telegram URL."}},
-{"@type":"Question","name":"Can the EA send alerts to a Telegram group?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add your bot to the group and make it admin, then visit https://api.telegram.org/bot<TOKEN>/getUpdates in your browser to find the negative group ID. Use that negative number as the chat ID in the EA inputs."}},
-{"@type":"Question","name":"What does a Gold Scalpers EA Telegram alert contain?","acceptedAnswer":{"@type":"Answer","text":"Trade events such as entry (with direction, price, stop, target and lot), and close (with result). The EA also sends a 'connected' test message when it is first attached, so you can confirm the link works immediately."}}
-]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a paid subscription for Telegram alerts?", "acceptedAnswer": {"@type": "Answer", "text": "No. The EA sends Telegram messages itself from MetaTrader 5, so you only need a free Telegram account and a free bot. There is no TradingView or webhook subscription involved."}}, {"@type": "Question", "name": "Why isn't my Telegram bot sending messages?", "acceptedAnswer": {"@type": "Answer", "text": "Check three things: (1) you sent your bot a message first so it can reply, (2) TelegramAlert is true with the correct token and chat ID in the EA inputs, and (3) https://api.telegram.org is allowed under Tools > Options > Expert Advisors. The EA's Experts log shows the exact error if a message fails."}}, {"@type": "Question", "name": "How long does Telegram setup take?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 minutes total: 2 minutes to create the bot, 1 minute to get your Chat ID, 30 seconds to message the bot, 1 minute to paste the token and chat ID into the EA, and 30 seconds to whitelist the Telegram URL."}}, {"@type": "Question", "name": "Can the EA send alerts to a Telegram group?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add your bot to the group and make it admin, then visit https://api.telegram.org/bot<TOKEN>/getUpdates in your browser to find the negative group ID. Use that negative number as the chat ID in the EA inputs."}}, {"@type": "Question", "name": "What does a Gold Scalpers EA Telegram alert contain?", "acceptedAnswer": {"@type": "Answer", "text": "Trade events such as entry (with direction, price, stop, target and lot), and close (with result). The EA also sends a 'connected' test message when it is first attached, so you can confirm the link works immediately."}}], "dateModified": "2026-12-02"}</script>
   <meta name="google-adsense-account" content="ca-pub-9114456539687234">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9114456539687234" crossorigin="anonymous"></script>
 </head>
@@ -84,9 +68,11 @@
     <span class="page-eyebrow">📱 Setup Guide · 5 Minutes</span>
     <h1 class="page-title">Get EA alerts on your phone in <span class="accent">5 simple steps.</span></h1>
     <p class="page-subtitle">No coding. No paid subscription. Wire the Gold Scalpers EA to Telegram once and every entry, stop, target and close lands on your phone within minutes.</p>
+    <p class="page-updated" style="font-size:.85rem;color:var(--text-muted);margin:.6rem 0 0">Last updated 2 December 2026 by <a href="/author/ihsan-ullah">Ihsan Ullah</a></p>
   </div>
 </section>
 
+<div class="content-wrap" style="padding-bottom:0"><p style="background:#FFFBEB;border-left:3px solid #F59E0B;padding:.8rem 1rem;border-radius:6px;margin:0 0 1.4rem"><strong>Short answer:</strong> create a bot with @BotFather, get your chat ID, set TelegramAlert to true and paste the token into TelegramToken and the ID into TelegramChatID in the EA inputs, then add https://api.telegram.org under Tools &rarr; Options &rarr; Expert Advisors &rarr; Allow WebRequest. The EA sends a test message when it connects.</p></div>
 <div class="content-wrap">
 
   <!-- VISUAL STEPS GRID -->
@@ -214,10 +200,10 @@
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Step 4: Configure the EA</h2>
   <p><strong>Time:</strong> 1 minute</p>
   <ol>
-    <li>Attach <strong>Gold Scalpers EA</strong> to an <strong>XAUUSD M1</strong> chart (or open its inputs if it's already running)</li>
-    <li>In the <strong>Alerts</strong> input group, set <code>use_telegram = true</code></li>
-    <li>Paste your token from Step 1 into <code>telegram_token</code></li>
-    <li>Paste your Chat ID from Step 2 into <code>telegram_chatid</code></li>
+    <li>Attach <strong>Gold Scalpers EA</strong> to an <strong>XAUUSD M5</strong> chart (or open its inputs if it's already running)</li>
+    <li>In the <strong>8. Alerts &amp; Notifications</strong> input group, set <code>TelegramAlert = true</code></li>
+    <li>Paste your token from Step 1 into <code>TelegramToken</code></li>
+    <li>Paste your Chat ID from Step 2 into <code>TelegramChatID</code></li>
     <li>Click <strong>OK</strong> to save</li>
   </ol>
 
@@ -238,7 +224,7 @@
   <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>What You'll Receive</h2>
   <p>From then on, every trade the EA takes is pushed to your Telegram within seconds, formatted like this:</p>
   <pre><code>🟢 BUY opened — Gold Scalpers EA
-XAUUSD · M1
+XAUUSD · M5
 ━━━━━━━━━━━━━━━
 📍 Entry  : 2384.50
 🛑 Stop   : 2380.20  (swing)
@@ -255,8 +241,8 @@ XAUUSD · M1
       <tr><td>No "connected" test message</td><td>Add <code>https://api.telegram.org</code> under Tools → Options → Expert Advisors, then re-attach the EA</td></tr>
       <tr><td>Experts log shows err <code>4014</code> / <code>-1</code></td><td>The Telegram URL isn't whitelisted (or you edited a different MT5 install)</td></tr>
       <tr><td><code>Bad Request: chat not found</code></td><td>Wrong chat ID — re-verify with @userinfobot, and message your bot first</td></tr>
-      <tr><td><code>Unauthorized</code> in the log</td><td>Wrong bot token in <code>telegram_token</code></td></tr>
-      <tr><td>EA runs but no Telegram</td><td><code>use_telegram</code> is false, or the token / chat ID is blank</td></tr>
+      <tr><td><code>Unauthorized</code> in the log</td><td>Wrong bot token in <code>TelegramToken</code></td></tr>
+      <tr><td>EA runs but no Telegram</td><td><code>TelegramAlert</code> is false, or the token / chat ID is blank</td></tr>
       <tr><td>Bot never messages you</td><td>You haven't started a chat with your bot — send it <code>hi</code> (Step 3)</td></tr>
     </tbody>
   </table>
@@ -266,7 +252,7 @@ XAUUSD · M1
     <li>Add your bot to the group → make it admin</li>
     <li>Visit <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> in your browser</li>
     <li>Find <code>"chat":{"id":-1001234567890,...}</code> – the <strong>negative</strong> number is the group ID</li>
-    <li>Use that negative number as <code>telegram_chatid</code> in the EA inputs</li>
+    <li>Use that negative number as <code>TelegramChatID</code> in the EA inputs</li>
   </ol>
 
   <div class="cta-banner">
