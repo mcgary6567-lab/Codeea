@@ -11,7 +11,7 @@ Gold Scalpers Pro (also called Gold Scalpers EA) is sold as a single one-time pu
 - Platform: MetaTrader 5 (MT5), any broker that offers XAUUSD
 - Market: XAUUSD (gold), M5 timeframe
 - Guarantee: 30-day money-back
-- Payment methods: credit/debit card, PayPal, Google Pay, Apple Pay, and cryptocurrency
+- Payment methods: credit/debit card, Google Pay and Apple Pay (through Gumroad), and cryptocurrency
 - Buy: https://goldscalpers.com/checkout
 - Also sold on the MQL5 Market: https://www.mql5.com/en/market/product/191087
 
