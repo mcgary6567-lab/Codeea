@@ -148,7 +148,7 @@
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
       "url": "https://goldscalpers.com/checkout",
-      "priceValidUntil": "2027-12-31"
+      "priceValidUntil": "2026-12-31"
     }
   ],
   "alternateName": [
@@ -903,6 +903,7 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
 <a class="skip-link" href="#main">Skip to content</a>
 
 <!-- NAV -->
+<div class="promo-bar" role="region" aria-label="Holiday sale"><style id="promo-css">.promo-bar{position:relative;z-index:101;background:#0B1220;color:#E5E7EB;font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-bottom:2px solid #F59E0B}.promo-bar__in{max-width:1200px;margin:0 auto;padding:9px 44px 9px 16px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}.promo-bar__tag{background:#F59E0B;color:#0B1220;font-weight:800;font-size:12px;letter-spacing:.04em;padding:3px 9px;border-radius:4px;white-space:nowrap}.promo-bar__offer{white-space:nowrap}.promo-bar__offer s{color:#94A3B8;font-weight:500;margin-right:4px}.promo-bar__offer b{color:#FCD34D;font-size:17px;font-weight:800}.promo-bar__save{color:#86EFAC;white-space:nowrap}.promo-bar__time{color:#CBD5E1;font-variant-numeric:tabular-nums;white-space:nowrap}.promo-bar__time span{color:#fff;font-weight:700}.promo-bar__cta{background:#F59E0B;color:#0B1220!important;font-weight:800;padding:6px 14px;border-radius:999px;text-decoration:none!important;white-space:nowrap}.promo-bar__cta:hover{background:#FCD34D}.promo-bar__close{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#94A3B8;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}.promo-bar__close:hover{color:#fff}.promo-bar__close:focus-visible,.promo-bar__cta:focus-visible{outline:2px solid #FCD34D;outline-offset:2px}.promo-bar-closed .promo-bar,.promo-ended .promo-bar,.promo-ended .promo-only{display:none!important}.sale-tag{display:inline-block;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;font-weight:800;font-size:.78rem;letter-spacing:.03em;padding:.25rem .6rem;border-radius:6px;margin-bottom:.6rem}.was-price{color:#9CA3AF;font-weight:600;font-size:.55em;text-decoration:line-through;margin-right:.35rem;vertical-align:middle}.sale-ends{font-size:.82rem;color:#92400E;font-weight:600;margin:.45rem 0 0;font-variant-numeric:tabular-nums}@media(max-width:640px){.promo-bar{font-size:13px}.promo-bar__in{gap:6px 10px;padding:8px 40px 8px 12px}.promo-bar__save{display:none}.promo-bar__offer b{font-size:15px}}</style><div class="promo-bar__in"><span class="promo-bar__tag">HOLIDAY SALE</span><span class="promo-bar__offer">Gold Scalpers Pro <s>$140</s> <b>$99</b></span><span class="promo-bar__save">Save $41 (29% off)</span><span class="promo-bar__time">Ends 31 Dec &middot; <span data-promo-countdown>&nbsp;</span></span><a class="promo-bar__cta" href="/checkout">Get it for $99</a></div><button type="button" class="promo-bar__close" aria-label="Close the sale banner">&times;</button></div>
 <nav class="nav">
   <div class="nav-inner">
     <a href="/" class="logo" style="text-decoration:none;color:inherit">
@@ -990,7 +991,7 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
 <div class="pb-strip" id="buy">
   <div class="pb-eyebrow"><span class="pb-dot"></span><b>Buy safely on Gumroad</b> &middot; rated 4.7/5 by 72 buyers on Gumroad &middot; 1,700+ downloads on the MQL5 Market &middot; instant delivery</div>
   <div class="pb-card">
-    <div class="pb-tag" aria-label="Price 99 dollars">$99</div>
+    <div class="pb-tag" aria-label="Price 99 dollars, was 140"><span class="was-price promo-only" style="display:block;font-size:.5em;margin:0">$140</span>$99</div>
     <div class="pb-main">
       <div class="pb-title"><span class="pb-kicker">Pro Lifetime &middot; Pay once, trade gold forever</span>Gold Scalpers EA &mdash; Your Automated XAUUSD Robot for MetaTrader 5</div>
       <div class="pb-sub">
@@ -1376,7 +1377,9 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
     <div class="pricing-grid" style="grid-template-columns:minmax(0,460px);justify-content:center;max-width:460px">
       <div class="price-card featured" style="position:relative">
         <div class="price-tier-name">PRO LIFETIME</div>
-        <div class="price-amount"><span class="currency">$</span>99 <span class="period">one-time</span></div>
+        <div class="promo-only"><span class="sale-tag">HOLIDAY SALE &middot; SAVE 29%</span></div>
+        <div class="price-amount"><span class="was-price promo-only">$140</span><span class="currency">$</span>99 <span class="period">one-time</span></div>
+        <p class="sale-ends promo-only">Sale price ends 31 December &middot; <span data-promo-countdown="short">&nbsp;</span> left</p>
         <p style="color:var(--text-muted);font-size:0.9rem">Pay once. Trade gold on MT5 forever.</p>
         <ul class="price-features">
           <li>Full Gold Scalpers EA for MetaTrader 5</li>
@@ -1745,5 +1748,6 @@ window.addEventListener("load",function(){setTimeout(load,6000);});
 </script>
 <!--End of Tawk.to Script-->
 <script src="/assets/cookie-consent.js" defer></script><script src="/assets/t.js" defer></script>
+<script src="/assets/promo.js" defer></script>
 </body>
 </html>
