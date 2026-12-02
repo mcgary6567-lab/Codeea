@@ -10,22 +10,22 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F59E0B">
 <title>TradingView to Telegram Alerts: 5-Minute Setup (2026)</title>
-<meta name="description" content="Send TradingView alerts to Telegram with entry, stop and target: make a bot with BotFather, get your chat ID, add the webhook. Needs a paid TradingView plan.">
+<meta name="description" content="Send TradingView or MT5 trading alerts to Telegram: make a bot with BotFather, get your chat ID, then add a webhook or the EA inputs. Step by step.">
 <meta name="keywords" content="Telegram trading alerts, TradingView Telegram webhook, BotFather setup, TradingView alerts to phone, Telegram bot trading">
 <link rel="canonical" href="https://goldscalpers.com/blog/telegram-trading-alerts-setup">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://goldscalpers.com/blog/telegram-trading-alerts-setup">
 <meta property="og:image" content="https://goldscalpers.com/og-image.png">
 <meta property="og:title" content="TradingView to Telegram Alerts: 5-Minute Setup (2026)">
-<meta property="og:description" content="Send TradingView alerts to Telegram with entry, stop and target: make a bot with BotFather, get your chat ID, add the webhook. Needs a paid TradingView plan.">
+<meta property="og:description" content="Send TradingView or MT5 trading alerts to Telegram: make a bot with BotFather, get your chat ID, then add a webhook or the EA inputs. Step by step.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TradingView to Telegram Alerts: 5-Minute Setup (2026)">
-<meta name="twitter:description" content="Send TradingView alerts to Telegram with entry, stop and target: make a bot with BotFather, get your chat ID, add the webhook. Needs a paid TradingView plan.">
+<meta name="twitter:description" content="Send TradingView or MT5 trading alerts to Telegram: make a bot with BotFather, get your chat ID, then add a webhook or the EA inputs. Step by step.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <link rel="stylesheet" href="../assets/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Set Up Telegram Trading Alerts in 5 Minutes", "datePublished": "2026-05-05", "dateModified": "2026-12-02", "author": {"@type": "Person", "@id": "https://goldscalpers.com/author/ihsan-ullah#person", "name": "Ihsan Ullah", "url": "https://goldscalpers.com/author/ihsan-ullah"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "logo": {"@type": "ImageObject", "url": "https://goldscalpers.com/og-image.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://goldscalpers.com/blog/telegram-trading-alerts-setup"}, "image": "https://goldscalpers.com/og-image.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I send TradingView alerts to Telegram?","acceptedAnswer":{"@type":"Answer","text":"Create a Telegram bot via @BotFather, get the bot token, get your chat ID via @userinfobot, then configure the TradingView alert webhook URL to https://api.telegram.org/bot[TOKEN]/sendMessage with chat_id and HTML-formatted message text in the payload."}},{"@type":"Question","name":"Are Telegram trading alerts free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Telegram Bot API is free and unlimited for personal use. The only paid component is TradingView Pro tier, which is required to send webhook alerts."}},{"@type":"Question","name":"Can I use Telegram alerts for free TradingView accounts?","acceptedAnswer":{"@type":"Answer","text":"No. TradingView free tier does not support webhook alerts to external URLs. You need at least Pro ($14.95/month) to use Telegram alert integration."}},{"@type":"Question","name":"Why are my Telegram alerts not arriving?","acceptedAnswer":{"@type":"Answer","text":"Most common causes: wrong chat ID, bot has not been started in your chat (send /start to the bot first), webhook URL has typos in the bot token, or message body uses special HTML characters that break the parse_mode."}},{"@type":"Question","name":"How do I format Telegram alerts with entry, stop loss, and take profit?","acceptedAnswer":{"@type":"Answer","text":"Use HTML parse_mode in the webhook payload. Format the message with line breaks (\\n) and bold tags around price levels."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are Telegram trading alerts free?","acceptedAnswer":{"@type":"Answer","text":"Telegram charges nothing for bots. The MT5 EA route and MT5 push need no subscription; TradingView webhooks need a paid TradingView plan with two-factor authentication."}},{"@type":"Question","name":"What is the difference between a group chat ID and a channel chat ID?","acceptedAnswer":{"@type":"Answer","text":"Both are negative. Supergroup and channel IDs start with -100; a basic group has a shorter negative ID. A private chat ID is positive."}},{"@type":"Question","name":"Can the MQL5 Market edition of Gold Scalpers send Telegram alerts?","acceptedAnswer":{"@type":"Answer","text":"No. Market products may not use WebRequest, so use its PushAlert input for MT5 push notifications instead."}},{"@type":"Question","name":"Can a TradingView alert post to Telegram without a relay?","acceptedAnswer":{"@type":"Answer","text":"Yes. Point the webhook at your bot's sendMessage address and write the alert message as valid JSON with chat_id and text."}},{"@type":"Question","name":"What should I do if my bot token leaks?","acceptedAnswer":{"@type":"Answer","text":"Send /revoke to @BotFather and choose the bot. The old token stops working; paste the new one into the EA or webhook."}},{"@type":"Question","name":"Why does my bot work in a private chat but not in a group?","acceptedAnswer":{"@type":"Answer","text":"Usually the minus sign was dropped, the bot is not in the group, or the group became a supergroup with a new -100 ID. Re-read the ID with getUpdates."}}]}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldscalpers.com"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldscalpers.com/blog"},{"@type":"ListItem","position":3,"name":"Telegram Trading Alerts Setup","item":"https://goldscalpers.com/blog/telegram-trading-alerts-setup"}]}
 </script>
@@ -66,7 +66,7 @@
   <div class="article-hero-inner">
     <span class="blog-tag">Setup Guide</span>
     <h1>How to Set Up Telegram Trading Alerts in 5 Minutes</h1>
-    <div class="article-meta"><span>📅 May 5, 2026</span><span>⏱ 6 min read</span></div>
+    <div class="article-meta"><span>📅 May 5, 2026</span><span>⏱ 7 min read</span></div>
     <div class="article-byline" style="margin-top:0.5rem;color:var(--text-muted);font-size:0.85rem">By <a href="/author/ihsan-ullah">Ihsan Ullah</a> · Updated 2 December 2026</div>
   </div>
   <div class="article-hero-svg">
@@ -96,93 +96,100 @@
 </section>
 
 <article class="article-body">
-  <p>Getting trading alerts on your phone changes how you trade. Instead of staring at charts for hours waiting for setups, your phone pings the moment a signal fires – entry, stop loss, take profit, all in one tap-to-copy message.</p>
-  <p>This guide shows you how to set up Telegram alerts from any TradingView indicator in 5 minutes. <strong>Telegram itself is free and needs no third-party service;</strong> TradingView webhooks need a paid plan (Essential or higher). For trade alerts from the Gold Scalpers EA in MT5 instead, see the <a href="/telegram-setup-guide">EA Telegram setup guide</a>.</p>
+  <p><strong>Short answer:</strong> create a bot with @BotFather, keep its token private, send the bot a message and look up your chat ID. Then pick a route: an MT5 EA that posts to Telegram through WebRequest, a TradingView alert sent to a webhook (paid plan with two-factor authentication), or MT5&rsquo;s own push notifications to the MetaTrader mobile app.</p>
+  <p>A Telegram alert is a bot posting into a chat. Every route below ends with the same call to Telegram&rsquo;s <code>sendMessage</code> method; only the program making the call changes. If you just want the Gold Scalpers EA wired up, the <a href="/telegram-setup-guide">EA Telegram setup guide</a> has the step-by-step version.</p>
 
-  <p><strong>Short answer:</strong> create a bot with @BotFather and save its token, get your numeric Chat ID from @userinfobot, and send your new bot any message so it is allowed to reply. Paste the Chat ID into your indicator&rsquo;s Telegram settings, then create a TradingView alert on &ldquo;Any alert() function call&rdquo; with the webhook URL <code>https://api.telegram.org/bot&lt;YOUR_TOKEN&gt;/sendMessage</code>. Webhooks need a paid TradingView plan (Essential or higher) with two-factor authentication.</p>
-
-  <h2 id="why-telegram-beats-sms-email-and-push-notifications"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Why Use Telegram Instead of SMS, Email or Push Notifications?</h2>
+  <h2 id="which-route"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Which Route Should You Use for Trading Alerts?</h2>
+  <p>Choose by where your signal lives: an EA in MetaTrader 5 sends its own messages, a TradingView indicator needs a webhook, and MT5 push needs no bot at all.</p>
   <table>
-    <thead><tr><th>Channel</th><th>Speed</th><th>Formatting</th><th>Cost</th></tr></thead>
+    <thead><tr><th></th><th>MT5 EA via WebRequest</th><th>TradingView webhook</th><th>MT5 push notifications</th></tr></thead>
     <tbody>
-      <tr><td>Telegram</td><td>Instant</td><td>Full HTML, monospace</td><td>Free forever</td></tr>
-      <tr><td>SMS</td><td>30s+ delay</td><td>Plain text only</td><td>$0.01-0.05/msg</td></tr>
-      <tr><td>Email</td><td>1-3 min delay</td><td>Often spam-filtered</td><td>Free but slow</td></tr>
-      <tr><td>Push</td><td>Fast but unreliable</td><td>Limited length</td><td>App required</td></tr>
+      <tr><td>Where alerts land</td><td>Telegram chat, group or channel</td><td>Telegram chat, group or channel</td><td>MetaTrader mobile app</td></tr>
+      <tr><td>What has to run</td><td>MT5 with the EA (a VPS in practice)</td><td>Nothing; TradingView sends it</td><td>MT5 with the EA</td></tr>
+      <tr><td>Paid plan needed</td><td>No</td><td>Yes, plus two-factor authentication</td><td>No</td></tr>
+      <tr><td>Message limits</td><td>Telegram&rsquo;s bot limits</td><td>Telegram&rsquo;s bot limits; 3-second timeout</td><td>255 characters; 2 per second and 10 per minute</td></tr>
+      <tr><td>Share with a group</td><td>Yes</td><td>Yes</td><td>No</td></tr>
     </tbody>
   </table>
-  <p>Telegram wins on every metric. The only requirement: a paid TradingView plan (Essential or higher) for webhook support.</p>
 
-  <h2 id="prerequisites"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>What Do You Need Before You Start?</h2>
-  <ul>
-    <li>A paid TradingView plan with webhooks (Essential or higher) and two-factor authentication</li>
-    <li>Telegram app installed (mobile or desktop)</li>
-    <li>An indicator with <a href="/blog/pine-script-trading-alerts-guide"><code>alert()</code> function calls in its Pine Script code</a></li>
-  </ul>
-
-  <h2 id="step-1-create-your-telegram-bot-2-minutes"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Step 1: Create Your Telegram Bot (2 minutes)</h2>
+  <h2 id="create-bot"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Do You Create a Telegram Bot With @BotFather?</h2>
   <ol>
-    <li>Open Telegram, search for <code>@BotFather</code>, click Start</li>
-    <li>Send the command: <code>/newbot</code></li>
-    <li>Pick a name (e.g. "My Trading Bot")</li>
-    <li>Pick a username – must end in <code>bot</code> (e.g. <code>mytrade_bot</code>)</li>
-    <li>BotFather replies with your bot token. <strong>Save it securely</strong>:</li>
+    <li>Open Telegram, search for <code>@BotFather</code> (check for the blue verified tick) and press Start.</li>
+    <li>Send <code>/newbot</code>.</li>
+    <li>Give it a display name, for example &ldquo;My Trading Alerts&rdquo;.</li>
+    <li>Give it a username that ends in <code>bot</code>, for example <code>my_gold_alerts_bot</code>.</li>
+    <li>BotFather replies with the bot token. It looks like this:</li>
   </ol>
   <pre><code>7891234567:AAH1234abcDEFxyz...</code></pre>
+  <p>The token is the bot&rsquo;s password: anyone holding it can post as your bot and read what is sent to it.</p>
 
-  <h2 id="step-2-get-your-chat-id-1-minute"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Step 2: Get Your Chat ID (1 minute)</h2>
-  <ol>
-    <li>Search for <code>@userinfobot</code> in Telegram</li>
-    <li>Click Start</li>
-    <li>It immediately replies with your numeric Chat ID (e.g. <code>123456789</code>)</li>
-    <li>Save this number</li>
-  </ol>
-
-  <h2 id="step-3-activate-your-bot-critical"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Step 3: Activate Your Bot (Critical)</h2>
-  <p>Find your new bot in Telegram search and send any message ("hi" works). <strong>This step is non-negotiable</strong> – Telegram bots can't message users who haven't initiated the conversation.</p>
-
-  <h2 id="step-4-configure-your-indicator"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Step 4: Configure Your Indicator</h2>
-  <p>If your indicator has built-in Telegram settings:</p>
-  <ol>
-    <li>Open indicator settings on your TradingView chart</li>
-    <li>Find the Telegram group at the bottom</li>
-    <li>Paste your Chat ID</li>
-    <li>Set Alert Format = "Telegram"</li>
-    <li>Save</li>
-  </ol>
-
-  <h2 id="step-5-create-the-tradingview-alert"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Step 5: Create the TradingView Alert</h2>
-  <ol>
-    <li>Click ⏰ → Create Alert</li>
-    <li>Condition (1st dropdown): your indicator name</li>
-    <li>Condition (2nd dropdown): <strong>"Any alert() function call"</strong> ← critical</li>
-    <li>Notifications tab → Webhook URL → paste:</li>
-  </ol>
-  <pre><code>https://api.telegram.org/bot&lt;YOUR_TOKEN&gt;/sendMessage</code></pre>
-  <p>Replace <code>&lt;YOUR_TOKEN&gt;</code> with the token from Step 1. Keep <code>bot</code> directly before the token, no space.</p>
-
-  <h2 id="youre-done-now-test"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>You're Done – Now Test</h2>
-  <p>Within 1-3 candles after a real signal fires, your phone pings with a formatted message:</p>
-  <pre><code>🎯 BUY SIGNAL – XAUUSD (1)
-━━━━━━━━━━━━━━━
-📍 ENTRY : 2384.50
-🛑 SL    : 2380.20  (-43 pips)
-🎯 TP    : 2393.10  (+86 pips)
-⚖️ R:R   : 1:2.0
-━━━━━━━━━━━━━━━</code></pre>
-
-  <h2 id="common-issues"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Why Aren&rsquo;t Your Telegram Alerts Working?</h2>
+  <h2 id="chat-id"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Do You Find the Chat ID for a Private Chat, Group or Channel?</h2>
+  <p>The chat ID tells Telegram where to deliver the message:</p>
   <ul>
-    <li><strong>No alerts arrive:</strong> did you send "hi" to the bot? (Step 3)</li>
-    <li><strong>"chat not found":</strong> wrong Chat ID – re-verify with @userinfobot</li>
-    <li><strong>"Unauthorized":</strong> wrong token, or you forgot the <code>bot</code> prefix</li>
-    <li><strong>HTML tags showing:</strong> set Alert Format = Telegram in indicator settings</li>
+    <li><strong>Private chat (just you):</strong> a positive number such as <code>123456789</code>. Press Start in your bot first, because a bot cannot open a conversation with a person. @userinfobot will tell you your ID.</li>
+    <li><strong>Group:</strong> add the bot and post a message there. Group IDs are negative, for example <code>-987654321</code>.</li>
+    <li><strong>Supergroup:</strong> negative and starting with <code>-100</code>, for example <code>-1001234567890</code>. A group upgraded to a supergroup gets a new ID.</li>
+    <li><strong>Channel:</strong> add the bot as an administrator that can post. Channel IDs also start with <code>-100</code>; a public channel also accepts its <code>@username</code>.</li>
+  </ul>
+  <p>To read the ID yourself, send a message in the chat, then open this address with your token:</p>
+  <pre><code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></pre>
+  <p>Copy the number after <code>"chat":{"id":</code>, minus sign included. In groups, privacy mode means the bot only sees commands addressed to it, so if the reply is empty, send <code>/start@your_bot_name</code> in the group and reload.</p>
+
+  <h2 id="mt5-ea"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>How Does an MT5 EA Send Alerts to Telegram?</h2>
+  <p>An Expert Advisor calls MQL5&rsquo;s <code>WebRequest()</code> function to post to <code>https://api.telegram.org/bot&lt;TOKEN&gt;/sendMessage</code>. MetaTrader 5 blocks outside addresses by default, so the URL must be added under <strong>Tools &gt; Options &gt; Expert Advisors &gt; Allow WebRequest</strong>.</p>
+  <p>In Gold Scalpers Pro (website edition, XAUUSD M5) the inputs sit in the <strong>8. Alerts &amp; Notifications</strong> group:</p>
+  <ul>
+    <li><code>TelegramAlert</code>: set to <code>true</code> (it is off by default)</li>
+    <li><code>TelegramToken</code>: the token from BotFather</li>
+    <li><code>TelegramChatID</code>: your private, group or channel ID</li>
+  </ul>
+  <p>Add <code>https://api.telegram.org</code> to the WebRequest list and re-attach the EA; it sends a &ldquo;connected&rdquo; test message, then one per trade event. Full steps are on the <a href="/telegram-setup-guide">Telegram setup page</a>; if the EA is not on a chart yet, see <a href="/blog/how-to-install-ea-on-mt5">how to install an EA on MT5</a>.</p>
+  <p>The MQL5 Market edition has no Telegram option, because Market products may not use <code>WebRequest</code>. Use push notifications there.</p>
+
+  <h2 id="tradingview"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>How Do You Send TradingView Alerts to Telegram?</h2>
+  <p>TradingView can POST each alert to a webhook URL. Webhooks need a paid TradingView plan with two-factor authentication on.</p>
+  <p><strong>Straight to Telegram.</strong> Put the <code>sendMessage</code> address in the Webhook URL field and write the alert message as JSON, which TradingView sends as <code>application/json</code>:</p>
+  <pre><code>{"chat_id": "123456789", "text": "{{ticker}} alert at {{close}} ({{interval}})"}</code></pre>
+  <p>TradingView fills in the placeholders when the alert fires. For indicators that build their own text with <code>alert()</code>, choose &ldquo;Any alert() function call&rdquo; and have the script output the JSON; see our <a href="/blog/pine-script-trading-alerts-guide">Pine Script alerts guide</a>. A stray quote mark breaks the JSON.</p>
+  <p><strong>Through a relay.</strong> A small web service (your own script or a hosted bridge) receives TradingView&rsquo;s POST, reshapes it and calls Telegram. Use one for richer formatting, several chats or a signal log. TradingView only posts to ports 80 and 443 and cancels requests that take over three seconds. To have alerts place orders too, see <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>.</p>
+
+  <h2 id="mt5-push"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Are MT5 Push Notifications a Good Alternative?</h2>
+  <p>For one trader on one phone, often yes. Copy the MetaQuotes ID from the MetaTrader 5 mobile app into the desktop terminal under <strong>Tools &gt; Options &gt; Notifications</strong>. An EA then calls <code>SendNotification()</code>; no bot or token is involved.</p>
+  <p>The trade-offs: 255 characters per message, at most 2 per second and 10 per minute, and no group sharing. Gold Scalpers Pro has a <code>PushAlert</code> input, on by default, in both editions.</p>
+
+  <h2 id="formatting"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Should You Format a Trading Alert Message?</h2>
+  <p>Put the action and symbol first, because the phone preview shows that line. Then one value per line:</p>
+  <pre><code>BUY XAUUSD (M5)
+Entry : 2384.50
+Stop  : 2380.20
+Target: 2393.10
+Time  : 2026-05-04 14:30 server</code></pre>
+  <p>Plain text is safest. For bold, add <code>"parse_mode": "HTML"</code> and use <code>&lt;b&gt;</code> tags, but then every literal <code>&lt;</code>, <code>&gt;</code> and <code>&amp;</code> must be written as <code>&amp;lt;</code>, <code>&amp;gt;</code> and <code>&amp;amp;</code>, or Telegram rejects the message with &ldquo;can&rsquo;t parse entities&rdquo;. MarkdownV2 also needs <code>.</code> and <code>-</code> escaped, which is awkward with prices. The Gold Scalpers EA sends plain text.</p>
+
+  <h2 id="security"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Do You Keep Your Bot Token Safe?</h2>
+  <ul>
+    <li>Never share the token. It sits in the webhook URL and the EA inputs, so crop it out of screenshots and shared preset files.</li>
+    <li>Use one bot per purpose, so a leak exposes only one feed.</li>
+    <li>If a token leaks, open @BotFather, send <code>/revoke</code> and pick the bot. The old token stops working at once, and you paste the new one into the EA or webhook.</li>
   </ul>
 
-  <h2 id="sending-to-a-group"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Do You Send Alerts to a Telegram Group?</h2>
-  <p>Add your bot to a group, make it admin, then visit:</p>
-  <pre><code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></pre>
-  <p>The negative number in <code>"chat":{"id":-100xxx}</code> is your group chat ID. Use it instead of your personal Chat ID.</p>
+  <h2 id="rate-limits"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>How Many Alerts Can a Bot Send Before Telegram Limits It?</h2>
+  <p>Telegram&rsquo;s Bots FAQ asks bots to stay around one message per second per chat and says a bot cannot post more than 20 messages per minute in a group. Short bursts are tolerated; keep going over and Telegram returns error 429 until you slow down. A normal alert feed is far below this, but a script firing on every tick is not. Alert on closed candles and add a gap between repeat alerts.</p>
+
+  <h2 id="troubleshooting"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Why Aren&rsquo;t Your Telegram Alerts Arriving?</h2>
+  <table>
+    <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>Nothing in a private chat</td><td>Bot never started</td><td>Press Start in the bot</td></tr>
+      <tr><td>&ldquo;Unauthorized&rdquo; (401)</td><td>Wrong or revoked token</td><td>Copy the current token; the URL reads <code>/bot&lt;TOKEN&gt;/sendMessage</code></td></tr>
+      <tr><td>&ldquo;Bad Request: chat not found&rdquo;</td><td>Wrong ID, minus sign dropped, or bot not in the chat</td><td>Re-read the ID with <code>getUpdates</code></td></tr>
+      <tr><td>&ldquo;group chat was upgraded to a supergroup chat&rdquo;</td><td>The group has a new ID</td><td>Use the new <code>-100</code> ID</td></tr>
+      <tr><td>Channel post rejected</td><td>Bot is not a channel admin</td><td>Make it an admin that can post</td></tr>
+      <tr><td>MT5 Experts tab shows a WebRequest error</td><td>URL not on the allowed list</td><td>Add <code>https://api.telegram.org</code> and re-attach the EA</td></tr>
+      <tr><td>TradingView alert fires, no message</td><td>Invalid JSON, no 2FA, or a slow relay</td><td>Validate the JSON; check the alert log</td></tr>
+      <tr><td>Error 429</td><td>Too many messages</td><td>Slow down and retry later</td></tr>
+    </tbody>
+  </table>
 
   <div class="cta-banner">
     <h3>Get Gold Scalpers Pro</h3>
@@ -190,13 +197,26 @@
     <a href="/checkout" class="btn btn-primary">Get Lifetime &ndash; $99 →</a>
   </div>
 
-  <h2 id="conclusion"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Conclusion</h2>
-  <p>Telegram alerts free you from your screen. Set them up once, get notified the moment any indicator fires, and never miss a setup again. The full setup takes 5 minutes – it's the highest-leverage 5 minutes you'll spend on your trading workflow. When you want the alert to place the trade as well, see <a href="/blog/auto-execute-tradingview-trades">how to auto-execute TradingView trades</a>.</p>
+  <h2 id="faq"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>What Do Traders Ask Most About Telegram Alerts?</h2>
+  <h3>Are Telegram trading alerts free?</h3>
+  <p>Telegram charges nothing for bots. The MT5 EA route and MT5 push need no subscription; TradingView webhooks need a paid TradingView plan with two-factor authentication.</p>
+  <h3>What is the difference between a group chat ID and a channel chat ID?</h3>
+  <p>Both are negative. Supergroup and channel IDs start with -100; a basic group has a shorter negative ID. A private chat ID is positive.</p>
+  <h3>Can the MQL5 Market edition of Gold Scalpers send Telegram alerts?</h3>
+  <p>No. Market products may not use WebRequest, so use its PushAlert input for MT5 push notifications instead.</p>
+  <h3>Can a TradingView alert post to Telegram without a relay?</h3>
+  <p>Yes. Point the webhook at your bot's sendMessage address and write the alert message as valid JSON with chat_id and text.</p>
+  <h3>What should I do if my bot token leaks?</h3>
+  <p>Send /revoke to @BotFather and choose the bot. The old token stops working; paste the new one into the EA or webhook.</p>
+  <h3>Why does my bot work in a private chat but not in a group?</h3>
+  <p>Usually the minus sign was dropped, the bot is not in the group, or the group became a supergroup with a new -100 ID. Re-read the ID with getUpdates.</p>
 
   <h2 id="sources"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto;stroke:#F59E0B" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Sources and further reading</h2>
   <ul class="sources-list">
     <li><a href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram Bot API</a> &ndash; how bots send messages</li>
+    <li><a href="https://core.telegram.org/bots/faq" target="_blank" rel="noopener">Telegram Bots FAQ</a> &ndash; message limits and group privacy mode</li>
     <li><a href="https://www.mql5.com/en/docs/network/webrequest" target="_blank" rel="noopener">MQL5 reference: WebRequest</a> &ndash; why a URL must be on the allowed list</li>
+    <li><a href="https://www.mql5.com/en/docs/network/sendnotification" target="_blank" rel="noopener">MQL5 reference: SendNotification</a> &ndash; push notification limits</li>
     <li><a href="https://www.tradingview.com/support/solutions/43000529348-about-webhooks/" target="_blank" rel="noopener">TradingView help: webhooks</a> &ndash; how alert webhooks work</li>
   </ul>
 </article>
