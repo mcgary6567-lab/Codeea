@@ -122,6 +122,9 @@
     "name": "Gold Scalpers",
     "url": "https://goldscalpers.com"
   },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "sameAs": "https://github.com/mcgary6567-lab/xauusd-volatility-by-hour",
+  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/mcgary6567-lab/xauusd-volatility-by-hour/main/data/xauusd_m5_by_gmt_hour_2026.csv"}],
   "isAccessibleForFree": true,
   "keywords": [
     "XAUUSD",
@@ -395,6 +398,7 @@
     <li><strong>Spread:</strong> the spread value MT5 stores with each bar, converted to dollars and averaged by hour. MT5 keeps one spread value per bar, so this shows the typical spread rather than brief spikes, and spreads vary by broker and by account type. Yours may be wider or narrower.</li>
     <li><strong>Weekday:</strong> the average 5-minute range of all bars on each day of the week, by GMT date. Sunday covers only the reopening session.</li>
     <li><strong>Monthly daily range:</strong> the high minus the low of each server day with trading, averaged by month. Short days, such as the Sunday reopen, count as days, which pulls the monthly averages down slightly. January starts on 5 January and November ends on 18 November.</li>
+    <li><strong>Raw data:</strong> the hourly, weekday and monthly tables as CSV files, with the Python scripts that pulled them from MT5, are on <a href="https://github.com/mcgary6567-lab/xauusd-volatility-by-hour" rel="noopener">GitHub</a> under a CC BY 4.0 licence. You can reuse them anywhere with a link back to this page.</li>
     <li><strong>Limits:</strong> one broker and one account type; a dollar range is a different percentage move at different gold prices; and past volatility does not predict future volatility. Treat the figures as a description of 2026, not a forecast.</li>
   </ul>
 
