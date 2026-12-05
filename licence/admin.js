@@ -527,7 +527,7 @@
     $('#user-table tbody').innerHTML = rows.map((u) => `<tr data-email="${esc(u.email)}" class="${state.selUsers.has(u.email) ? 'sel' : ''}">
       <td class="ck"><input type="checkbox" aria-label="Select ${esc(u.email)}" data-sel="${esc(u.email)}" ${state.selUsers.has(u.email) ? 'checked' : ''}></td>
       <td><div class="person">${avatar(u)}<div class="who"><b>${esc(u.name || '–')}</b><small>${esc(u.email)}</small></div></div></td>
-      <td>${badge(u.status)} <span class="tag${u.plan === 'agency' ? ' agency' : ''}" title="Plan">${u.plan === 'agency' ? 'Agency' : 'Standard'}</span>${u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : ''}</td>
+      <td>${badge(u.status)} <span class="tag${u.plan === 'agency' ? ' agency' : ''}" title="Plan">${u.plan === 'agency' ? 'Agency' : 'Standard'}</span>${u.trialEnds ? ` <span class="tag trial" title="Free trial, ends ${esc(new Date(u.trialEnds).toLocaleString())}">${u.trialEnds > Date.now() ? 'Trial' : 'Trial ended'}</span>` : (u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : '')}</td>
       <td><div class="meter"><em><i style="width:${u.maxComputers ? Math.min(100, (u.computers / u.maxComputers) * 100) : 0}%"></i></em>${u.computers} / ${u.maxComputers}</div><small class="muted">${esc(u.browsers.join(', '))}</small></td>
       <td>${fmtDate(u.createdAt)}</td>
       <td>${u.lastSeen ? ago(u.lastSeen) : '<span class="muted">–</span>'}</td>
