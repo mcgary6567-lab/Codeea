@@ -77,6 +77,11 @@ function default_store(): array {
             'agencyProducts' => '',
             'digistorePassphrase' => '',
             'gumroadSecret' => '',
+            // Free trial: a new email that activates without a purchase gets this many days (0 = no trial,
+            // a free licence for good, the old behaviour). A sale of a "Standard product" makes it a full licence.
+            'trialDays' => 7,
+            'standardProducts' => 'lead-agent, tbxdli, 780049',
+            'buyUrl' => 'https://goldempire.gumroad.com/l/lead-agent?wanted=true',
             // Google Ads: the secret in the address Google Ads reads sales from (api/ads/conversions.csv?k=…)
             'adsSecret' => '',
             'adsConversionName' => 'Lead Agent purchase',
@@ -157,7 +162,7 @@ function send_json(array $body, int $status = 200): void {
     echo json_encode($body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 }
 function ok_out(array $body = []): void { send_json(['ok' => true] + $body); exit; }
-function fail_out(string $code, string $error, int $status = 200): void { send_json(['ok' => false, 'code' => $code, 'error' => $error], $status); exit; }
+function fail_out(string $code, string $error, int $status = 200, array $extra = []): void { send_json(['ok' => false, 'code' => $code, 'error' => $error] + $extra, $status); exit; }
 
 function body(): array {
     static $b = null;
@@ -256,8 +261,26 @@ function issue_pass(array $lic, string $device, array $settings): array {
     $until = $now + max(1, (int) $settings['passDays']) * 86400000;
     if (!empty($lic['expiresAt'])) $until = min($until, (int) $lic['expiresAt']);
     $payload = ['v' => 1, 'k' => $lic['key'], 'd' => $device, 'p' => lic_plan($lic), 'iat' => $now, 'cu' => $until];
+    if (!empty($lic['trial']) && !empty($lic['expiresAt'])) $payload['t'] = (int) $lic['expiresAt']; // end of the free trial
     return ['token' => sign_pass($payload), 'payload' => $payload, 'devices' => count($lic['devices']), 'maxDevices' => (int) $lic['maxDevices'],
-        'licensedTo' => $lic['name'] ?: ($lic['email'] ?: ''), 'plan' => lic_plan($lic), 'upgradeUrl' => (string) ($settings['upgradeUrl'] ?? '')];
+        'licensedTo' => $lic['name'] ?: ($lic['email'] ?: ''), 'plan' => lic_plan($lic), 'upgradeUrl' => (string) ($settings['upgradeUrl'] ?? ''),
+        'buyUrl' => buy_url($settings, (string) ($lic['email'] ?? ''))];
+}
+
+/** The $47 checkout, with the buyer's email filled in so the sale finds their trial. */
+function buy_url(array $settings, string $email = ''): string {
+    $u = (string) ($settings['buyUrl'] ?? '');
+    if ($u === '' || $email === '') return $u;
+    return $u . (strpos($u, '?') !== false ? '&' : '?') . 'email=' . rawurlencode($email);
+}
+
+/** The answer for a licence whose time is up: a trial that ended, or a licence with an end date. */
+function ended_answer(array $lic, array $settings): array {
+    if (!empty($lic['trial'])) {
+        $days = max(1, (int) ($settings['trialDays'] ?? 7));
+        return ['fail', 'trial_ended', "Your $days-day free trial has ended. Buy Lead Agent to keep using it, then press \"I've paid: check again\".", ['buyUrl' => buy_url($settings, (string) ($lic['email'] ?? ''))]];
+    }
+    return ['fail', 'expired', 'This licence key has expired. Contact the seller to renew it.'];
 }
 
 // Throwaway inbox services: they get no automatic licence (setting "blockDisposable").
@@ -317,15 +340,26 @@ function api_activate(bool $claim = false): void {
                 return ['fail', 'disposable', 'Please use your real email address. Temporary email addresses cannot be used.'];
             }
             if (!$key && !empty($s['settings']['autoIssue'])) {
-                // Buyers pay before they can download, so a new email gets its own licence at once.
-                // A cap per network stops one person from making licences in bulk.
+                // A new email gets its own licence at once: a free trial when trialDays is set (the Chrome Web
+                // Store copy is free to install), else a full licence. A cap per network stops bulk licences.
+                $trialDays = max(0, (int) ($s['settings']['trialDays'] ?? 0));
+                if ($trialDays > 0) {
+                    // One free trial per computer: a new email on the same browser does not start another.
+                    foreach ($s['licences'] as $l) {
+                        if (empty($l['trial'])) continue;
+                        foreach ($l['devices'] as $d) if (($d['id'] ?? '') === $device) {
+                            return ['fail', 'trial_used', 'This computer has already used its free trial. Buy Lead Agent to keep using it, then activate with the email you paid with.', ['buyUrl' => buy_url($s['settings'], $email)]];
+                        }
+                    }
+                }
                 if (too_many($s, 'auto', AUTO_ISSUE_LIMIT, 86400000)) return ['fail', 'slow_down', 'Too many new activations from this network today. Please contact the seller.'];
                 count_fail($s, 'auto');
                 $now = now_ms();
                 do { $key = new_key(); } while (isset($s['licences'][$key]));
-                $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email, 'note' => 'Created automatically when they activated', 'plan' => 'standard',
-                    'maxDevices' => max(1, min((int) $s['settings']['defaultMaxDevices'], 50)), 'expiresAt' => null, 'devices' => [], 'revoked' => false,
-                    'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null, 'auto' => true];
+                $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email,
+                    'note' => $trialDays > 0 ? "Free trial ($trialDays days), started when they activated" : 'Created automatically when they activated', 'plan' => 'standard',
+                    'maxDevices' => max(1, min((int) $s['settings']['defaultMaxDevices'], 50)), 'expiresAt' => $trialDays > 0 ? $now + $trialDays * 86400000 : null,
+                    'devices' => [], 'revoked' => false, 'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null, 'auto' => true] + ($trialDays > 0 ? ['trial' => true] : []);
                 bump_daily($s, 'created');
                 $auto = true;
             }
@@ -334,7 +368,7 @@ function api_activate(bool $claim = false): void {
         if (!$key || !isset($s['licences'][$key])) { count_fail($s, 'key'); return ['fail', 'invalid', 'This licence key was not found. Check it and try again.']; }
         $lic = &$s['licences'][$key];
         if (!empty($lic['revoked'])) return ['fail', 'revoked', 'This licence key has been switched off. Contact the seller.'];
-        if (!empty($lic['expiresAt']) && now_ms() >= (int) $lic['expiresAt']) return ['fail', 'expired', 'This licence key has expired. Contact the seller to renew it.'];
+        if (!empty($lic['expiresAt']) && now_ms() >= (int) $lic['expiresAt']) return ended_answer($lic, $s['settings']);
         if (!empty($s['settings']['requireEmailMatch']) && $lic['email'] !== '' && $lic['email'] !== $email) {
             count_fail($s, 'key');
             return ['fail', 'email_mismatch', 'Use the email address you bought Lead Agent with.'];
@@ -359,7 +393,7 @@ function api_activate(bool $claim = false): void {
         $lic['updatedAt'] = $now;
         return ['ok', $lic, $device, $s['settings'], $new, $name, $email, $label, $auto];
     });
-    if ($res[0] === 'fail') fail_out($res[1], $res[2], $res[1] === 'slow_down' ? 429 : ($res[1] === 'bad_request' ? 400 : 200));
+    if ($res[0] === 'fail') fail_out($res[1], $res[2], $res[1] === 'slow_down' ? 429 : ($res[1] === 'bad_request' ? 400 : 200), $res[3] ?? []);
     [, $lic, $device, $settings, $new, $name, $email, $label, $auto] = $res;
     if ($auto) log_event('created', ['key' => $lic['key'], 'name' => $name, 'email' => $email, 'auto' => true]);
     if ($new) log_event('activated', ['key' => $lic['key'], 'name' => $name, 'email' => $email, 'computer' => $label, 'how' => $claim ? 'email' : 'key']);
@@ -373,7 +407,7 @@ function api_check(): void {
         if (!$key || !isset($s['licences'][$key])) return ['fail', 'invalid', 'This licence key no longer exists.'];
         $lic = &$s['licences'][$key];
         if (!empty($lic['revoked'])) return ['fail', 'revoked', 'This licence key has been switched off. Contact the seller.'];
-        if (!empty($lic['expiresAt']) && now_ms() >= (int) $lic['expiresAt']) return ['fail', 'expired', 'This licence key has expired. Contact the seller to renew it.'];
+        if (!empty($lic['expiresAt']) && now_ms() >= (int) $lic['expiresAt']) return ended_answer($lic, $s['settings']);
         $found = false; $now = now_ms();
         foreach ($lic['devices'] as &$d) {
             if ($d['id'] !== $device) continue;
@@ -385,7 +419,7 @@ function api_check(): void {
         if (!$found) return ['fail', 'released', 'This computer was released from the licence. Enter the key again to use it here.'];
         return ['ok', $lic, $device, $s['settings']];
     });
-    if ($res[0] === 'fail') fail_out($res[1], $res[2]);
+    if ($res[0] === 'fail') fail_out($res[1], $res[2], 200, $res[3] ?? []);
     ok_out(issue_pass($res[1], $res[2], $res[3]));
 }
 
@@ -601,7 +635,10 @@ function admin_licence_action(string $key, string $action): void {
                 if (array_key_exists('note', $b)) $l['note'] = clean_text($b['note'], 300);
                 if (array_key_exists('maxDevices', $b)) $l['maxDevices'] = max(1, min((int) $b['maxDevices'], 50));
                 if (array_key_exists('plan', $b) && clean_plan($b['plan']) !== lic_plan($l)) set_plan($l, (string) $b['plan'], (int) $s['settings']['defaultMaxDevices']);
-                if (array_key_exists('expiresAt', $b)) $l['expiresAt'] = $b['expiresAt'] ? (int) $b['expiresAt'] : null;
+                if (array_key_exists('expiresAt', $b)) {
+                    $l['expiresAt'] = $b['expiresAt'] ? (int) $b['expiresAt'] : null;
+                    if (!$l['expiresAt']) unset($l['trial']); // no end date: a full licence, no longer a trial
+                }
                 break;
             case 'get': return ['licence' => lic_public($l)];
             default: return ['error' => 'Unknown action.'];
@@ -646,6 +683,7 @@ function user_rows(array $s): array {
         $r['computers'] += count($l['devices']);
         $r['createdAt'] = min($r['createdAt'], (int) ($l['createdAt'] ?? 0));
         if (!empty($l['auto'])) $r['auto'] = true;
+        if (!empty($l['trial'])) $r['trialEnds'] = (int) $l['expiresAt'];
         if ($r['name'] === '' && !empty($l['name'])) $r['name'] = $l['name'];
         if ($r['note'] === '' && !empty($l['note'])) $r['note'] = $l['note'];
         $r['statuses'][] = lic_status($l);
@@ -824,6 +862,9 @@ function admin_settings(): void {
         if (!empty($b['ipapiKeyClear'])) $st['ipapiKey'] = '';
         // Plans and payment notices
         if (isset($b['agencyProducts'])) $st['agencyProducts'] = implode(', ', product_ids((string) $b['agencyProducts']));
+        if (isset($b['standardProducts'])) $st['standardProducts'] = implode(', ', product_ids((string) $b['standardProducts']));
+        if (isset($b['trialDays'])) $st['trialDays'] = max(0, min((int) $b['trialDays'], 60));
+        if (isset($b['buyUrl'])) { $u = trim((string) $b['buyUrl']); $st['buyUrl'] = preg_match('#^https://[^\s"<>]+$#i', $u) ? $u : ''; }
         if (isset($b['upgradeUrl'])) { $u = trim((string) $b['upgradeUrl']); $st['upgradeUrl'] = preg_match('#^https://[^\s"<>]+$#i', $u) ? $u : ''; }
         if (isset($b['digistorePassphrase']) && trim((string) $b['digistorePassphrase']) !== '') $st['digistorePassphrase'] = trim((string) $b['digistorePassphrase']);
         if (!empty($b['newGumroadSecret']) || $st['gumroadSecret'] === '') $st['gumroadSecret'] = bin2hex(random_bytes(16));
@@ -889,9 +930,55 @@ function apply_agency_sale(array &$s, string $email, string $keyHint, string $na
     }
     $l = &$s['licences'][$key];
     set_plan($l, $paid ? 'agency' : 'standard', (int) $s['settings']['defaultMaxDevices']);
+    if ($paid && !empty($l['trial'])) { unset($l['trial']); $l['expiresAt'] = null; } // buying Agency during the trial ends the trial
     $l['orders'] = array_slice(array_merge($l['orders'] ?? [], [['at' => now_ms(), 'source' => $source, 'order' => $order, 'paid' => $paid]]), -20);
     $l['updatedAt'] = now_ms();
     return ['result' => $paid ? 'upgraded' : 'downgraded', 'key' => $key];
+}
+
+/**
+ * Apply one paid or refunded $47 (Standard) sale. A paid sale turns the buyer's free trial (or ended trial)
+ * into a full licence, or makes a new one ready for their email. A refund ends that licence again.
+ */
+function apply_standard_sale(array &$s, string $email, string $keyHint, string $name, bool $paid, string $source, string $order): array {
+    $key = key_id($keyHint);
+    if ($key === '' || !isset($s['licences'][$key])) {
+        $key = '';
+        // The buyer's licence for that email: a trial first, else any.
+        foreach ($s['licences'] as $k => $l) if ($email !== '' && ($l['email'] ?? '') === $email) { if (!empty($l['trial'])) { $key = $k; break; } $key = $key ?: $k; }
+    }
+    if ($key === '' && !$email) return ['result' => 'no_buyer'];
+    $now = now_ms();
+    if ($key === '') {
+        if (!$paid) return ['result' => 'no_licence'];
+        do { $key = new_key(); } while (isset($s['licences'][$key]));
+        $s['licences'][$key] = ['key' => $key, 'name' => $name, 'email' => $email, 'note' => "Bought on $source", 'plan' => 'standard',
+            'maxDevices' => max(1, min((int) $s['settings']['defaultMaxDevices'], 50)), 'expiresAt' => null, 'devices' => [], 'revoked' => false,
+            'createdAt' => $now, 'updatedAt' => $now, 'activatedAt' => null];
+        bump_daily($s, 'created');
+        $result = 'created';
+    } else {
+        $l = &$s['licences'][$key];
+        if ($paid) {
+            $result = !empty($l['trial']) ? 'trial_converted' : 'already_paid';
+            unset($l['trial']);
+            $l['expiresAt'] = null;
+            $l['revoked'] = false;
+            if ($name !== '' && ($l['name'] ?? '') === '') $l['name'] = $name;
+            $l['note'] = trim(($l['note'] ?? '') . " · Bought on $source");
+        } else {
+            // A refund ends a $47 licence; an Agency licence is left to the Agency refund.
+            if (lic_plan($l) === 'agency') return ['result' => 'agency_kept', 'key' => $key];
+            $l['expiresAt'] = $now;
+            $l['note'] = trim(($l['note'] ?? '') . " · Refunded on $source");
+            $result = 'refunded';
+        }
+        unset($l);
+    }
+    $l = &$s['licences'][$key];
+    $l['orders'] = array_slice(array_merge($l['orders'] ?? [], [['at' => $now, 'source' => $source, 'order' => $order, 'paid' => $paid, 'plan' => 'standard']]), -20);
+    $l['updatedAt'] = $now;
+    return ['result' => $result, 'key' => $key];
 }
 
 /** POST api/ipn/digistore — answers "OK" (plain text) as Digistore24 expects. */
@@ -912,6 +999,15 @@ function ipn_digistore(): void {
         $name = clean_text(trim(($p['address_first_name'] ?? '') . ' ' . ($p['address_last_name'] ?? '')), 80);
         $done = with_store(function (&$s, &$save) use ($email, $p, $name, $paid) {
             $r = apply_agency_sale($s, $email, (string) ($p['custom'] ?? ''), $name, $paid, 'Digistore24', clean_text($p['order_id'] ?? '', 40));
+            $save = isset($r['key']);
+            return $r;
+        });
+        $done['email'] = $email;
+    } elseif (in_array($event, ['on_payment', 'on_refund', 'on_chargeback'], true) && in_array($product, product_ids((string) $s0['settings']['standardProducts']), true)) {
+        $email = clean_email($p['email'] ?? ''); $paid = $event === 'on_payment';
+        $name = clean_text(trim(($p['address_first_name'] ?? '') . ' ' . ($p['address_last_name'] ?? '')), 80);
+        $done = with_store(function (&$s, &$save) use ($email, $p, $name, $paid) {
+            $r = apply_standard_sale($s, $email, (string) ($p['custom'] ?? ''), $name, $paid, 'Digistore24', clean_text($p['order_id'] ?? '', 40));
             $save = isset($r['key']);
             return $r;
         });
@@ -942,6 +1038,16 @@ function ipn_gumroad(): void {
         $hint = (string) ($p['url_params']['custom'] ?? $p['custom'] ?? '');
         $done = with_store(function (&$s, &$save) use ($email, $hint, $name, $refund, $p) {
             $r = apply_agency_sale($s, $email, $hint, $name, !$refund, 'Gumroad', clean_text($p['sale_id'] ?? $p['order_number'] ?? '', 40));
+            $save = isset($r['key']);
+            return $r;
+        });
+        $done['email'] = $email;
+    } elseif (($p['test'] ?? '') !== 'true' && array_intersect($ids, product_ids((string) $s0['settings']['standardProducts']))) {
+        $refund = ($p['resource_name'] ?? '') === 'refund' || ($p['refunded'] ?? '') === 'true' || ($p['disputed'] ?? '') === 'true';
+        $email = clean_email($p['email'] ?? ''); $name = clean_text($p['full_name'] ?? '', 80);
+        $hint = (string) ($p['url_params']['custom'] ?? $p['custom'] ?? '');
+        $done = with_store(function (&$s, &$save) use ($email, $hint, $name, $refund, $p) {
+            $r = apply_standard_sale($s, $email, $hint, $name, !$refund, 'Gumroad', clean_text($p['sale_id'] ?? $p['order_number'] ?? '', 40));
             $save = isset($r['key']);
             return $r;
         });
