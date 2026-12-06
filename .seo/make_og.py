@@ -35,6 +35,7 @@ LABELS = {
     'solo-ads-industry-stats.html': 'Original data',
     'best-solo-ads-vendors.html': 'Vendor comparison',
     'udimi-alternative.html': 'Vendor comparison',
+    'igor-solo-ads-alternative.html': 'Vendor comparison',
     'petar-solo-ads-alternative.html': 'Vendor comparison',
     'ihsan-solo-ads-review.html': 'Honest review',
     'privacy.html': 'Policy',
@@ -140,6 +141,9 @@ def patch(s, img_url, alt):
         s = re.sub(r'(<meta\s+name="twitter:card"\s+content="[^"]*">)',
                    r'\1\n<meta name="twitter:image" content="' + img_url + '">', s, count=1)
     s = s.replace(SITE + '/images/og-home.svg', img_url)
+    # an article's schema "image" should be its own picture, not the home one
+    if not img_url.endswith('/og-home.png'):
+        s = s.replace('"image": "' + SITE + '/images/og-home.png"', '"image": "' + img_url + '"')
     return s
 
 
