@@ -107,3 +107,5 @@ ErrorDocument 404 /404.html
 
 # Block access to the .claude directory (local dev tooling)
 RedirectMatch 404 /\.claude(/.*)?
+# Block the CI folder (GitHub Actions) if it is deployed with the site
+RedirectMatch 404 /\.github(/.*)?

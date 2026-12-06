@@ -1,0 +1,46 @@
+name: Minify CSS and JS
+
+# Pages load css/*.min.css and js/*.min.js. Edit the readable source files
+# (css/footer.css, js/main.js, ...) and push: this workflow regenerates the
+# matching .min files and commits them, so the live site never serves stale
+# or unminified assets.
+
+on:
+  push:
+    branches: [site.ihsansoloads]
+    paths:
+      - "css/*.css"
+      - "js/*.js"
+      - "!css/*.min.css"
+      - "!js/*.min.js"
+      - "!css/style.css"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: minify-assets
+
+jobs:
+  minify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Minify
+        run: |
+          set -euo pipefail
+          for f in css/footer.css css/header.css css/mobile.css css/popup.css css/lead-agent.css css/testimonials.css \
+                   js/main.js js/order-dock.js js/popup.js; do
+            [ -f "$f" ] || continue
+            out="${f%.*}.min.${f##*.}"
+            npx --yes esbuild@0.24.2 "$f" --minify --log-level=warning --outfile="$out"
+          done
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain -- css js)" ]; then
+            git config user.name "minify-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add css/*.min.css js/*.min.js
+            git commit -m "Regenerate minified CSS/JS"
+            git push
+          fi
