@@ -105,7 +105,7 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 
-# Block access to the .claude directory (local dev tooling)
-RedirectMatch 404 /\.claude(/.*)?
+# Block access to the .claude and .seo directories (local dev tooling)
+RedirectMatch 404 /\.(claude|seo)(/.*)?
 # Block the CI folder (GitHub Actions) if it is deployed with the site
 RedirectMatch 404 /\.github(/.*)?
