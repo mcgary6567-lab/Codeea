@@ -278,7 +278,7 @@ function buy_url(array $settings, string $email = ''): string {
 function ended_answer(array $lic, array $settings): array {
     if (!empty($lic['trial'])) {
         $days = max(1, (int) ($settings['trialDays'] ?? 7));
-        return ['fail', 'trial_ended', "Your $days-day free trial has ended. Buy Lead Agent to keep using it, then press \"I've paid: check again\".", ['buyUrl' => buy_url($settings, (string) ($lic['email'] ?? ''))]];
+        return ['fail', 'trial_ended', "Your $days-day free trial has ended. Get Lead Agent Pro ($47, one payment) to keep using it, then press \"I've paid: check again\".", ['buyUrl' => buy_url($settings, (string) ($lic['email'] ?? ''))]];
     }
     return ['fail', 'expired', 'This licence key has expired. Contact the seller to renew it.'];
 }
@@ -348,7 +348,7 @@ function api_activate(bool $claim = false): void {
                     foreach ($s['licences'] as $l) {
                         if (empty($l['trial'])) continue;
                         foreach ($l['devices'] as $d) if (($d['id'] ?? '') === $device) {
-                            return ['fail', 'trial_used', 'This computer has already used its free trial. Buy Lead Agent to keep using it, then activate with the email you paid with.', ['buyUrl' => buy_url($s['settings'], $email)]];
+                            return ['fail', 'trial_used', 'This computer has already used its free trial. Get Lead Agent Pro ($47, one payment) to keep using it, then activate with the email you paid with.', ['buyUrl' => buy_url($s['settings'], $email)]];
                         }
                     }
                 }
