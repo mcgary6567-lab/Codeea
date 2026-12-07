@@ -393,7 +393,7 @@
         <label data-for="many" hidden>Buyer emails<textarea name="emails" rows="6" placeholder="one per line, e.g.&#10;jane@company.com&#10;Mike Lee &lt;mike@agency.com&gt;"></textarea><span class="hint">Emails that already have a licence are skipped.</span></label>
         <label data-for="blank" hidden>How many keys<input name="count" type="number" min="1" max="200" value="5"><span class="hint">Keys with no email, for resellers or bundles. Buyers activate these with the key.</span></label>
         <label>Note<input name="note" placeholder="e.g. paid via PayPal, order #1042"></label>
-        <label>Plan<select name="plan" id="new-plan"><option value="standard">Standard ($47)</option><option value="agency">Agency ($250, 10 computers)</option></select></label>
+        <label>Plan<select name="plan" id="new-plan"><option value="standard">Pro ($47)</option><option value="agency">Agency ($250, 10 computers)</option></select></label>
         <div class="row"><label>Computers<input name="maxDevices" type="number" min="1" max="50" value="${esc(st.defaultMaxDevices || 2)}"></label><label>Expires<input name="expires" type="date"><span class="hint">Leave empty for lifetime</span></label></div>
         <div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit" id="new-go">Add buyer</button></div>
       </form>`);
@@ -527,7 +527,7 @@
     $('#user-table tbody').innerHTML = rows.map((u) => `<tr data-email="${esc(u.email)}" class="${state.selUsers.has(u.email) ? 'sel' : ''}">
       <td class="ck"><input type="checkbox" aria-label="Select ${esc(u.email)}" data-sel="${esc(u.email)}" ${state.selUsers.has(u.email) ? 'checked' : ''}></td>
       <td><div class="person">${avatar(u)}<div class="who"><b>${esc(u.name || '–')}</b><small>${esc(u.email)}</small></div></div></td>
-      <td>${badge(u.status)} <span class="tag${u.plan === 'agency' ? ' agency' : ''}" title="Plan">${u.plan === 'agency' ? 'Agency' : 'Standard'}</span>${u.trialEnds ? ` <span class="tag trial" title="Free trial, ends ${esc(new Date(u.trialEnds).toLocaleString())}">${u.trialEnds > Date.now() ? 'Trial' : 'Trial ended'}</span>` : (u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : '')}</td>
+      <td>${badge(u.status)} <span class="tag${u.plan === 'agency' ? ' agency' : ''}" title="Plan">${u.plan === 'agency' ? 'Agency' : 'Pro'}</span>${u.trialEnds ? ` <span class="tag trial" title="Free trial, ends ${esc(new Date(u.trialEnds).toLocaleString())}">${u.trialEnds > Date.now() ? 'Trial' : 'Trial ended'}</span>` : (u.auto ? ' <span class="tag" title="Licence created automatically when they activated">auto</span>' : '')}</td>
       <td><div class="meter"><em><i style="width:${u.maxComputers ? Math.min(100, (u.computers / u.maxComputers) * 100) : 0}%"></i></em>${u.computers} / ${u.maxComputers}</div><small class="muted">${esc(u.browsers.join(', '))}</small></td>
       <td>${fmtDate(u.createdAt)}</td>
       <td>${u.lastSeen ? ago(u.lastSeen) : '<span class="muted">–</span>'}</td>
@@ -642,7 +642,7 @@
         <form id="u-edit" class="form-grid" style="grid-template-columns:1fr 1fr">
           <label>Name<input name="name" value="${esc(u.name)}"></label>
           <label>Computers allowed<input name="maxDevices" type="number" min="1" max="50" value="${lic[0]?.maxDevices || 2}"></label>
-          <label>Plan<select name="plan"><option value="standard"${u.plan === 'agency' ? '' : ' selected'}>Standard</option><option value="agency"${u.plan === 'agency' ? ' selected' : ''}>Agency (10 computers)</option></select></label>
+          <label>Plan<select name="plan"><option value="standard"${u.plan === 'agency' ? '' : ' selected'}>Pro</option><option value="agency"${u.plan === 'agency' ? ' selected' : ''}>Agency (10 computers)</option></select></label>
           <label class="full">Private note<input name="note" value="${esc(u.note)}" placeholder="e.g. paid via PayPal, order #1042"></label>
           <div class="full"><button class="btn small" type="submit">Save</button></div>
         </form></section>
