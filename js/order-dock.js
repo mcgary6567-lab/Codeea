@@ -85,8 +85,14 @@
 
   var bar = document.createElement('div');
   bar.className = 'od-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Quick order');
-  if (isLA) {
-    bar.innerHTML = '<div class="od-txt"><b>Lead Agent</b><span>One payment, lifetime access</span></div>' +
+  // Lead Agent free trial: the page's own trial link (Chrome Web Store) is the one source of the store address
+  var trialA = isLA && document.querySelector('a.js-trial');
+  var STORE = trialA ? trialA.href : '';
+  if (isLA && STORE) {
+    bar.innerHTML = '<div class="od-txt"><b>Lead Agent Pro</b><span>7 days free, then $47 once</span></div>' +
+      '<a class="od-go js-trial" data-where="phone-bar" href="' + STORE + '" target="_blank" rel="noopener">Try free</a>';
+  } else if (isLA) {
+    bar.innerHTML = '<div class="od-txt"><b>Lead Agent Pro</b><span>One payment, lifetime access</span></div>' +
       '<a class="od-go" href="#buy">See pricing</a>';
   } else {
     bar.innerHTML = '<div class="od-txt"><b>Solo ads from $100</b><span>90% Tier-1 human clicks</span></div>' +
@@ -159,11 +165,17 @@
     var la = document.createElement('div');
     la.className = 'od-inline od-la'; la.id = 'od-inline';
     laCard.id = laCard.id || 'od-la-card';
-    la.innerHTML = '<div class="od-read"><strong>Lead Agent Standard</strong><em>$47<small>one-time</small></em></div>' +
-      '<p class="od-fit">Lifetime access. No monthly fee, no limit on searches or leads.</p>' +
-      '<ul class="od-gets">' + LA_GETS.map(function (g) { return '<li>' + tick + '<span>' + g + '</span></li>'; }).join('') + '</ul>' +
+    var gets = '<ul class="od-gets">' + LA_GETS.map(function (g) { return '<li>' + tick + '<span>' + g + '</span></li>'; }).join('') + '</ul>';
+    la.innerHTML = (STORE ?
+      '<div class="od-read"><strong>Lead Agent Pro</strong><em>$47<small>one-time</small></em></div>' +
+      '<p class="od-fit">7 days free first, no card needed. Then pay once: no monthly fee, no limit on searches or leads.</p>' + gets +
+      '<a class="od-pay js-trial" data-where="phone-pricing" href="' + STORE + '" target="_blank" rel="noopener">Start free trial</a>' +
+      '<p class="od-note">Add it to Chrome, enter your name and email, then upgrade inside for $47.</p>' +
+      '<a class="od-more js-buy" href="' + G + 'lead-agent?wanted=true" rel="noopener">Or buy now · $47</a>' :
+      '<div class="od-read"><strong>Lead Agent Pro</strong><em>$47<small>one-time</small></em></div>' +
+      '<p class="od-fit">Lifetime access. No monthly fee, no limit on searches or leads.</p>' + gets +
       '<a class="od-pay" href="' + G + 'lead-agent?wanted=true" rel="noopener">Pay $47 for lifetime access</a>' +
-      '<p class="od-note">Checkout opens on Gumroad, a secure payment page. 14-day money-back guarantee.</p>' +
+      '<p class="od-note">Checkout opens on Gumroad, a secure payment page. 14-day money-back guarantee.</p>') +
       '<button type="button" class="od-more od-cmp" aria-expanded="false" aria-controls="' + laCard.id + '">See every feature</button>';
     laCard.classList.add('od-target');
     laCard.parentNode.insertBefore(la, laCard);
