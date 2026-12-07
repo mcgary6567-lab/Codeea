@@ -61,6 +61,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    { "@type": "Question", "name": "Is there a free trial?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Add Lead Agent to Chrome from the Chrome Web Store, enter your name and email, and every Pro feature is on for 7 days. No card is needed. To keep it after the trial, upgrade inside the extension for $47, one payment." } },
     { "@type": "Question", "name": "Is Lead Agent a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "No. Lead Agent is a lead finder and cold email tool with no monthly fee: $47 once, with lifetime access and no limit on searches or leads." } },
     { "@type": "Question", "name": "Can it find business emails from Google Maps?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Lead Agent is a Google Maps lead extractor: it opens each business on Google Maps, visits its website and collects the email addresses it finds there, plus the phone number and the owner’s name when they are listed. Every email is checked before it is saved, so typos, throwaway and dead addresses are left out." } },
     { "@type": "Question", "name": "Is it a lead generation tool for agencies?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. SEO, web design and ad agencies use it to find local businesses with weak or outdated websites, get their contact details and email them a personal first message. Freelancers and consultants use it the same way to find their own clients." } },
@@ -358,6 +359,16 @@ a.la-video-fs{text-decoration:none}
 @media (max-width:640px){.la-yt{grid-template-columns:1fr}.la-yt a{min-height:70px}}
 @media (prefers-reduced-motion:reduce){.la-yt a,.la-yt-go{transition:none}.la-yt a:hover{transform:none}}
 </style>
+<style>
+.la-trial-note{margin:.75rem 0 0;font-size:.9rem;font-weight:600;color:var(--gray-500)}
+.la-dark .la-trial-note,.la-hero .la-trial-note{color:rgba(255,255,255,.82)}
+.lx-p-alt{display:flex;flex-direction:column;align-items:center;gap:.35rem;margin-top:.8rem;text-align:center}
+.lx-p-alt a{font-weight:700;color:var(--primary,#4F46E5);text-decoration:underline;text-underline-offset:3px}
+.lx-p-alt a.lx-p-ff{font-weight:600;font-size:.82rem;color:var(--gray-500)}
+.lx-card-price .lx-steps{margin:1rem 0 0;padding:.85rem 1rem;border:1px dashed var(--gray-300,#d1d5db);border-radius:12px;display:flex;flex-direction:column;gap:.5rem;font-size:.88rem;line-height:1.4;text-align:left}
+.lx-card-price .lx-step{display:flex;gap:.6rem;align-items:center;margin:0;padding:0;border:0;background:none}
+.lx-card-price .lx-step span{flex:none;width:1.4rem;height:1.4rem;border-radius:50%;display:inline-grid;place-items:center;font-size:.75rem;font-weight:800;color:#fff;background:#1D9E75}
+</style>
 </head>
 <body class="la-page">
 <!-- Google Tag Manager (noscript) -->
@@ -426,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a class="nav-link" href="/services#pricing"><span class="hx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span class="hx-txt"><span>Pricing</span><span class="hx-sub">Packages from $100</span></span><svg class="hx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
         <li><a class="nav-link" href="/testimonials"><span class="hx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span class="hx-txt"><span>Testimonials</span><span class="hx-sub">What buyers say</span></span><svg class="hx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
         <li class="hx-la"><a class="nav-link" href="/lead-agent" aria-current="page"><span class="hx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="hx-txt"><span>Lead Agent <span class="hx-new">NEW</span></span><span class="hx-sub">AI lead finder · from $47</span></span><svg class="hx-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li>
-        <li class="nav-cta"><a href="#buy" class="hx-cta nav-link-cta">Get Lifetime Access <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+        <li class="nav-cta"><a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="hx-cta nav-link-cta js-trial" data-where="nav">Try free for 7 days <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
         <li class="hx-mcta"><a href="/services#pricing" class="hx-cta hx-cta-alt">Buy Solo Ads <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
       </ul>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -444,9 +455,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Get clients,<br><span class="la-hl">not just clicks</span></h1>
       <p class="lead">A Google Maps scraper Chrome extension that finds active businesses, gets their email and phone, and emails them for you.</p>
       <div class="hero-cta">
-        <a href="#buy" class="btn btn-accent btn-lg">Get Lifetime Access <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg js-trial" data-where="hero">Try it free for 7 days <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#demo-video" class="btn btn-ghost btn-lg la-watch" data-watch aria-label="See it work: play the 3-minute tour"><span class="la-watch-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>See it work<small aria-hidden="true">2:56</small></a>
       </div>
+      <p class="la-trial-note">Free for 7 days · No card needed · Then $47 once for Pro</p>
       <ul class="la-hero-points">
         <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> No API · No domain · Active leads only</li>
         <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Your leads stay in your browser</li>
@@ -616,7 +628,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="lx-try-out" aria-live="polite"><span data-kept>Kept 3 of 6 leads</span> · <span data-skip>3 dead or quiet listings skipped</span><em>Sample leads</em></p>
     </div>
 
-    <div class="la-cta-row reveal"><a href="#buy" class="btn btn-accent btn-lg">Get Lifetime Access <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Only open, responding businesses. No dead listings.</p></div>
+    <div class="la-cta-row reveal"><a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg js-trial" data-where="section">Try it free for 7 days <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Only open, responding businesses. No dead listings.</p></div>
   </div>
 </section>
 
@@ -636,7 +648,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li class="reveal"><span class="la-time">8:00 next day</span><span class="la-ic"><svg class="i"><use href="#i-sparkle"/></svg></span><h3>Your morning summary</h3><p>Yesterday's new leads, emails and replies, and who to call today. Your data is backed up too.</p></li>
     </ol>
     <p class="la-day-note"><svg class="i"><use href="#i-monitor"/></svg> Runs while your computer and browser are on. If they're off, it picks up where it left off.</p>
-    <div class="la-cta-row reveal"><a href="#buy" class="btn btn-accent btn-lg">Get Lifetime Access <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Start once. It sends, follows up and sorts replies every day.</p></div>
+    <div class="la-cta-row reveal"><a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg js-trial" data-where="section">Try it free for 7 days <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Start once. It sends, follows up and sorts replies every day.</p></div>
   </div>
 </section>
 
@@ -757,7 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="la-feat-item reveal"><span class="la-ic"><svg class="i"><use href="#i-shield"/></svg></span><h3>Account-safe</h3><p>Daily caps; pauses at CAPTCHAs, never bypasses them.</p></div>
       <div class="la-feat-item reveal"><span class="la-ic"><svg class="i"><use href="#i-lock"/></svg></span><h3>Private</h3><p>Leads stay in your browser, backed up daily.</p></div>
     </div>
-    <div class="la-cta-row reveal"><a href="#buy" class="btn btn-accent btn-lg">Get Lifetime Access <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Every feature included. Pay once, no monthly fee.</p></div>
+    <div class="la-cta-row reveal"><a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg js-trial" data-where="section">Try it free for 7 days <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a><p>Every feature included. Pay once, no monthly fee.</p></div>
   </div>
 </section>
 
@@ -768,7 +780,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="la-buy-copy">
         <span class="badge la-badge">Pricing</span>
         <h2 id="lx-buy-h">Pay once. Use it forever.</h2>
-        <p>No monthly fee, no limit on searches or leads. Download it straight after payment and activate it with the email you paid with. Covered by a 14-day money-back guarantee.</p>
+        <p>Try it free for 7 days first: add it to Chrome, enter your name and email, and every Pro feature is on. Keep it for $47 once, with no monthly fee and no limit on searches or leads. Covered by a 14-day money-back guarantee.</p>
         <ul class="lx-perks">
           <li><span class="lx-perk-ic"><svg class="i" aria-hidden="true"><use href="#i-infinity"/></svg></span><b>Lifetime access</b><small>Pay once, use it as long as you like</small></li>
           <li><span class="lx-perk-ic"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg></span><b>2 computers</b><small>Move it any time with one click</small></li>
@@ -791,7 +803,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="lx-ribbon">Pro</span>
         <h3 class="lx-p-name">Lead Agent <span>lifetime licence</span></h3>
         <div class="lx-p-price"><b>$47</b><span>one-time<br>no subscription</span></div>
-        <p class="lx-p-sub">Pay once. Own it forever. Everything one person needs.</p>
+        <p class="lx-p-sub">7 days free, then pay once. Everything one person needs.</p>
         <div class="lx-p-groups">
           <div class="lx-p-group">
             <h4>Find</h4>
@@ -829,11 +841,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </ul>
           </div>
         </div>
-        <a href="https://goldempire.gumroad.com/l/lead-agent?wanted=true" rel="noopener" class="btn btn-accent btn-lg js-buy la-buy-btn lx-p-btn">Get Pro for $47 <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg la-buy-btn lx-p-btn js-trial" data-where="pricing">Start free trial <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="lx-steps" role="list" aria-label="How the free trial works">
+          <div class="lx-step" role="listitem"><span>1</span>Add Lead Agent to Chrome</div>
+          <div class="lx-step" role="listitem"><span>2</span>Enter your name and email</div>
+          <div class="lx-step" role="listitem"><span>3</span>Use it free for 7 days, then upgrade inside for $47</div>
+        </div>
+        <div class="lx-p-alt">
+          <a href="https://goldempire.gumroad.com/l/lead-agent?wanted=true" rel="noopener" class="js-buy">Or buy now · $47</a>
+          <a href="https://goldempire.gumroad.com/l/lead-agent?wanted=true" rel="noopener" class="js-buy lx-p-ff">Using Firefox? Buy the download</a>
+        </div>
         <ul class="lx-p-trust">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> No card for the trial</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Chrome Web Store install</li>
           <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg> Secure Gumroad checkout</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-download"/></svg> Instant download</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg> Activate with your email</li>
         </ul>
         <p class="la-guarantee"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span><b>14-day money-back guarantee.</b> Not right for you? Full refund, no questions asked.</span></p>
         <p class="la-needs-line">Needs a desktop browser left open while it works, and your email account (Gmail, Outlook, Yahoo, Zoho and more) signed in to it.</p>
@@ -850,7 +871,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Before you buy</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item">
+<div class="faq-item">
+        <button class="faq-question" aria-expanded="false">Is there a free trial?<span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. Add Lead Agent to Chrome from the Chrome Web Store, enter your name and email, and every Pro feature is on for 7 days. No card is needed. To keep it after the trial, upgrade inside the extension for $47, one payment. Using Firefox? Buy the download instead.</div></div>
+      </div>
+<div class="faq-item">
         <button class="faq-question" aria-expanded="false">Is it a subscription?<span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></button>
         <div class="faq-answer"><div class="faq-answer-inner">No. Lead Agent is a lead finder and cold email tool with no monthly fee: $47 once, with lifetime access and no limit on searches or leads.</div></div>
       </div>
@@ -911,16 +936,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="la-cta-row la-end-cta">
-      <a href="#buy" class="btn btn-accent btn-lg">Get Lifetime Access <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p>14-day money-back guarantee. No questions asked.</p>
+      <a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-lg js-trial" data-where="end">Try it free for 7 days <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p>7 days free, no card needed. Then $47 once, with a 14-day money-back guarantee.</p>
     </div>
   </div>
 </section>
 </main>
 
 <div class="la-buybar" aria-label="Buy Lead Agent">
-  <div class="price">$47 <small>one-time · 14-day refund</small></div>
-  <a href="#buy" class="btn btn-accent btn-sm">Get Lifetime Access</a>
+  <div class="price">$47 <small>7 days free first</small></div>
+  <a href="https://chromewebstore.google.com/detail/lead-agent-maps-directori/ihpmghmbfpdgaoibdilaigdgappndnoh" target="_blank" rel="noopener" class="btn btn-accent btn-sm js-trial" data-where="buybar">Try free</a>
 </div>
 
 
@@ -1061,6 +1086,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     tabs.forEach(function(b){ b.tabIndex = b.getAttribute('aria-selected') === 'true' ? 0 : -1; });
   }
 })();
-</script><script src="/js/order-dock.min.js?v=2026113002" defer></script>
+</script><script src="/js/order-dock.min.js?v=2026120701" defer></script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.js-trial');if(!a)return;(window.dataLayer=window.dataLayer||[]).push({event:'trial_click',trial_location:a.getAttribute('data-where')||''});});</script>
 </body>
 </html>
