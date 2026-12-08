@@ -109,7 +109,11 @@ h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.03em;font-
 /* hero chart card */
 .ea{background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
 .ea-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);background:#FFFDF7}
-.ea-top b{color:var(--text);font-size:15px}
+.ea-top b{color:var(--text);font-size:15px;white-space:nowrap}
+.ea-top{gap:10px}
+.ea-top span{white-space:nowrap}
+.ea-top em{font-style:normal}
+@media(max-width:520px){.hide-sm{display:none}}
 .ea-top span{font:600 12px var(--mono);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
 .ea-chart{padding:8px 10px 0}
 .ea-chart svg{display:block;width:100%;height:auto}
@@ -129,12 +133,12 @@ h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.03em;font-
 
 /* pairs */
 
-.pairs-sec{background:var(--bg-2);padding:56px 0}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px}
-.pcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px;display:grid;gap:6px;justify-items:start;transition:border-color .2s,box-shadow .2s,transform .2s}
-.pcard:hover{border-color:#FCD34D;box-shadow:var(--shadow-md);transform:translateY(-3px)}
-.pcard b{font:700 16px var(--mono);letter-spacing:.03em}
-.pcard small{font-size:12px;color:var(--muted);line-height:1.35}
+.hpairs{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hpairs li{display:grid;justify-items:center;gap:5px;padding:8px 9px 7px;border:1px solid var(--border);border-radius:10px;background:#fff;transition:border-color .2s,transform .2s}
+.hpairs li:hover{border-color:#FCD34D;transform:translateY(-2px)}
+.hpairs b{font:700 10.5px var(--mono);letter-spacing:.03em;color:#374151}
+.hpairs .flags img{width:22px;height:22px}
+.hpairs .flags img+img{margin-left:-8px}
 .flags{display:inline-flex}
 .flags img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);background:#fff}
 .flags img+img{margin-left:-10px}
@@ -312,11 +316,12 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
       </div>
       <div class="trust"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Free, no card</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Free licence for your MT5 account</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>.ex5 file for MT5</span></div>
       <p class="hero-note">Grid trading carries risk. Start on a demo account.</p>
+      <ul class="hpairs" aria-label="Forex pairs it trades on the H4 chart"><li title="Euro / US dollar"><span class="flags"><img src="/assets/scalper-grid/flags/eu.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"></span><b>EURUSD</b></li><li title="British pound / US dollar"><span class="flags"><img src="/assets/scalper-grid/flags/gb.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"></span><b>GBPUSD</b></li><li title="US dollar / Japanese yen"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/jp.svg" alt="" width="22" height="22"></span><b>USDJPY</b></li><li title="US dollar / Swiss franc"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/ch.svg" alt="" width="22" height="22"></span><b>USDCHF</b></li><li title="Australian dollar / US dollar"><span class="flags"><img src="/assets/scalper-grid/flags/au.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"></span><b>AUDUSD</b></li><li title="US dollar / Canadian dollar"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/ca.svg" alt="" width="22" height="22"></span><b>USDCAD</b></li><li title="New Zealand dollar / US dollar"><span class="flags"><img src="/assets/scalper-grid/flags/nz.svg" alt="" width="22" height="22"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="22" height="22"></span><b>NZDUSD</b></li></ul>
     </div>
   </div>
 
   <div class="ea reveal" style="--d:2">
-    <div class="ea-top"><b>Scalper Grid EA</b><span><span class="flags"><img src="/assets/scalper-grid/flags/eu.svg" alt="" width="20" height="20" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="20" height="20" loading="lazy"></span>EURUSD · H4 · buy basket</span></div>
+    <div class="ea-top"><b>Scalper Grid EA</b><span><span class="flags"><img src="/assets/scalper-grid/flags/eu.svg" alt="" width="20" height="20" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="20" height="20" loading="lazy"></span>EURUSD · H4<em class="hide-sm"> · buy basket</em></span></div>
     <div class="ea-chart">
       <svg id="chart" viewBox="0 0 520 290" role="img" aria-label="Price dips under the 34 EMA, five buy orders are added from 0.01 to 0.05 lot, then each one closes at 5 dollars profit as price bounces.">
         <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
@@ -339,20 +344,6 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </div>
 </div></header>
 
-<section class="pairs-sec" id="pairs"><div class="wrap">
-  <h2 class="reveal">Forex pairs it trades</h2>
-  <p class="sub reveal">Attach the EA to an H4 chart of any of the seven major forex pairs. Each chart runs its own buy and sell baskets.</p>
-  <div class="pgrid">
-    <div class="pcard reveal" style="--d:0"><span class="flags"><img src="/assets/scalper-grid/flags/eu.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"></span><b>EURUSD</b><small>Euro / US dollar</small></div>
-    <div class="pcard reveal" style="--d:1"><span class="flags"><img src="/assets/scalper-grid/flags/gb.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"></span><b>GBPUSD</b><small>British pound / US dollar</small></div>
-    <div class="pcard reveal" style="--d:2"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/jp.svg" alt="" width="30" height="30" loading="lazy"></span><b>USDJPY</b><small>US dollar / Japanese yen</small></div>
-    <div class="pcard reveal" style="--d:3"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/ch.svg" alt="" width="30" height="30" loading="lazy"></span><b>USDCHF</b><small>US dollar / Swiss franc</small></div>
-    <div class="pcard reveal" style="--d:4"><span class="flags"><img src="/assets/scalper-grid/flags/au.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"></span><b>AUDUSD</b><small>Australian dollar / US dollar</small></div>
-    <div class="pcard reveal" style="--d:5"><span class="flags"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/ca.svg" alt="" width="30" height="30" loading="lazy"></span><b>USDCAD</b><small>US dollar / Canadian dollar</small></div>
-    <div class="pcard reveal" style="--d:6"><span class="flags"><img src="/assets/scalper-grid/flags/nz.svg" alt="" width="30" height="30" loading="lazy"><img src="/assets/scalper-grid/flags/us.svg" alt="" width="30" height="30" loading="lazy"></span><b>NZDUSD</b><small>New Zealand dollar / US dollar</small></div>
-  </div>
-  <p class="note reveal">The published backtest is on EURUSD H4. Test any other pair on a demo account first, because every pair moves differently.</p>
-</div></section>
 
 <section class="alt" id="how"><div class="wrap">
   <h2 class="reveal">How the grid EA trades, step by step</h2>
