@@ -47,9 +47,6 @@ RewriteRule ^blog/amp/([a-z0-9-]+)(?:\.html)?/?$ /blog/$1 [R=301,L]
 RewriteRule ^reviews?/?$ /blog/gold-scalpers-pro-review [R=301,L]
 RewriteRule ^buy(?:/pro)?/?$ /checkout [R=301,L]
 
-# --- Free Scalper Grid EA: the zip is handed out by /dl.php after the email form ---
-RewriteRule ^downloads/Scalper-Grid-EA\.zip$ /scalper-grid-ea [R=302,L]
-
 # --- /contact is the support page (chat + email) ---
 RewriteRule ^contact/?$ /support [R=301,L]
 

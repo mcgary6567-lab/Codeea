@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="A free grid robot for the major forex pairs on H4. See how it trades, the backtest and the risks.">
 <meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Scalper Grid EA", "applicationCategory": "FinanceApplication", "operatingSystem": "Windows (MetaTrader 5)", "description": "Free grid Expert Advisor for MetaTrader 5 for the seven major forex pairs on the H4 chart, with a dashboard, pause and close-all controls.", "url": "https://goldscalpers.com/scalper-grid-ea", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "url": "https://goldscalpers.com/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You enter your email and download the full EA. There is no trial timer and no card."}}, {"@type": "Question", "name": "Is this a martingale?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. It adds 0.01 lot per order (0.01, 0.02 … 0.08) rather than doubling. A doubling mode exists in the settings, and the backtest above uses it. It carries much more risk and is off by default."}}, {"@type": "Question", "name": "Which pairs and timeframe?", "acceptedAnswer": {"@type": "Answer", "text": "The seven major pairs on H4: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. Our published backtest is on EURUSD, so test any other pair on a demo account before you trade it."}}, {"@type": "Question", "name": "Can I run it on gold?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is made for the major forex pairs, and our gold tests lost money. For gold, use Gold Scalpers Pro, which is built for XAUUSD."}}, {"@type": "Question", "name": "Can I run it next to Gold Scalpers Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses its own magic numbers, so the two EAs never touch each other's trades."}}, {"@type": "Question", "name": "What is the smallest account?", "acceptedAnswer": {"@type": "Answer", "text": "The lot sizes are built around $10,000 per 0.01 lot. A smaller account still trades the 0.01 minimum lot, which makes the risk much larger."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You download the full EA with one click. There is no sign-up, no trial timer and no card."}}, {"@type": "Question", "name": "Is this a martingale?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. It adds 0.01 lot per order (0.01, 0.02 … 0.08) rather than doubling. A doubling mode exists in the settings, and the backtest above uses it. It carries much more risk and is off by default."}}, {"@type": "Question", "name": "Which pairs and timeframe?", "acceptedAnswer": {"@type": "Answer", "text": "The seven major pairs on H4: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. Our published backtest is on EURUSD, so test any other pair on a demo account before you trade it."}}, {"@type": "Question", "name": "Can I run it on gold?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is made for the major forex pairs, and our gold tests lost money. For gold, use Gold Scalpers Pro, which is built for XAUUSD."}}, {"@type": "Question", "name": "Can I run it next to Gold Scalpers Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses its own magic numbers, so the two EAs never touch each other's trades."}}, {"@type": "Question", "name": "What is the smallest account?", "acceptedAnswer": {"@type": "Answer", "text": "The lot sizes are built around $10,000 per 0.01 lot. A smaller account still trades the 0.01 minimum lot, which makes the risk much larger."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://goldscalpers.com/"}, {"@type": "ListItem", "position": 2, "name": "Scalper Grid EA", "item": "https://goldscalpers.com/scalper-grid-ea"}]}</script>
 <script>document.documentElement.className='js'+(/[?&]motion=1/.test(location.search)?' force-motion':'')</script>
 <style>
@@ -75,14 +75,14 @@ a{color:var(--gold)}
 }
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 24px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
-.btn-primary{background:linear-gradient(180deg,#F59E0B,#D97706);color:#fff;box-shadow:0 8px 22px rgba(217,119,6,.35);position:relative;overflow:hidden}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(217,119,6,.45)}
-.btn-primary:active{transform:translateY(0)}
-.btn[disabled]{opacity:.7;cursor:wait}
-.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s 1.5s infinite}
-@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-.nav .btn{padding:9px 16px;font-size:14px;border-radius:10px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:.8rem 1.6rem;font-weight:600;text-decoration:none;font-size:1rem;border:none;cursor:pointer;font-family:inherit;transition:all .2s;white-space:nowrap}
+.btn-primary{background:var(--gold);color:#fff;box-shadow:0 2px 8px rgba(217,119,6,.25)}
+.btn-primary:hover{background:#B45309;transform:translateY(-1px);box-shadow:0 6px 20px rgba(217,119,6,.30)}
+.btn-ghost{background:transparent;color:var(--ink-text);border:1px solid rgba(148,163,184,.45)}
+.btn-ghost:hover{background:rgba(148,163,184,.12);border-color:#94A3B8}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+@media(max-width:520px){.hero-cta .btn{flex:1 1 100%}}
+.nav .btn{padding:.65rem 1.4rem;font-size:.92rem;color:#fff}
 
 /* hero */
 .hero{background:var(--ink);color:var(--ink-text);position:relative;overflow:hidden;padding:72px 0 64px}
@@ -98,24 +98,10 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.03em;font-
 h1 span{display:block}
 .lede{font-size:18px;color:#CBD5E1;margin-bottom:28px;max-width:33em}
 .lede strong{color:#fff}
-.cap{display:flex;gap:10px;max-width:520px}
-.cap input[type=email]{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid #334155;background:#0F172A;color:#fff;font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
-.cap input[type=email]::placeholder{color:#64748B}
-.cap input[type=email]:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 4px rgba(245,158,11,.2)}
-@media(max-width:520px){.cap{flex-direction:column}}
-.hp{position:absolute;left:-9999px}
-.err{color:#FCA5A5;font-size:13px;min-height:20px;margin-top:6px}
 .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:var(--ink-muted)}
 .trust span::before{content:"✓";color:var(--green-bright);font-weight:700;margin-right:6px}
 .hero-note{margin-top:14px;font-size:13px;color:var(--ink-muted)}
 .hero-note a{color:#FCD34D}
-.ready{border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);border-radius:14px;padding:18px;max-width:520px}
-.ready p{margin-bottom:12px;font-weight:600;color:#fff}
-.ready small{display:block;margin-top:10px;color:var(--ink-muted);font-weight:400}
-.tick{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:8px}
-.tick circle{stroke:var(--green-bright);stroke-width:2;fill:none}
-.tick path{stroke:var(--green-bright);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .15s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
 
 /* hero chart card */
 .ea{background:linear-gradient(180deg,#101A2C,#0C1424);border:1px solid var(--ink-line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
@@ -246,15 +232,8 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
 .free small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px}
 .ticks{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:15px}
 .ticks li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
-.getbox label{font-weight:600;font-size:14px}
-.getbox input[type=email]{width:100%;margin:6px 0 12px;padding:14px 16px;border:1px solid #D1D5DB;border-radius:12px;font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
-.getbox input[type=email]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
-.getbox .btn{width:100%}
-.getbox .err{color:var(--red)}
+.getbox .btn{width:100%;padding:1rem 1.6rem;font-size:1.05rem}
 .fine{font-size:12px;color:var(--muted);margin-top:6px}
-.getbox .ready{border-color:#A7F3D0;background:#ECFDF5;max-width:none}
-.getbox .ready p{color:var(--text)}
-.getbox .ready small{color:var(--muted)}
 
 /* faq */
 .faq{max-width:820px}
@@ -284,7 +263,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
 .sticky span{font-size:14px;color:#CBD5E1}
 .sticky span b{color:#fff}
 .sticky em{font-style:normal}
-.sticky .btn{padding:10px 18px;font-size:14px;white-space:nowrap}
+.sticky .btn{padding:.6rem 1.2rem;font-size:.9rem}
 @media(max-width:520px){.sticky em{display:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -303,12 +282,11 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   <div class="nav-links">
     <a href="/#features">Features</a>
     <a href="/#how">How it works</a>
-    <a href="/affiliate">Become an Affiliate</a>
     <a href="/#pricing">Pricing</a>
     <a href="/scalper-grid-ea" class="cur" aria-current="page">Scalper Grid EA <span class="badge">NEW</span></a>
     <a href="/ai-chart-analysis">AI Analysis <span class="badge">FREE</span></a>
   </div>
-  <a href="#get" class="btn btn-primary nav-cta">Download free</a>
+  <a href="/downloads/Scalper-Grid-EA.zip" class="btn btn-primary nav-cta" download>Download free</a>
   <label for="navToggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
 </div></nav>
 
@@ -319,19 +297,11 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
     <h1 class="reveal" style="--d:1"><span>Buys the dip.</span><span>Adds on the way down.</span><span>Banks the bounce.</span></h1>
     <p class="lede reveal" style="--d:2"><strong>Scalper Grid EA</strong> is a free grid robot for MT5 that trades the major forex pairs on the H4 chart. Every order, lot and profit is on its dashboard, and you can pause or close everything with one click.</p>
     <div class="reveal" style="--d:3">
-      <form class="cap dl-form" novalidate>
-        <label class="hp" for="e1">Email</label>
-        <input id="e1" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="err1">
-        <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-        <button class="btn btn-primary" type="submit">Send me the EA</button>
-      </form>
-      <p class="err" id="err1" role="alert"></p>
-      <div class="ready dl-ready" hidden>
-        <p><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Thanks! Your download is ready.</p>
-        <a class="btn btn-primary dl-link" href="/scalper-grid-ea#get" data-track="download_zip">Download Scalper Grid EA (.zip)</a>
-        <small>Install steps are <a href="#get" style="color:#FCD34D">further down</a>. Start on a demo account.</small>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/downloads/Scalper-Grid-EA.zip" download>Download free (.zip)</a>
+        <a class="btn btn-ghost" href="#how">See how it trades</a>
       </div>
-      <div class="trust"><span>Free, no card</span><span>.ex5 file for MT5</span><span>Unsubscribe any time</span></div>
+      <div class="trust"><span>Free, no card</span><span>No sign-up</span><span>.ex5 file for MT5</span></div>
       <p class="hero-note">This is a grid EA. Read <a href="#risk-box">what that means</a> before you run it.</p>
     </div>
   </div>
@@ -444,7 +414,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
 <section class="get" id="get"><div class="wrap">
   <div>
     <h2 class="reveal">Get Scalper Grid EA free</h2>
-    <p class="sub reveal">Enter your email and the download appears straight away. Then it takes about two minutes to install.</p>
+    <p class="sub reveal">One click, no sign-up. Then it takes about two minutes to install.</p>
     <ol class="install">
       <li class="reveal" style="--d:0"><span>Unzip the file and copy the .ex5 into MetaTrader 5's <b>MQL5/Experts</b> folder.</span></li>
       <li class="reveal" style="--d:1"><span>Restart MT5 and open an <b>H4 chart</b> of a major pair on a hedging account.</span></li>
@@ -456,21 +426,10 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
     <ul class="ticks">
       <li>Scalper Grid EA for MetaTrader 5 (.ex5)</li>
       <li>Quick-start and settings guide</li>
-      <li>Updates sent to your email</li>
+      <li>No email or sign-up needed</li>
     </ul>
-    <form class="dl-form" novalidate>
-      <label for="e2">Your email</label>
-      <input id="e2" type="email" required placeholder="you@example.com" autocomplete="email" aria-describedby="err2">
-      <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
-      <button class="btn btn-primary" type="submit">Get the download link</button>
-      <p class="err" id="err2" role="alert"></p>
-      <p class="fine">We send the download and occasional updates about Scalper Grid EA. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a>.</p>
-    </form>
-    <div class="ready dl-ready" hidden>
-      <p><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Thanks! Your download is ready.</p>
-      <a class="btn btn-primary dl-link" href="/scalper-grid-ea#get" data-track="download_zip">Download Scalper Grid EA (.zip)</a>
-      <small>Follow the three steps on this page, and start on a demo account.</small>
-    </div>
+    <a class="btn btn-primary" href="/downloads/Scalper-Grid-EA.zip" download>Download Scalper Grid EA (.zip)</a>
+    <p class="fine">Zip file, about 100 KB. Follow the three steps on this page, and start on a demo account.</p>
   </div>
 </div></section>
 
@@ -478,7 +437,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   <h2 class="reveal">Questions</h2>
   <p class="sub reveal">Short answers before you download.</p>
   <div class="faq">
-    <div class="q reveal"><button type="button" aria-expanded="false">Is it really free?</button><div class="a"><div><p>Yes. You enter your email and download the full EA. There is no trial timer and no card.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">Is it really free?</button><div class="a"><div><p>Yes. You download the full EA with one click. There is no sign-up, no trial timer and no card.</p></div></div></div>
     <div class="q reveal"><button type="button" aria-expanded="false">Is this a martingale?</button><div class="a"><div><p>Not by default. It adds 0.01 lot per order (0.01, 0.02 … 0.08) rather than doubling. A doubling mode exists in the settings, and the backtest above uses it. It carries much more risk and is off by default.</p></div></div></div>
     <div class="q reveal"><button type="button" aria-expanded="false">Which pairs and timeframe?</button><div class="a"><div><p>The seven major pairs on H4: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. Our published backtest is on EURUSD, so test any other pair on a demo account before you trade it.</p></div></div></div>
     <div class="q reveal"><button type="button" aria-expanded="false">Can I run it on gold?</button><div class="a"><div><p>No. It is made for the major forex pairs, and our gold tests lost money. For gold, use <a href="/">Gold Scalpers Pro</a>, which is built for XAUUSD.</p></div></div></div>
@@ -496,14 +455,14 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
     <p>Expert Advisors for MetaTrader 5. Scalper Grid EA is free; Gold Scalpers Pro trades gold on M5.</p>
   </div>
   <div><h4>Products</h4><a href="/">Gold Scalpers Pro</a><a href="/scalper-grid-ea">Scalper Grid EA</a><a href="/ai-chart-analysis">AI chart analysis</a><a href="/results">Backtest results</a></div>
-  <div><h4>Learn</h4><a href="/blog/">Blog</a><a href="/blog/how-to-install-ea-on-mt5">Install guide</a><a href="/prop-firms/">Prop-firm settings</a><a href="/support">Support</a></div>
+  <div><h4>Learn</h4><a href="/blog/">Blog</a><a href="/blog/how-to-install-ea-on-mt5">Install guide</a><a href="/prop-firms/">Prop-firm settings</a><a href="/support">Support</a><a href="/affiliate">Become an Affiliate <span style="display:inline-block;background:#FFFBEB;color:#B45309;border:1px solid #FDE68A;border-radius:999px;font-size:.62rem;font-weight:800;letter-spacing:.06em;padding:.12rem .45rem;vertical-align:middle;margin-left:.25rem">EARN 30%</span></a></div>
   <div><h4>Legal</h4><a href="/terms-of-service">Terms of service</a><a href="/privacy-policy">Privacy policy</a><a href="/risk-disclaimer">Risk disclaimer</a><a href="/refund-policy">Refund policy</a></div>
   <p class="copy">© 2026 Gold Scalpers. Trading involves risk. Backtest results are not real trading results.</p>
 </div></footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <span><b>Scalper Grid EA</b> <em>· free for MT5</em></span>
-  <a class="btn btn-primary" href="#get" tabindex="-1">Download free</a>
+  <a class="btn btn-primary" href="/downloads/Scalper-Grid-EA.zip" tabindex="-1" download>Download free</a>
 </div>
 
 <script>
@@ -586,25 +545,6 @@ document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);}
 
 /* faq */
 document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));});});
-
-/* email forms: save the email, then show the download */
-document.querySelectorAll('.dl-form').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();
-  var inp=f.querySelector('input[type=email]'),err=document.getElementById(inp.getAttribute('aria-describedby')),v=inp.value.trim(),btn=f.querySelector('button');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Please enter a valid email address.';inp.focus();return;}
-  err.textContent='';
-  var q=new URLSearchParams(location.search),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
-  fetch('/lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,website:f.querySelector('[name=website]').value,src:q.get('utm_source')||q.get('ref')||'',page:location.pathname})})
-  .then(function(r){return r.json();})
-  .then(function(j){
-    if(!j||!j.ok||!j.url){throw new Error((j&&!j.ok&&j.message)||'');}
-    document.querySelectorAll('.dl-link').forEach(function(x){x.href=j.url;});
-    document.querySelectorAll('.err').forEach(function(x){x.textContent='';});
-    document.querySelectorAll('.dl-form').forEach(function(x){x.hidden=true;});
-    document.querySelectorAll('.dl-ready').forEach(function(x){x.hidden=false;});
-  })
-  .catch(function(e){err.textContent=e.message||'Something went wrong. Please try again, or email support@goldscalpers.com.';})
-  .then(function(){btn.disabled=false;btn.textContent=label;});
-});});
 
 /* close the mobile menu after a tap */
 document.querySelectorAll('.nav-links a').forEach(function(x){x.addEventListener('click',function(){document.getElementById('navToggle').checked=false;});});

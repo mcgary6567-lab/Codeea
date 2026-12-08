@@ -58,7 +58,6 @@ function panel_foot() { echo '</div></body></html>'; }
 function panel_tabs($active) {
   $tabs = array('licences' => array('Licences', '/panel/index.php'),
                 'stats'    => array('Visitor stats', '/panel/stats.php'),
-                'leads'    => array('Leads', '/panel/leads.php'),
                 'ai'       => array('AI settings', '/panel/ai.php'));
   echo '<div class="tabs">';
   foreach ($tabs as $k => $t)
