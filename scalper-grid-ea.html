@@ -407,7 +407,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   <h2 id="modes-h" class="reveal">Lot sizing: default mode vs doubling mode</h2>
   <p class="sub reveal">The default is a linear grid, not a martingale. Doubling is an optional setting that makes the grid a martingale.</p>
   <div class="tblwrap reveal"><table class="tbl">
-    <thead><tr><th scope="col">Per $10,000 balance</th><th scope="col">Default mode (linear, +0.01)</th><th scope="col">Doubling mode (martingale, x2)</th></tr></thead>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Default mode (linear, +0.01)</th><th scope="col">Doubling mode (martingale, x2)</th></tr></thead>
     <tbody>
       <tr><th scope="row">Lot rule</th><td>Previous lot + 0.01</td><td>Previous lot x 2</td></tr>
       <tr><th scope="row">Orders 1 to 8</th><td>0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08 lot</td><td>0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28 lot</td></tr>
@@ -436,31 +436,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </div>
 </div></section>
 
-<section id="specs" aria-labelledby="specs-h"><div class="wrap">
-  <h2 id="specs-h" class="reveal">Technical specifications</h2>
-  <p class="sub reveal">Every default setting of this MetaTrader 5 Expert Advisor in one table. All of them are inputs you can change.</p>
-  <div class="tblwrap reveal"><table class="tbl">
-    <tbody>
-      <tr><th scope="row">Product</th><td>Scalper Grid EA, version 1.06 (Expert Advisor, .ex5 file)</td></tr>
-      <tr><th scope="row">Platform</th><td>MetaTrader 5, hedging account</td></tr>
-      <tr><th scope="row">Price</th><td>Free ($0)</td></tr>
-      <tr><th scope="row">Licence</th><td>Free. Each MT5 account number (demo or real) is activated online in about a minute</td></tr>
-      <tr><th scope="row">Supported pairs</th><td>EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD</td></tr>
-      <tr><th scope="row">Timeframe</th><td>Any chart timeframe</td></tr>
-      <tr><th scope="row">Strategy logic</th><td>Mean-reversion grid. Buys a pullback at or under the 34 EMA and under the HILO low; sells the mirror at or over the 34 EMA and over the HILO high</td></tr>
-      <tr><th scope="row">Trend filter</th><td>No new basket while ADX(14) is above 25</td></tr>
-      <tr><th scope="row">Grid</th><td>One new order every 3 pips against the newest order, one per candle, maximum 8 buys and 8 sells</td></tr>
-      <tr><th scope="row">Lot sizing</th><td>First order 0.01 lot per $10,000. Default: +0.01 per order (0.01 to 0.08, full basket 0.36 lot). Optional doubling mode (0.01 to 1.28, full basket 2.55 lot)</td></tr>
-      <tr><th scope="row">Take profit</th><td>$5 on every trade. Basket break-even at +15 pips, trailing stop 20 pips from +20 pips, close everything at +$50 open profit</td></tr>
-      <tr><th scope="row">Risk controls</th><td>Grid orders pause for 24 hours at a 20% drawdown; hard stop 1,000 pips from the newest order; equity stop at a 60% drawdown; no new orders above a 24-point spread; $50 daily target</td></tr>
-      <tr><th scope="row">Magic numbers</th><td>1111 (buys) and 2222 (sells)</td></tr>
-      <tr><th scope="row">Dashboard</th><td>Pause, Close all, manual Buy and Sell, both baskets, day profit and win rate</td></tr>
-      <tr><th scope="row">Developer</th><td><a href="/about">Gold Scalpers</a></td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="alt" id="results" aria-labelledby="results-h"><div class="wrap">
+<section id="results" aria-labelledby="results-h"><div class="wrap">
   <h2 id="results-h" class="reveal">EURUSD grid EA backtest result</h2>
   <p class="sub reveal">EURUSD H4 with doubling lots and at most 8 orders per side, Dec 2025 to Dec 2026, $10,000 deposit. MetaTrader 5 Strategy Tester on MetaQuotes demo data. This is a simulated result, not real trading.</p>
   <div class="stats">
@@ -476,7 +452,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   <p class="note reveal">This test used the doubling lot mode (0.01, 0.02, 0.04 … up to 1.28 lot on the 8th order), not the default that adds 0.01 per order. Doubling makes both the gains and the losses much larger. The test is on EURUSD only, so test any other pair on demo first. Past backtest results do not predict future results. To check any EA yourself, see <a href="/blog/how-to-backtest-mt5-ea">how to backtest an MT5 EA</a>.</p>
 </div></section>
 
-<section id="vs-pro" aria-labelledby="vs-h"><div class="wrap">
+<section class="alt" id="vs-pro" aria-labelledby="vs-h"><div class="wrap">
   <h2 id="vs-h" class="reveal">Scalper Grid EA vs Gold Scalpers Pro</h2>
   <p class="sub reveal">Two different robots for two different markets. They use separate magic numbers, so both can run on one account.</p>
   <div class="tblwrap reveal"><table class="tbl">
