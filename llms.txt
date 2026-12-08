@@ -44,6 +44,7 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - What it is: a free MetaTrader 5 Expert Advisor from Gold Scalpers for the seven major forex pairs (EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD). It runs on any chart timeframe. It is a grid EA, a different style from Gold Scalpers Pro, which uses no grid.
 - How it trades: first order at a pullback to the 34 EMA, then one more order every 3 pips against the newest one, up to 8 per side. By default lots grow by 0.01 per order (0.01 to 0.08 per 10,000 USD) and each trade closes at 5 USD profit. A doubling lot mode exists and is off by default.
 - Published backtest (Strategy Tester, not real trading): EURUSD H4, doubling lot mode, December 2025 to December 2026, 10,000 USD deposit: net +5,026 USD, profit factor 2.33, largest drawdown 9.9%, 964 trades. Other pairs have not been published; test them on demo.
+- News filter: no new orders from 1 hour before to 1 hour after high-impact news for either currency of the pair (not active in backtests).
 - Risk: a long one-way move can fill all 8 orders and cause a large loss.
 - Download: https://goldscalpers.com/scalper-grid-ea (free; the MT5 account number is activated free on the download page).
 
