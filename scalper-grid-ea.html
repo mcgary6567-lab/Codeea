@@ -156,7 +156,7 @@ section{padding:76px 0}
 section.alt{background:var(--bg-2)}
 @media(max-width:700px){section{padding:52px 0}}
 h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px;font-weight:800}
-.sub{color:var(--muted);margin-bottom:34px;max-width:42em;font-size:17px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:40em;font-size:17px;line-height:1.6}
 .note{font-size:13px;color:var(--muted);margin-top:12px;max-width:60em}
 
 /* reveal */
@@ -254,13 +254,31 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
 .fine{font-size:12px;color:var(--muted);margin-top:6px}
 
 /* definition, facts, tables */
-.def{padding:52px 0;border-top:1px solid var(--border)}
-.defp{font-size:18px;line-height:1.7;color:#374151;max-width:54em}
+.jump{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:#fff}
+.jump .wrap{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.jump .wrap::-webkit-scrollbar{display:none}
+.jump span{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;margin-right:4px}
+.jump a{white-space:nowrap;font-size:14px;font-weight:600;color:#374151;text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:6px 14px;background:var(--bg-2);transition:border-color .15s,color .15s,background .15s}
+.jump a:hover{border-color:#FCD34D;background:#FFFBEB;color:#92400E}
+.def{padding:60px 0}
+.def-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:start}
+@media(max-width:900px){.def-grid{grid-template-columns:1fr;gap:28px}}
+.points{list-style:none;display:grid;gap:12px;margin:22px 0 18px;max-width:44em}
+.points li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.points .ico{width:40px;height:40px;padding:9px;border-radius:11px;background:#FEF3C7;border:1px solid #FDE68A}
+.points p{color:#374151;line-height:1.6;padding-top:2px}
+.points strong{color:var(--text)}
+.glance{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow-md);position:sticky;top:88px}
+@media(max-width:900px){.glance{position:static}}
+.glance h3{font-size:17px;margin-bottom:8px}
+.glance dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border)}
+.glance dl div:last-child{border-bottom:0}
+.glance dt{color:var(--muted);font-size:14px;white-space:nowrap}
+.glance dd{font-weight:600;font-size:14px;text-align:right;color:var(--text)}
+.glance .btn{width:100%;margin-top:14px}
+.narrow{max-width:860px}
+.defp{font-size:18px;line-height:1.65;color:#374151;max-width:44em}
 .defp strong{color:var(--text)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0 14px}
-.facts div{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-.facts dt{font-size:12px;color:var(--muted);font-weight:600}
-.facts dd{font-weight:700;font-size:15px;color:var(--text)}
 .updated{font-size:13px;color:var(--muted)}
 .tblwrap{border:1px solid var(--border);border-radius:14px;overflow-x:auto;background:#fff;box-shadow:var(--shadow-md)}
 .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
@@ -358,19 +376,35 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </div>
 </div></header>
 
-<section class="def" id="what" aria-labelledby="what-h"><div class="wrap">
-  <h2 id="what-h" class="reveal">What is Scalper Grid EA?</h2>
-  <p class="defp reveal"><strong>Scalper Grid EA is a free grid trading Expert Advisor (EA) for MetaTrader 5, made by Gold Scalpers.</strong> It is an automated forex scalping robot for the seven major pairs: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. It opens a first trade when price pulls back to the 34 EMA and the HILO channel, adds one order every 3 pips against the position, up to 8 orders per side, and closes each trade at $5 profit. By default each order is 0.01 lot bigger than the last, so it is a non-martingale grid EA unless you switch on the optional doubling mode. An ADX(14) trend filter, a news filter that stops new orders 1 hour before and after high-impact news, a 24-hour grid pause at 20% drawdown and an equity stop at 60% drawdown limit the risk.</p>
-  <dl class="facts">
-    <div class="reveal" style="--d:0"><dt>Price</dt><dd>Free</dd></div>
-    <div class="reveal" style="--d:1"><dt>Platform</dt><dd>MetaTrader 5, hedging account</dd></div>
-    <div class="reveal" style="--d:2"><dt>Pairs</dt><dd>7 major forex pairs</dd></div>
-    <div class="reveal" style="--d:3"><dt>Grid</dt><dd>3 pips, max 8 orders a side</dd></div>
-    <div class="reveal" style="--d:4"><dt>Lot sizing</dt><dd>+0.01 per order (0.01 to 0.08)</dd></div>
-    <div class="reveal" style="--d:5"><dt>Licence</dt><dd>Free, per MT5 account</dd></div>
-    <div class="reveal" style="--d:6"><dt>Smallest account</dt><dd>From $100 (cent account advised)</dd></div>
-  </dl>
-  <p class="updated">Published by <a href="/about">Gold Scalpers</a>. Last updated <time datetime="2026-12-08">8 December 2026</time>. Version 1.06.</p>
+<nav class="jump" aria-label="On this page"><div class="wrap">
+  <span>On this page</span>
+  <a href="#what">What it is</a><a href="#how">How it trades</a><a href="#dashboard">Dashboard</a><a href="#results">Backtest</a><a href="#get">Download</a><a href="#lot-modes">Lot modes</a><a href="#vs-pro">vs Gold Scalpers Pro</a><a href="#faq">Questions</a>
+</div></nav>
+
+<section class="def" id="what" aria-labelledby="what-h"><div class="wrap def-grid">
+  <div>
+    <h2 id="what-h" class="reveal">What is Scalper Grid EA?</h2>
+    <p class="defp reveal"><strong>Scalper Grid EA is a free grid trading Expert Advisor (EA) for MetaTrader 5, made by Gold Scalpers.</strong> It is an automated forex scalping robot for the seven major pairs: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD.</p>
+    <ul class="points">
+      <li class="reveal" style="--d:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><p><strong>Entry.</strong> It opens a first trade when price pulls back to the 34 EMA and the HILO channel.</p></li>
+      <li class="reveal" style="--d:1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg><p><strong>Grid.</strong> It adds one order every 3 pips against the position, up to 8 orders per side, and closes each trade at $5 profit.</p></li>
+      <li class="reveal" style="--d:2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V14M12 20V9M19 20V4"/></svg><p><strong>Lot sizing.</strong> Each order is 0.01 lot bigger than the last, so it is a non-martingale grid EA unless you switch on the optional doubling mode.</p></li>
+      <li class="reveal" style="--d:3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p><strong>Risk limits.</strong> An ADX(14) trend filter, a news filter that stops new orders 1 hour before and after high-impact news, a 24-hour grid pause at 20% drawdown and an equity stop at 60% drawdown.</p></li>
+    </ul>
+    <p class="updated">Published by <a href="/about">Gold Scalpers</a>. Last updated <time datetime="2026-12-08">8 December 2026</time>. Version 1.06.</p>
+  </div>
+  <aside class="glance reveal" style="--d:1" aria-labelledby="glance-h">
+    <h3 id="glance-h">At a glance</h3>
+    <dl>
+      <div><dt>Price</dt><dd>Free</dd></div>
+      <div><dt>Platform</dt><dd>MetaTrader 5, hedging account</dd></div>
+      <div><dt>Pairs</dt><dd>7 major forex pairs</dd></div>
+      <div><dt>Grid</dt><dd>3 pips, max 8 orders a side</dd></div>
+      <div><dt>Lot sizing</dt><dd>+0.01 per order (0.01 to 0.08)</dd></div>
+      <div><dt>Licence</dt><dd>Free, per MT5 account</dd></div>
+    </dl>
+    <a class="btn btn-primary" href="/scalper-grid-thank-you?dl=1">Download free</a>
+  </aside>
 </div></section>
 
 <section class="alt" id="how" aria-labelledby="how-h"><div class="wrap">
@@ -407,24 +441,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </details>
 </div></section>
 
-<section id="lot-modes" aria-labelledby="modes-h"><div class="wrap">
-  <h2 id="modes-h" class="reveal">Lot sizing: default mode vs doubling mode</h2>
-  <p class="sub reveal">The default is a linear grid, not a martingale. Doubling is an optional setting that makes the grid a martingale.</p>
-  <div class="tblwrap reveal"><table class="tbl">
-    <thead><tr><th scope="col">Setting</th><th scope="col">Default mode (linear, +0.01)</th><th scope="col">Doubling mode (martingale, x2)</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Lot rule</th><td>Previous lot + 0.01</td><td>Previous lot x 2</td></tr>
-      <tr><th scope="row">Orders 1 to 8</th><td>0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08 lot</td><td>0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28 lot</td></tr>
-      <tr><th scope="row">Full basket on one side</th><td>0.36 lot</td><td>2.55 lot, about seven times bigger</td></tr>
-      <tr><th scope="row">Martingale?</th><td>No</td><td>Yes</td></tr>
-      <tr><th scope="row">On by default?</th><td>Yes</td><td>No. Set "Grid lot type" to "Previous lot x InpGridFactor"</td></tr>
-      <tr><th scope="row">Risk</th><td>Lower: lots grow slowly</td><td>Much higher: gains and losses are both far larger</td></tr>
-      <tr><th scope="row">Used in the published backtest?</th><td>No</td><td>Yes</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="alt" id="dashboard" aria-labelledby="dash-h"><div class="wrap dash">
+<section id="dashboard" aria-labelledby="dash-h"><div class="wrap dash">
   <div class="reveal"><div class="dash-frame dash-float"><div class="dash-crop"><img src="/assets/scalper-grid/scalper-grid-ea-mt5-dashboard.webp?v=3" alt="Scalper Grid EA dashboard running on a MetaTrader 5 EURUSD chart: status, manual buy and sell, baskets and performance" width="299" height="582" loading="lazy" decoding="async"></div></div></div>
   <div>
     <h2 id="dash-h" class="reveal">A grid EA dashboard that keeps you in control</h2>
@@ -440,7 +457,7 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </div>
 </div></section>
 
-<section id="results" aria-labelledby="results-h"><div class="wrap">
+<section class="alt" id="results" aria-labelledby="results-h"><div class="wrap">
   <h2 id="results-h" class="reveal">EURUSD grid EA backtest result</h2>
   <p class="sub reveal">EURUSD H4 with doubling lots and at most 8 orders per side, Dec 2025 to Dec 2026, $10,000 deposit. MetaTrader 5 Strategy Tester on MetaQuotes demo data. This is a simulated result, not real trading.</p>
   <div class="stats">
@@ -454,25 +471,6 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
     <img src="/assets/scalper-grid/scalper-grid-ea-eurusd-backtest-balance.png" alt="Scalper Grid EA EURUSD backtest: MetaTrader 5 Strategy Tester balance curve rising from about 10,000 to about 15,000 dollars over 964 trades" width="820" height="200" loading="lazy" decoding="async">
   </div>
   <p class="note reveal">This test used the doubling lot mode (0.01, 0.02, 0.04 … up to 1.28 lot on the 8th order), not the default that adds 0.01 per order. Doubling makes both the gains and the losses much larger. The test is on EURUSD only, so test any other pair on demo first. The news filter reads the MetaTrader 5 economic calendar, which the Strategy Tester cannot replay, so it is not part of this result. Past backtest results do not predict future results. To check any EA yourself, see <a href="/blog/how-to-backtest-mt5-ea">how to backtest an MT5 EA</a>.</p>
-</div></section>
-
-<section class="alt" id="vs-pro" aria-labelledby="vs-h"><div class="wrap">
-  <h2 id="vs-h" class="reveal">Scalper Grid EA vs Gold Scalpers Pro</h2>
-  <p class="sub reveal">Two different robots for two different markets. They use separate magic numbers, so both can run on one account.</p>
-  <div class="tblwrap reveal"><table class="tbl">
-    <thead><tr><th scope="col">&nbsp;</th><th scope="col">Scalper Grid EA</th><th scope="col"><a href="/">Gold Scalpers Pro</a></th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Market</th><td>7 major forex pairs</td><td>Gold (XAUUSD) only</td></tr>
-      <tr><th scope="row">Chart</th><td>Any timeframe</td><td>M5</td></tr>
-      <tr><th scope="row">Style</th><td>Grid: adds up to 8 orders a side as price moves against the basket</td><td>One entry per signal. No grid, no martingale</td></tr>
-      <tr><th scope="row">Entry</th><td>Pullback to the 34 EMA and the HILO channel</td><td>Slope Direction Line against the 50 EMA, confirmed by the ZeroLag MACD</td></tr>
-      <tr><th scope="row">Stop loss</th><td>Hard stop 1,000 pips from the newest order, plus a 60% equity stop</td><td>A stop loss on every trade, set when the order is sent</td></tr>
-      <tr><th scope="row">Drawdown control</th><td>Grid pause at 20%, equity stop at 60%</td><td>Stop at 16% with a warning at 10%</td></tr>
-      <tr><th scope="row">Prop-Firm Mode</th><td>No</td><td>Yes</td></tr>
-      <tr><th scope="row">Price</th><td>Free</td><td>$99 one-time until 31 December 2026, then $140</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note reveal">More on the difference: <a href="/blog/gold-scalpers-pro-vs-grid-martingale-eas">Gold Scalpers Pro vs grid and martingale EAs</a>. Prop firm accounts: many firms restrict grid strategies. When we read the rules in November 2026, FundedNext listed grid EAs as not allowed. Read the firm's own rules before you run any grid EA on a funded account: <a href="/prop-firms/ftmo">FTMO EA rules</a>, <a href="/prop-firms/fundednext">FundedNext EA rules</a>.</p>
 </div></section>
 
 <section class="get" id="get" aria-labelledby="get-h"><div class="wrap">
@@ -500,7 +498,43 @@ h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margi
   </div>
 </div></section>
 
-<section class="alt" id="faq" aria-labelledby="faq-h"><div class="wrap">
+<section id="lot-modes" aria-labelledby="modes-h"><div class="wrap">
+  <h2 id="modes-h" class="reveal">Lot sizing: default mode vs doubling mode</h2>
+  <p class="sub reveal">The default is a linear grid, not a martingale. Doubling is an optional setting that makes the grid a martingale.</p>
+  <div class="tblwrap reveal"><table class="tbl">
+    <thead><tr><th scope="col">Setting</th><th scope="col">Default mode (linear, +0.01)</th><th scope="col">Doubling mode (martingale, x2)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lot rule</th><td>Previous lot + 0.01</td><td>Previous lot x 2</td></tr>
+      <tr><th scope="row">Orders 1 to 8</th><td>0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08 lot</td><td>0.01, 0.02, 0.04, 0.08, 0.16, 0.32, 0.64, 1.28 lot</td></tr>
+      <tr><th scope="row">Full basket on one side</th><td>0.36 lot</td><td>2.55 lot, about seven times bigger</td></tr>
+      <tr><th scope="row">Martingale?</th><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">On by default?</th><td>Yes</td><td>No. Set "Grid lot type" to "Previous lot x InpGridFactor"</td></tr>
+      <tr><th scope="row">Risk</th><td>Lower: lots grow slowly</td><td>Much higher: gains and losses are both far larger</td></tr>
+      <tr><th scope="row">Used in the published backtest?</th><td>No</td><td>Yes</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="alt" id="vs-pro" aria-labelledby="vs-h"><div class="wrap">
+  <h2 id="vs-h" class="reveal">Scalper Grid EA vs Gold Scalpers Pro</h2>
+  <p class="sub reveal">Two different robots for two different markets. They use separate magic numbers, so both can run on one account.</p>
+  <div class="tblwrap reveal"><table class="tbl">
+    <thead><tr><th scope="col">&nbsp;</th><th scope="col">Scalper Grid EA</th><th scope="col"><a href="/">Gold Scalpers Pro</a></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Market</th><td>7 major forex pairs</td><td>Gold (XAUUSD) only</td></tr>
+      <tr><th scope="row">Chart</th><td>Any timeframe</td><td>M5</td></tr>
+      <tr><th scope="row">Style</th><td>Grid: adds up to 8 orders a side as price moves against the basket</td><td>One entry per signal. No grid, no martingale</td></tr>
+      <tr><th scope="row">Entry</th><td>Pullback to the 34 EMA and the HILO channel</td><td>Slope Direction Line against the 50 EMA, confirmed by the ZeroLag MACD</td></tr>
+      <tr><th scope="row">Stop loss</th><td>Hard stop 1,000 pips from the newest order, plus a 60% equity stop</td><td>A stop loss on every trade, set when the order is sent</td></tr>
+      <tr><th scope="row">Drawdown control</th><td>Grid pause at 20%, equity stop at 60%</td><td>Stop at 16% with a warning at 10%</td></tr>
+      <tr><th scope="row">Prop-Firm Mode</th><td>No</td><td>Yes</td></tr>
+      <tr><th scope="row">Price</th><td>Free</td><td>$99 one-time until 31 December 2026, then $140</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note reveal">More on the difference: <a href="/blog/gold-scalpers-pro-vs-grid-martingale-eas">Gold Scalpers Pro vs grid and martingale EAs</a>. Prop firm accounts: many firms restrict grid strategies. When we read the rules in November 2026, FundedNext listed grid EAs as not allowed. Read the firm's own rules before you run any grid EA on a funded account: <a href="/prop-firms/ftmo">FTMO EA rules</a>, <a href="/prop-firms/fundednext">FundedNext EA rules</a>.</p>
+</div></section>
+
+<section id="faq" aria-labelledby="faq-h"><div class="wrap narrow">
   <h2 id="faq-h" class="reveal">Scalper Grid EA questions and answers</h2>
   <p class="sub reveal">Short answers before you download.</p>
   <div class="faq">
