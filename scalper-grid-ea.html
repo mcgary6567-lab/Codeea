@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F59E0B">
+<link rel="canonical" href="https://goldscalpers.com/scalper-grid-ea">
+<title>Free Scalper Grid EA for MT5: Major Forex Pairs | Gold Scalpers</title>
+<meta name="description" content="Scalper Grid EA is a free grid Expert Advisor for MetaTrader 5 for the major forex pairs. See how it trades, its EURUSD H4 backtest and the risks, then download it free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Scalper Grid EA for MetaTrader 5">
+<meta property="og:description" content="A free grid robot for the major forex pairs on H4. See how it trades, the backtest and the risks, then download it.">
+<meta property="og:url" content="https://goldscalpers.com/scalper-grid-ea">
+<meta property="og:image" content="https://goldscalpers.com/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Scalper Grid EA for MetaTrader 5">
+<meta name="twitter:description" content="A free grid robot for the major forex pairs on H4. See how it trades, the backtest and the risks.">
+<meta name="twitter:image" content="https://goldscalpers.com/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Scalper Grid EA", "applicationCategory": "FinanceApplication", "operatingSystem": "Windows (MetaTrader 5)", "description": "Free grid Expert Advisor for MetaTrader 5 for the seven major forex pairs on the H4 chart, with a dashboard, pause and close-all controls.", "url": "https://goldscalpers.com/scalper-grid-ea", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Gold Scalpers", "url": "https://goldscalpers.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You enter your email and download the full EA. There is no trial timer and no card."}}, {"@type": "Question", "name": "Is this a martingale?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. It adds 0.01 lot per order (0.01, 0.02 … 0.08) rather than doubling. A doubling mode exists in the settings, and the backtest above uses it. It carries much more risk and is off by default."}}, {"@type": "Question", "name": "Which pairs and timeframe?", "acceptedAnswer": {"@type": "Answer", "text": "The seven major pairs on H4: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. Our published backtest is on EURUSD, so test any other pair on a demo account before you trade it."}}, {"@type": "Question", "name": "Can I run it on gold?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is made for the major forex pairs, and our gold tests lost money. For gold, use Gold Scalpers Pro, which is built for XAUUSD."}}, {"@type": "Question", "name": "Can I run it next to Gold Scalpers Pro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It uses its own magic numbers, so the two EAs never touch each other's trades."}}, {"@type": "Question", "name": "What is the smallest account?", "acceptedAnswer": {"@type": "Answer", "text": "The lot sizes are built around $10,000 per 0.01 lot. A smaller account still trades the 0.01 minimum lot, which makes the risk much larger."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://goldscalpers.com/"}, {"@type": "ListItem", "position": 2, "name": "Scalper Grid EA", "item": "https://goldscalpers.com/scalper-grid-ea"}]}</script>
+<script>document.documentElement.className='js'+(/[?&]motion=1/.test(location.search)?' force-motion':'')</script>
+<style>
+:root{
+  --bg:#fff;--bg-2:#F7F8FC;--border:#E5E7EB;--gold:#D97706;--gold-bright:#F59E0B;--gold-soft:#FFFBEB;
+  --green:#059669;--green-bright:#10B981;--red:#DC2626;--blue:#60A5FA;
+  --ink:#0B1220;--ink-2:#111A2B;--ink-line:#1E293B;--ink-text:#E5E7EB;--ink-muted:#94A3B8;
+  --text:#111827;--muted:#6B7280;
+  --shadow-md:0 4px 16px rgba(0,0,0,.08),0 1px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 24px 60px rgba(2,6,23,.28),0 4px 14px rgba(2,6,23,.18);
+  --mono:'SF Mono',ui-monospace,'Cascadia Mono','Consolas',monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--border);background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);position:sticky;top:0;z-index:30;transition:box-shadow .25s}
+.nav.scrolled{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:700;display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;white-space:nowrap}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:15px}
+.nav-links a{color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.cur{color:var(--text);font-weight:600}
+.badge{font-size:10px;font-weight:700;border:1px solid #A7F3D0;background:#ECFDF5;color:#047857;border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.nav .wrap{position:relative}
+.nav-links{margin-left:auto}
+.nav-toggle{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.nav-burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:40px;height:36px;padding:0 9px;cursor:pointer;border-radius:8px}
+.nav-burger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:transform .22s,opacity .22s}
+.nav-toggle:focus-visible~.nav-burger{outline:3px solid var(--gold-bright);outline-offset:2px}
+.nav-toggle:checked~.nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle:checked~.nav-burger span:nth-child(2){opacity:0}
+.nav-toggle:checked~.nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1080px){
+  .nav-burger{display:flex}
+  .nav-cta{margin-left:auto}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:#fff;border-bottom:1px solid var(--border);box-shadow:0 14px 30px rgba(0,0,0,.1);flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 14px}
+  .nav-toggle:checked~.nav-links{display:flex}
+  .nav-links a{padding:14px 2px;border-bottom:1px solid var(--border);font-size:16px}
+  .nav-links a:last-child{border-bottom:0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 24px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s}
+.btn-primary{background:linear-gradient(180deg,#F59E0B,#D97706);color:#fff;box-shadow:0 8px 22px rgba(217,119,6,.35);position:relative;overflow:hidden}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(217,119,6,.45)}
+.btn-primary:active{transform:translateY(0)}
+.btn[disabled]{opacity:.7;cursor:wait}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s 1.5s infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.nav .btn{padding:9px 16px;font-size:14px;border-radius:10px;color:#fff}
+
+/* hero */
+.hero{background:var(--ink);color:var(--ink-text);position:relative;overflow:hidden;padding:72px 0 64px}
+.hero::before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);background-size:56px 56px;animation:drift 40s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero::after{content:"";position:absolute;width:560px;height:560px;right:-120px;top:-180px;background:radial-gradient(circle,rgba(245,158,11,.22),transparent 65%);pointer-events:none}
+@keyframes drift{to{transform:translate(56px,56px)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr 1fr;gap:52px;align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding:48px 0}}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#FCD34D;font-weight:600;border:1px solid rgba(252,211,77,.3);background:rgba(252,211,77,.08);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:20px;color:#fff}
+h1 span{display:block}
+.lede{font-size:18px;color:#CBD5E1;margin-bottom:28px;max-width:33em}
+.lede strong{color:#fff}
+.cap{display:flex;gap:10px;max-width:520px}
+.cap input[type=email]{flex:1;min-width:0;padding:14px 16px;border-radius:12px;border:1px solid #334155;background:#0F172A;color:#fff;font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+.cap input[type=email]::placeholder{color:#64748B}
+.cap input[type=email]:focus{outline:none;border-color:var(--gold-bright);box-shadow:0 0 0 4px rgba(245,158,11,.2)}
+@media(max-width:520px){.cap{flex-direction:column}}
+.hp{position:absolute;left:-9999px}
+.err{color:#FCA5A5;font-size:13px;min-height:20px;margin-top:6px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:14px;color:var(--ink-muted)}
+.trust span::before{content:"✓";color:var(--green-bright);font-weight:700;margin-right:6px}
+.hero-note{margin-top:14px;font-size:13px;color:var(--ink-muted)}
+.hero-note a{color:#FCD34D}
+.ready{border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);border-radius:14px;padding:18px;max-width:520px}
+.ready p{margin-bottom:12px;font-weight:600;color:#fff}
+.ready small{display:block;margin-top:10px;color:var(--ink-muted);font-weight:400}
+.tick{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+.tick circle{stroke:var(--green-bright);stroke-width:2;fill:none}
+.tick path{stroke:var(--green-bright);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:draw .5s .15s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* hero chart card */
+.ea{background:linear-gradient(180deg,#101A2C,#0C1424);border:1px solid var(--ink-line);border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden}
+.ea-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--ink-line)}
+.ea-top b{color:#fff;font-size:15px}
+.ea-top span{font:12px var(--mono);color:var(--ink-muted)}
+.ea-chart{padding:8px 10px 0}
+.ea-chart svg{display:block;width:100%;height:auto}
+.ea-read{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink-line)}
+.ea-read div{padding:12px 18px}
+.ea-read div+div{border-left:1px solid var(--ink-line)}
+.ea-read small{display:block;font-size:12px;color:var(--ink-muted)}
+.ea-read b{font:600 18px var(--mono);color:#fff}
+.ea-read b.g{color:#34D399}
+.ea-cap{font-size:12px;color:#64748B;padding:8px 18px 12px;border-top:1px solid var(--ink-line)}
+.ord{opacity:0;transition:opacity .25s}
+.ord.on{opacity:1}
+.ord circle{transition:fill .25s,stroke .25s}
+.ord.closed circle{fill:#0C1424;stroke:#34D399}
+.ord .chip{opacity:0;transition:opacity .3s}
+.ord.closed .chip{opacity:1}
+
+/* pairs band */
+.pairs-band{background:var(--ink-2);border-top:1px solid var(--ink-line);color:var(--ink-muted);padding:18px 0}
+.pairs-band .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.pairs-band b{color:#fff;font-weight:600;margin-right:6px}
+.pair{font:600 13px var(--mono);letter-spacing:.04em;color:#E2E8F0;border:1px solid #334155;border-radius:8px;padding:6px 10px;background:#0F172A}
+
+/* sections */
+section{padding:76px 0}
+section.alt{background:var(--bg-2)}
+@media(max-width:700px){section{padding:52px 0}}
+h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.02em;line-height:1.15;margin-bottom:12px;font-weight:800}
+.sub{color:var(--muted);margin-bottom:34px;max-width:42em;font-size:17px}
+.note{font-size:13px;color:var(--muted);margin-top:12px;max-width:60em}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* honest box */
+.honest{border:1px solid #FDE68A;background:var(--gold-soft);border-radius:16px;padding:24px 26px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.honest .ic{width:44px;height:44px;border-radius:12px;background:#FEF3C7;display:grid;place-items:center;font-size:22px}
+.honest h3{font-size:19px;margin-bottom:6px}
+.honest p{color:#78350F}
+@media(max-width:560px){.honest{grid-template-columns:1fr}}
+
+/* steps + ladder */
+.how{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+@media(max-width:960px){.how{grid-template-columns:1fr}}
+.steps{list-style:none;position:relative;display:grid;gap:14px;padding-left:56px}
+.steps::before,.steps::after{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:2px;border-radius:2px}
+.steps::before{background:var(--border)}
+.steps::after{background:linear-gradient(var(--gold-bright),var(--gold));transform-origin:top;transform:scaleY(var(--prog,0));transition:transform .15s linear}
+.steps li{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;position:relative}
+.steps li:hover{border-color:#FCD34D;box-shadow:var(--shadow-md)}
+.steps li i{position:absolute;left:-56px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;border:2px solid var(--border);display:grid;place-items:center;font:700 15px var(--mono);font-style:normal;color:var(--muted);z-index:1;transition:background .35s,border-color .35s,color .35s,box-shadow .35s}
+.steps li.in i{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px rgba(245,158,11,.18)}
+.steps li strong{display:block;margin-bottom:2px}
+.steps li span{color:#4B5563;font-size:15px}
+.ladder{background:#fff;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow-md);position:sticky;top:88px}
+@media(max-width:960px){.ladder{position:static}}
+.ladder h3{font-size:18px;margin-bottom:4px}
+.ladder>p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.seg{display:inline-flex;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:3px;margin-bottom:30px}
+.seg button{border:0;background:transparent;font-weight:600;font-size:14px;font-family:inherit;padding:8px 14px;border-radius:8px;cursor:pointer;color:var(--muted);transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:170px;border-bottom:2px solid var(--border)}
+.bar{position:relative;background:linear-gradient(180deg,#FBBF24,#D97706);border-radius:6px 6px 0 0;min-height:4px;height:0;transition:height .7s var(--ease)}
+.bars.dbl .bar{background:linear-gradient(180deg,#F87171,#DC2626)}
+.bar b{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font:600 11px var(--mono);color:var(--text);white-space:nowrap}
+.barnums{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;text-align:center;font:12px var(--mono);color:var(--muted);margin-top:6px}
+.total{margin-top:18px;font-size:14px;color:#374151}
+.total b{font:700 16px var(--mono)}
+.meter{height:10px;border-radius:999px;background:var(--bg-2);border:1px solid var(--border);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FBBF24,#D97706);border-radius:999px;transition:width .7s var(--ease)}
+.meter.dbl i{background:linear-gradient(90deg,#F87171,#DC2626)}
+.logic{margin-top:36px;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden}
+.logic summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.logic summary::-webkit-details-marker{display:none}
+.logic summary::after{content:"+";font:400 22px var(--mono);color:var(--gold)}
+.logic[open] summary::after{content:"–"}
+.logic .in-d{padding:0 20px 20px}
+.logic img{border-radius:10px;border:1px solid var(--border)}
+
+/* dashboard */
+.dash{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.dash{grid-template-columns:1fr;gap:32px}}
+.dash-frame{width:300px;max-width:100%;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid #1F2937;background:#000;margin:0 auto}
+.dash-float{animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.dash-crop{aspect-ratio:300/517;overflow:hidden}
+.dash-crop img{width:100%}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+.feat>div{display:grid;grid-template-columns:40px 1fr;gap:14px}
+.feat svg{width:40px;height:40px;padding:9px;border-radius:11px;background:var(--gold-soft);border:1px solid #FDE68A;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:16px;margin-bottom:2px}
+.feat p{font-size:15px;color:#4B5563}
+
+/* results */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.stat b{display:block;font:800 clamp(26px,3.2vw,36px)/1.1 var(--mono);letter-spacing:-.02em}
+.stat b.g{color:var(--green)}
+.stat span{font-size:14px;color:var(--muted)}
+.curve{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 18px 12px}
+.curve-head{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:10px}
+.curve-head b{color:var(--text)}
+.curve img{width:100%}
+.js .curve img{clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.4,0,.2,1) .2s}
+.js .curve.in img{clip-path:inset(0 0 0 0)}
+
+/* download */
+.get{background:var(--ink);color:var(--ink-text);position:relative;overflow:hidden}
+.get::before{content:"";position:absolute;inset:-60px;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:56px 56px;animation:drift 40s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 50%,#000 10%,transparent 70%)}
+.get .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:900px){.get .wrap{grid-template-columns:1fr}}
+.get h2{color:#fff}
+.get .sub{color:#CBD5E1;margin-bottom:22px}
+.install{list-style:none;display:grid;gap:12px;counter-reset:n}
+.install li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#CBD5E1;font-size:15px}
+.install li::before{content:counter(n);width:34px;height:34px;border-radius:10px;border:1px solid #334155;display:grid;place-items:center;font:700 14px var(--mono);color:#FCD34D;background:#0F172A}
+.install b{color:#fff}
+.getbox{background:#fff;color:var(--text);border-radius:20px;padding:30px;box-shadow:var(--shadow-lg)}
+.free{font-weight:800;font-size:46px;line-height:1;letter-spacing:-.03em}
+.free small{font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px}
+.ticks{list-style:none;margin:16px 0 20px;display:grid;gap:8px;font-size:15px}
+.ticks li::before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
+.getbox label{font-weight:600;font-size:14px}
+.getbox input[type=email]{width:100%;margin:6px 0 12px;padding:14px 16px;border:1px solid #D1D5DB;border-radius:12px;font-size:16px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+.getbox input[type=email]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+.getbox .btn{width:100%}
+.getbox .err{color:var(--red)}
+.fine{font-size:12px;color:var(--muted);margin-top:6px}
+.getbox .ready{border-color:#A7F3D0;background:#ECFDF5;max-width:none}
+.getbox .ready p{color:var(--text)}
+.getbox .ready small{color:var(--muted)}
+
+/* faq */
+.faq{max-width:820px}
+.q{border:1px solid var(--border);border-radius:14px;background:#fff;margin-bottom:10px;overflow:hidden}
+.q:hover{border-color:#FCD34D}
+.q button{width:100%;text-align:left;background:none;border:0;font-weight:600;font-size:16px;font-family:inherit;padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--text)}
+.q button::after{content:"";width:10px;height:10px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .3s var(--ease);flex:none;margin-right:4px}
+.q button[aria-expanded=true]::after{transform:rotate(-135deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.q button[aria-expanded=true]+.a{grid-template-rows:1fr}
+.a>div{overflow:hidden}
+.a p{padding:0 20px 18px;color:#4B5563}
+
+.risk{font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding:28px 20px 44px}
+.foot{background:var(--ink);color:var(--ink-muted);padding:48px 0 96px;font-size:14px}
+.foot .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.foot h4{color:#fff;font-size:14px;margin-bottom:10px}
+.foot a{display:block;color:#CBD5E1;text-decoration:none;padding:4px 0}
+.foot a:hover{color:#FCD34D}
+.foot .flogo{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:16px;margin-bottom:10px}
+.foot .copy{grid-column:1/-1;border-top:1px solid var(--ink-line);padding-top:18px;font-size:13px}
+@media(max-width:760px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .fbrand{grid-column:1/-1}}
+
+/* sticky cta */
+.sticky{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:40;background:rgba(11,18,32,.96);color:#fff;border:1px solid #334155;border-radius:16px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-lg);transition:transform .45s var(--ease);width:max-content;max-width:calc(100vw - 24px)}
+.sticky.show{transform:translate(-50%,0)}
+.sticky span{font-size:14px;color:#CBD5E1}
+.sticky span b{color:#fff}
+.sticky em{font-style:normal}
+.sticky .btn{padding:10px 18px;font-size:14px;white-space:nowrap}
+@media(max-width:520px){.sticky em{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html:not(.force-motion){scroll-behavior:auto}
+  html:not(.force-motion) *,html:not(.force-motion) *::before,html:not(.force-motion) *::after{animation:none!important;transition:none!important}
+  html.js:not(.force-motion) .reveal{opacity:1;transform:none}
+  html.js:not(.force-motion) .curve img{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a href="/" class="logo"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#F59E0B" stroke-width="1.5" opacity=".3"/><circle cx="16" cy="16" r="9" stroke="#F59E0B" stroke-width="1.5"/><circle cx="16" cy="16" r="2" fill="#F59E0B"/></svg>Gold Scalpers</a>
+  <input type="checkbox" id="navToggle" class="nav-toggle" aria-label="Toggle menu">
+  <div class="nav-links">
+    <a href="/#features">Features</a>
+    <a href="/#how">How it works</a>
+    <a href="/affiliate">Become an Affiliate</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/scalper-grid-ea" class="cur" aria-current="page">Scalper Grid EA <span class="badge">NEW</span></a>
+    <a href="/ai-chart-analysis">AI Analysis <span class="badge">FREE</span></a>
+  </div>
+  <a href="#get" class="btn btn-primary nav-cta">Download free</a>
+  <label for="navToggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+</div></nav>
+
+<main>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="kicker reveal"><span class="pulse"></span>Free for MetaTrader 5 · 7 major forex pairs</div>
+    <h1 class="reveal" style="--d:1"><span>Buys the dip.</span><span>Adds on the way down.</span><span>Banks the bounce.</span></h1>
+    <p class="lede reveal" style="--d:2"><strong>Scalper Grid EA</strong> is a free grid robot for MT5 that trades the major forex pairs on the H4 chart. Every order, lot and profit is on its dashboard, and you can pause or close everything with one click.</p>
+    <div class="reveal" style="--d:3">
+      <form class="cap dl-form" novalidate>
+        <label class="hp" for="e1">Email</label>
+        <input id="e1" type="email" required placeholder="Your email address" autocomplete="email" aria-describedby="err1">
+        <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+        <button class="btn btn-primary" type="submit">Send me the EA</button>
+      </form>
+      <p class="err" id="err1" role="alert"></p>
+      <div class="ready dl-ready" hidden>
+        <p><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Thanks! Your download is ready.</p>
+        <a class="btn btn-primary dl-link" href="/scalper-grid-ea#get" data-track="download_zip">Download Scalper Grid EA (.zip)</a>
+        <small>Install steps are <a href="#get" style="color:#FCD34D">further down</a>. Start on a demo account.</small>
+      </div>
+      <div class="trust"><span>Free, no card</span><span>.ex5 file for MT5</span><span>Unsubscribe any time</span></div>
+      <p class="hero-note">This is a grid EA. Read <a href="#risk-box">what that means</a> before you run it.</p>
+    </div>
+  </div>
+
+  <div class="ea reveal" style="--d:2">
+    <div class="ea-top"><b>Scalper Grid EA</b><span>BUY BASKET · H4</span></div>
+    <div class="ea-chart">
+      <svg id="chart" viewBox="0 0 520 290" role="img" aria-label="Price dips under the 34 EMA, five buy orders are added from 0.01 to 0.05 lot, then each one closes at 5 dollars profit as price bounces.">
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+        <g stroke="#1E293B" stroke-width="1"><line x1="0" y1="60" x2="520" y2="60"/><line x1="0" y1="120" x2="520" y2="120"/><line x1="0" y1="180" x2="520" y2="180"/><line x1="0" y1="240" x2="520" y2="240"/></g>
+        <line x1="10" y1="88" x2="510" y2="118" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="6 6" opacity=".8"/>
+        <text x="330" y="100" fill="#60A5FA" font-size="12" font-family="monospace">EMA 34</text>
+        <g id="anim">
+          <path id="price" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g id="orders"></g>
+          <circle id="head" r="4.5" fill="#fff" stroke="#F59E0B" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="ea-read">
+      <div><small>Orders open</small><b id="rOpen">0 / 8</b></div>
+      <div><small>Basket lot</small><b id="rLot">0.00</b></div>
+      <div><small>Banked</small><b class="g" id="rBank">+$0</b></div>
+    </div>
+    <div class="ea-cap">Illustration of the default settings. Not a real trade.</div>
+  </div>
+</div></header>
+
+<div class="pairs-band"><div class="wrap">
+  <b>Trades on H4:</b>
+  <span class="pair reveal" style="--d:0">EURUSD</span><span class="pair reveal" style="--d:1">GBPUSD</span><span class="pair reveal" style="--d:2">USDJPY</span><span class="pair reveal" style="--d:3">USDCHF</span><span class="pair reveal" style="--d:4">AUDUSD</span><span class="pair reveal" style="--d:5">USDCAD</span><span class="pair reveal" style="--d:6">NZDUSD</span>
+</div></div>
+
+<section><div class="wrap">
+  <div class="honest reveal" id="risk-box">
+    <div class="ic" aria-hidden="true">⚠️</div>
+    <div>
+      <h3>Read this first: it is a grid</h3>
+      <p><a href="/">Gold Scalpers Pro</a> trades gold with one entry per signal and no grid. Scalper Grid EA is the opposite style: when price moves against a trade, it adds more orders (up to 8 a side) and waits for a bounce. Most baskets close with small wins, but a long one-way move can fill all 8 orders and cost a large part of the account. Only use money you can afford to lose, and start on demo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+  <h2 class="reveal">How it trades, step by step</h2>
+  <p class="sub reveal">Buys and sells run as two separate baskets on a hedging account. This is a buy basket; a sell basket is the mirror image.</p>
+  <div class="how">
+    <ol class="steps" id="steps">
+      <li class="reveal"><i>1</i><strong>Waits for a calm market</strong><span>No new basket while ADX(14) on H4 is above 25, the spread is over 24 points, or today's $50 target is already reached.</span></li>
+      <li class="reveal"><i>2</i><strong>Opens the first order at a pullback</strong><span>It buys when price is at or under the 34 EMA and under the last candle's HILO low, with 0.01 lot per $10,000 by default.</span></li>
+      <li class="reveal"><i>3</i><strong>Adds to the basket</strong><span>Each time price moves 3 more pips against the newest order, on a new candle, it adds the next order, up to 8 per side.</span></li>
+      <li class="reveal"><i>4</i><strong>Takes profit trade by trade</strong><span>Each order closes at $5 profit. The basket also moves to break-even at +15 pips, trails 20 pips behind from +20 pips, and everything closes at +$50 open profit.</span></li>
+      <li class="reveal"><i>5</i><strong>Protects the account</strong><span>Grid orders pause for 24 hours at a 20% drawdown, every order has a hard stop 1,000 pips from the newest order, and at a 60% equity drawdown the EA stops itself.</span></li>
+    </ol>
+    <aside class="ladder reveal" id="ladder">
+      <h3>The lot ladder</h3>
+      <p>How big each of the 8 orders is, per $10,000. Switch modes to compare.</p>
+      <div class="seg" role="group" aria-label="Lot mode">
+        <button type="button" data-mode="add" aria-pressed="true">Add 0.01 (default)</button>
+        <button type="button" data-mode="dbl" aria-pressed="false">Doubling</button>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="barnums"><span>#1</span><span>#2</span><span>#3</span><span>#4</span><span>#5</span><span>#6</span><span>#7</span><span>#8</span></div>
+      <p class="total">Full basket on one side: <b id="tot">0.36 lot</b></p>
+      <div class="meter" id="meter"><i></i></div>
+      <p class="note" id="ladNote">Each order is 0.01 lot bigger than the last, and adding stops at the 8th order.</p>
+    </aside>
+  </div>
+  <details class="logic reveal">
+    <summary>Open the full logic map</summary>
+    <div class="in-d">
+      <img src="/assets/scalper-grid/logic.webp" alt="Diagram of how Scalper Grid EA opens, adds to and closes a basket" width="1600" height="1150" loading="lazy">
+      <p class="note">The map shows the doubling lot mode (version 1.05). The default now adds 0.01 lot per order and closes each trade at $5.</p>
+    </div>
+  </details>
+</div></section>
+
+<section><div class="wrap dash">
+  <div class="reveal"><div class="dash-frame dash-float"><div class="dash-crop"><img src="/assets/scalper-grid/dashboard.webp" alt="Scalper Grid EA dashboard showing status, manual buttons, baskets and performance" width="300" height="517" loading="lazy"></div></div></div>
+  <div>
+    <h2 class="reveal">You are always in control</h2>
+    <p class="sub reveal">The dashboard sits on your chart and shows what the EA is doing and what it will do next.</p>
+    <div class="feat">
+      <div class="reveal" style="--d:0"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><div><h3>Pause in one click</h3><p>Stop new orders any time, then resume when you are ready.</p></div></div>
+      <div class="reveal" style="--d:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><div><h3>Close all</h3><p>Close every EA trade at once, with a confirm step so it cannot happen by accident.</p></div></div>
+      <div class="reveal" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18l5-6 4 3 7-9"/></svg><div><h3>Both baskets at a glance</h3><p>Orders, total lot and open profit for buys and sells, plus the next grid level.</p></div></div>
+      <div class="reveal" style="--d:3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><h3>Today's numbers</h3><p>Trades today, day profit against the daily target, and win rate.</p></div></div>
+      <div class="reveal" style="--d:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><div><h3>Manual Buy and Sell</h3><p>Add your own order and the EA manages it as part of the basket.</p></div></div>
+      <div class="reveal" style="--d:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg><div><h3>Your risk settings</h3><p>Max orders per side, lot size, daily target, drawdown pause and equity stop are all inputs.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="results"><div class="wrap">
+  <h2 class="reveal">Backtest result</h2>
+  <p class="sub reveal">EURUSD H4 with doubling lots and at most 8 orders per side, Dec 2025 to Dec 2026, $10,000 deposit. MetaTrader 5 Strategy Tester on MetaQuotes demo data. This is a simulated result, not real trading.</p>
+  <div class="stats">
+    <div class="stat reveal" style="--d:0"><b class="g" data-count="5026" data-prefix="+$">+$5,026</b><span>Net result (+50%)</span></div>
+    <div class="stat reveal" style="--d:1"><b data-count="2.33" data-dec="2">2.33</b><span>Profit factor</span></div>
+    <div class="stat reveal" style="--d:2"><b data-count="9.9" data-dec="1" data-suffix="%">9.9%</b><span>Largest drawdown</span></div>
+    <div class="stat reveal" style="--d:3"><b data-count="964">964</b><span>Trades</span></div>
+  </div>
+  <div class="curve reveal">
+    <div class="curve-head"><span><b>Balance curve</b> from the Strategy Tester report</span><span>$10,000 start · 964 trades</span></div>
+    <img src="/assets/scalper-grid/balance.png" alt="Strategy Tester balance curve rising from about 10,000 to about 15,000 dollars over 964 trades" width="820" height="200" loading="lazy">
+  </div>
+  <p class="note reveal">This test used the doubling lot mode (0.01, 0.02, 0.04 … up to 1.28 lot on the 8th order), not the default that adds 0.01 per order. Doubling makes both the gains and the losses much larger. The test is on EURUSD only, so test any other pair on demo first. Past backtest results do not predict future results.</p>
+</div></section>
+
+<section class="get" id="get"><div class="wrap">
+  <div>
+    <h2 class="reveal">Get Scalper Grid EA free</h2>
+    <p class="sub reveal">Enter your email and the download appears straight away. Then it takes about two minutes to install.</p>
+    <ol class="install">
+      <li class="reveal" style="--d:0"><span>Unzip the file and copy the .ex5 into MetaTrader 5's <b>MQL5/Experts</b> folder.</span></li>
+      <li class="reveal" style="--d:1"><span>Restart MT5 and open an <b>H4 chart</b> of a major pair on a hedging account.</span></li>
+      <li class="reveal" style="--d:2"><span>Drag the EA onto the chart, switch on Algo Trading, and run it on <b>demo</b> first.</span></li>
+    </ol>
+  </div>
+  <div class="getbox reveal" style="--d:1">
+    <div class="free">Free<small>no card needed</small></div>
+    <ul class="ticks">
+      <li>Scalper Grid EA for MetaTrader 5 (.ex5)</li>
+      <li>Quick-start and settings guide</li>
+      <li>Updates sent to your email</li>
+    </ul>
+    <form class="dl-form" novalidate>
+      <label for="e2">Your email</label>
+      <input id="e2" type="email" required placeholder="you@example.com" autocomplete="email" aria-describedby="err2">
+      <span class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></span>
+      <button class="btn btn-primary" type="submit">Get the download link</button>
+      <p class="err" id="err2" role="alert"></p>
+      <p class="fine">We send the download and occasional updates about Scalper Grid EA. Unsubscribe any time. <a href="/privacy-policy">Privacy policy</a>.</p>
+    </form>
+    <div class="ready dl-ready" hidden>
+      <p><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Thanks! Your download is ready.</p>
+      <a class="btn btn-primary dl-link" href="/scalper-grid-ea#get" data-track="download_zip">Download Scalper Grid EA (.zip)</a>
+      <small>Follow the three steps on this page, and start on a demo account.</small>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="reveal">Questions</h2>
+  <p class="sub reveal">Short answers before you download.</p>
+  <div class="faq">
+    <div class="q reveal"><button type="button" aria-expanded="false">Is it really free?</button><div class="a"><div><p>Yes. You enter your email and download the full EA. There is no trial timer and no card.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">Is this a martingale?</button><div class="a"><div><p>Not by default. It adds 0.01 lot per order (0.01, 0.02 … 0.08) rather than doubling. A doubling mode exists in the settings, and the backtest above uses it. It carries much more risk and is off by default.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">Which pairs and timeframe?</button><div class="a"><div><p>The seven major pairs on H4: EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD and NZDUSD. Our published backtest is on EURUSD, so test any other pair on a demo account before you trade it.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">Can I run it on gold?</button><div class="a"><div><p>No. It is made for the major forex pairs, and our gold tests lost money. For gold, use <a href="/">Gold Scalpers Pro</a>, which is built for XAUUSD.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">Can I run it next to Gold Scalpers Pro?</button><div class="a"><div><p>Yes. It uses its own magic numbers, so the two EAs never touch each other's trades.</p></div></div></div>
+    <div class="q reveal"><button type="button" aria-expanded="false">What is the smallest account?</button><div class="a"><div><p>The lot sizes are built around $10,000 per 0.01 lot. A smaller account still trades the 0.01 minimum lot, which makes the risk much larger.</p></div></div></div>
+  </div>
+</div></section>
+
+<div class="wrap risk"><p><strong>Risk warning.</strong> Trading forex on margin carries a high level of risk. Grid strategies add orders while a position is losing, so one long move against the basket can cause a large loss. Backtest results are not real trading results and do not predict future results. Test on a demo account first and never trade money you cannot afford to lose.</p></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="fbrand">
+    <a href="/" class="flogo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="#F59E0B" stroke-width="1.5" opacity=".3"/><circle cx="16" cy="16" r="9" stroke="#F59E0B" stroke-width="1.5"/><circle cx="16" cy="16" r="2" fill="#F59E0B"/></svg>Gold Scalpers</a>
+    <p>Expert Advisors for MetaTrader 5. Scalper Grid EA is free; Gold Scalpers Pro trades gold on M5.</p>
+  </div>
+  <div><h4>Products</h4><a href="/">Gold Scalpers Pro</a><a href="/scalper-grid-ea">Scalper Grid EA</a><a href="/ai-chart-analysis">AI chart analysis</a><a href="/results">Backtest results</a></div>
+  <div><h4>Learn</h4><a href="/blog/">Blog</a><a href="/blog/how-to-install-ea-on-mt5">Install guide</a><a href="/prop-firms/">Prop-firm settings</a><a href="/support">Support</a></div>
+  <div><h4>Legal</h4><a href="/terms-of-service">Terms of service</a><a href="/privacy-policy">Privacy policy</a><a href="/risk-disclaimer">Risk disclaimer</a><a href="/refund-policy">Refund policy</a></div>
+  <p class="copy">© 2026 Gold Scalpers. Trading involves risk. Backtest results are not real trading results.</p>
+</div></footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <span><b>Scalper Grid EA</b> <em>· free for MT5</em></span>
+  <a class="btn btn-primary" href="#get" tabindex="-1">Download free</a>
+</div>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('force-motion');
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+/* nav shadow, step progress, sticky cta */
+var nav=document.getElementById('nav'),steps=document.getElementById('steps'),sticky=document.getElementById('sticky'),hero=document.getElementById('top'),get=document.getElementById('get'),tick=false;
+function onScroll(){tick=false;
+  nav.classList.toggle('scrolled',scrollY>8);
+  var r=steps.getBoundingClientRect(),p=(innerHeight*.62-r.top)/r.height;steps.style.setProperty('--prog',Math.max(0,Math.min(1,p)).toFixed(3));
+  var hb=hero.getBoundingClientRect().bottom,gr=get.getBoundingClientRect();
+  var show=hb<0&&!(gr.top<innerHeight&&gr.bottom>0);
+  sticky.classList.toggle('show',show);sticky.setAttribute('aria-hidden',String(!show));sticky.querySelector('a').tabIndex=show?0:-1;
+}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+
+/* hero basket animation */
+var P=[[10,72],[40,66],[70,80],[100,74],[130,100],[150,96],[170,128],[190,120],[210,156],[232,150],[250,184],[268,178],[285,208],[300,222],[316,214],[335,190],[350,196],[372,160],[392,166],[415,124],[438,130],[462,92],[485,98],[510,62]];
+var OPEN=[4,6,8,10,12],CLOSE=[23,21,19,17,15],LOTS=[.01,.02,.03,.04,.05];
+var cum=[0];for(var i=1;i<P.length;i++){cum[i]=cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);}
+var L=cum[cum.length-1],path=document.getElementById('price'),head=document.getElementById('head'),og=document.getElementById('orders'),NS='http://www.w3.org/2000/svg';
+path.setAttribute('d','M'+P.map(function(p){return p.join(',');}).join(' L'));
+path.style.strokeDasharray=L;
+function mk(tag,attrs,txt){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt)e.textContent=txt;return e;}
+var ords=OPEN.map(function(v,k){
+  var x=P[v][0],y=P[v][1],g=mk('g',{'class':'ord'}),chip=mk('g',{'class':'chip'});
+  g.appendChild(mk('circle',{cx:x,cy:y,r:6,fill:'#F59E0B',stroke:'#0C1424','stroke-width':2}));
+  g.appendChild(mk('text',{x:x-12,y:y+16,'text-anchor':'end',fill:'#E2E8F0','font-size':12,'font-family':'monospace'},'#'+(k+1)+' '+LOTS[k].toFixed(2)));
+  chip.appendChild(mk('rect',{x:x+10,y:y-11,width:38,height:20,rx:10,fill:'#064E3B',stroke:'#34D399'}));
+  chip.appendChild(mk('text',{x:x+29,y:y+3,'text-anchor':'middle',fill:'#6EE7B7','font-size':11,'font-family':'monospace'},'+$5'));
+  g.appendChild(chip);og.appendChild(g);
+  return {el:g,o:cum[v]/L,c:cum[CLOSE[k]]/L,lot:LOTS[k]};
+});
+var rOpen=document.getElementById('rOpen'),rLot=document.getElementById('rLot'),rBank=document.getElementById('rBank'),anim=document.getElementById('anim');
+function pointAt(d){var len=d*L;for(var i=1;i<P.length;i++){if(cum[i]>=len){var t=(len-cum[i-1])/(cum[i]-cum[i-1]);return [P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t];}}return P[P.length-1];}
+function render(d){
+  path.style.strokeDashoffset=L*(1-d);
+  var pt=pointAt(d);head.setAttribute('cx',pt[0]);head.setAttribute('cy',pt[1]);
+  var open=0,lot=0,bank=0;
+  ords.forEach(function(o){var on=d>=o.o-1e-6,cl=d>=o.c-1e-6;o.el.classList.toggle('on',on);o.el.classList.toggle('closed',cl);if(on&&!cl){open++;lot+=o.lot;}if(cl)bank+=5;});
+  rOpen.textContent=open+' / 8';rLot.textContent=lot.toFixed(2);rBank.textContent='+$'+bank;
+}
+render(.6);
+if(!reduce){
+  var T=12000,start=null,visible=true;
+  new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(document.getElementById('chart'));
+  requestAnimationFrame(function frame(now){
+    if(start===null)start=now;
+    if(visible){var p=((now-start)%T)/T,d=Math.min(p/.8,1);render(d);anim.style.opacity=p>.94?String(Math.max(0,(1-p)/.06)):(p<.03?String(p/.03):'1');}
+    requestAnimationFrame(frame);
+  });
+}
+
+/* lot ladder */
+var bars=document.getElementById('bars'),tot=document.getElementById('tot'),meter=document.getElementById('meter'),ladNote=document.getElementById('ladNote');
+var MODES={add:{lots:[.01,.02,.03,.04,.05,.06,.07,.08],note:'Each order is 0.01 lot bigger than the last, and adding stops at the 8th order.'},
+           dbl:{lots:[.01,.02,.04,.08,.16,.32,.64,1.28],note:'Each order is twice the last. The 8th order alone is 1.28 lot, so a full basket is about seven times bigger than in the default mode.'}};
+for(var b=0;b<8;b++){var el=document.createElement('div');el.className='bar';el.appendChild(document.createElement('b'));bars.appendChild(el);}
+function setMode(m){var M=MODES[m],max=M.lots[7],sum=M.lots.reduce(function(a,c){return a+c;},0);
+  [].forEach.call(bars.children,function(el,i){el.style.height=(M.lots[i]/max*82)+'%';el.firstChild.textContent=M.lots[i].toFixed(2);});
+  bars.classList.toggle('dbl',m==='dbl');meter.classList.toggle('dbl',m==='dbl');
+  tot.textContent=sum.toFixed(2)+' lot';meter.firstElementChild.style.width=(sum/2.55*100)+'%';ladNote.textContent=M.note;
+  document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.mode===m));});}
+document.querySelectorAll('.seg button').forEach(function(x){x.addEventListener('click',function(){setMode(x.dataset.mode);});});
+var lio=new IntersectionObserver(function(e){if(e[0].isIntersecting){setMode('add');lio.disconnect();}},{threshold:.3});lio.observe(bars);
+
+/* count-up */
+function fmt(v,dec){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);
+  var el=e.target,end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';
+  if(reduce)return;var t0=null;
+  requestAnimationFrame(function step(now){if(t0===null)t0=now;var k=Math.min((now-t0)/1400,1),ease=1-Math.pow(1-k,3);el.textContent=pre+fmt(end*ease,dec)+suf;if(k<1)requestAnimationFrame(step);});
+});},{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el);});
+
+/* faq */
+document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));});});
+
+/* email forms: save the email, then show the download */
+document.querySelectorAll('.dl-form').forEach(function(f){f.addEventListener('submit',function(ev){ev.preventDefault();
+  var inp=f.querySelector('input[type=email]'),err=document.getElementById(inp.getAttribute('aria-describedby')),v=inp.value.trim(),btn=f.querySelector('button');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent='Please enter a valid email address.';inp.focus();return;}
+  err.textContent='';
+  var q=new URLSearchParams(location.search),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+  fetch('/lead.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,website:f.querySelector('[name=website]').value,src:q.get('utm_source')||q.get('ref')||'',page:location.pathname})})
+  .then(function(r){return r.json();})
+  .then(function(j){
+    if(!j||!j.ok||!j.url){throw new Error((j&&!j.ok&&j.message)||'');}
+    document.querySelectorAll('.dl-link').forEach(function(x){x.href=j.url;});
+    document.querySelectorAll('.err').forEach(function(x){x.textContent='';});
+    document.querySelectorAll('.dl-form').forEach(function(x){x.hidden=true;});
+    document.querySelectorAll('.dl-ready').forEach(function(x){x.hidden=false;});
+  })
+  .catch(function(e){err.textContent=e.message||'Something went wrong. Please try again, or email support@goldscalpers.com.';})
+  .then(function(){btn.disabled=false;btn.textContent=label;});
+});});
+
+/* close the mobile menu after a tap */
+document.querySelectorAll('.nav-links a').forEach(function(x){x.addEventListener('click',function(){document.getElementById('navToggle').checked=false;});});
+})();
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var done=false;
+function load(){
+  if(done) return; done=true;
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6a05bfd813da351c35a8c047/1joj7aq3c';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+}
+["pointerdown","keydown","touchstart","scroll"].forEach(function(ev){window.addEventListener(ev,load,{once:true,passive:true});});
+window.addEventListener("load",function(){setTimeout(load,6000);});
+})();
+</script>
+<!--End of Tawk.to Script-->
+<script src="/assets/cookie-consent.js" defer></script><script src="/assets/t.js" defer></script>
+</body>
+</html>

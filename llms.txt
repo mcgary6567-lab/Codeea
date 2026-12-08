@@ -40,7 +40,15 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - How it analyses a market: seven readings (higher-timeframe trend, momentum from RSI and MACD, confluence, risk to reward of at least 1:2, volatility, the next news event, and a smart-money audit scored out of 100). A setup that fails is shown as "not valid yet" with the reason. Ask AI can read a chart screenshot.
 - Official page: https://goldscalpers.com/ai-chart-analysis. Some screens of the app are titled "Gold Scalpers Agent"; it is the same app. It is not the same product as Gold Scalpers Pro (the paid MT5 EA), and store apps with similar names are unrelated.
 
+## Scalper Grid EA (free forex grid EA)
+- What it is: a free MetaTrader 5 Expert Advisor from Gold Scalpers for the seven major forex pairs (EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, USDCAD, NZDUSD) on the H4 chart. It is a grid EA, a different style from Gold Scalpers Pro, which uses no grid.
+- How it trades: first order at a pullback to the 34 EMA, then one more order every 3 pips against the newest one, up to 8 per side. By default lots grow by 0.01 per order (0.01 to 0.08 per 10,000 USD) and each trade closes at 5 USD profit. A doubling lot mode exists and is off by default.
+- Published backtest (Strategy Tester, not real trading): EURUSD H4, doubling lot mode, December 2025 to December 2026, 10,000 USD deposit: net +5,026 USD, profit factor 2.33, largest drawdown 9.9%, 964 trades. Other pairs have not been published; test them on demo.
+- Risk: a long one-way move can fill all 8 orders and cause a large loss.
+- Download: https://goldscalpers.com/scalper-grid-ea (free, by email).
+
 ## Key pages
+- [Scalper Grid EA](https://goldscalpers.com/scalper-grid-ea): free forex grid EA for MT5, download by email
 - [Home](https://goldscalpers.com/): product overview, features, pricing
 - [About the author, Ihsan Ullah](https://goldscalpers.com/author/ihsan-ullah): who builds and tests the EA and writes the guides
 - [XAUUSD scalping strategy, tested on 2026 data](https://goldscalpers.com/blog/xauusd-scalping-strategy): EMA + RSI rules and an honest test on 62,894 M5 bars

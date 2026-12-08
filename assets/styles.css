@@ -388,3 +388,18 @@ pre code{background:none;padding:0;color:var(--text)}
 .article-body blockquote{margin:1.3rem 0;padding:.9rem 1.1rem;background:#FFFBEB;border-left:3px solid var(--gold);
   border-radius:0 9px 9px 0;color:#78350F}
 .article-body blockquote p{margin:0;font-style:italic;line-height:1.65}
+
+/* menu fit (7 items since the Scalper Grid EA link, 2026-12-08): keep it on one line */
+.nav-links a,.logo{white-space:nowrap}
+@media(min-width:901px) and (max-width:1340px){
+  .nav-inner{padding:0 1.2rem}
+  .nav-links{gap:1.1rem}
+  .nav-links a{font-size:.88rem}
+  .nav-links .btn{padding:.55rem .9rem}
+}
+@media(min-width:901px) and (max-width:1120px){
+  .nav-links a[href$="#features"],.nav-links a[href$="#how"]{display:none}
+}
+@media(min-width:901px) and (max-width:1000px){
+  .nav-links a[href$="#pricing"]{display:none}
+}
