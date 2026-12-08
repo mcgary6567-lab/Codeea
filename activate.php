@@ -105,6 +105,11 @@ if ($product === 'grid') {
 
 if (!preg_match('/^\d{5,12}$/', $real)) out(false, 'Please enter a valid MT5 account number (5-12 digits).');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'Please enter a valid email address.');
+// Scalper Grid EA is free: the name and email are the lead, so both are required there.
+if ($product === 'grid') {
+  if (mb_strlen($name) < 2) out(false, 'Please enter your name.');
+  if ($email === '') out(false, 'Please enter your email address.');
+}
 
 // ---- per-IP rate limit ----
 $ip  = client_ip();

@@ -274,7 +274,7 @@ a:hover{color:#B45309}
     <div class="form-card" id="formCard">
       <span class="eyebrow">Account Activation</span>
       <h2><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1.05em;height:1.05em;min-width:1.05em;vertical-align:-0.14em;margin-right:0.4rem;display:inline-block;flex:0 0 auto"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Activate your MT5 account</h2>
-      <p class="form-intro">Enter the MetaTrader 5 account number you want to run <strong>Scalper Grid EA</strong> on. Activation is free, and demo and real accounts both need it. It is authorised automatically &mdash; no waiting.</p>
+      <p class="form-intro">Enter your name, your email and the MetaTrader 5 account number you want to run <strong>Scalper Grid EA</strong> on. Activation is free, and demo and real accounts both need it. It is authorised automatically &mdash; no waiting.</p>
 
       <form id="activateForm" action="/activate.php" method="POST" novalidate>
         <input type="hidden" name="product" value="grid">
@@ -285,12 +285,12 @@ a:hover{color:#B45309}
 
         <div class="field-row">
           <div>
-            <label class="field-label" for="name">Name (optional)</label>
-            <input class="inp" type="text" id="name" name="Name" placeholder="Your name" autocomplete="name">
+            <label class="field-label" for="name">Full name <span class="req">*</span></label>
+            <input class="inp" type="text" id="name" name="Name" placeholder="Your name" required maxlength="60" autocomplete="name">
           </div>
           <div>
-            <label class="field-label" for="email">Email (optional)</label>
-            <input class="inp" type="email" id="email" name="Email" placeholder="you@example.com" autocomplete="email">
+            <label class="field-label" for="email">Email <span class="req">*</span></label>
+            <input class="inp" type="email" id="email" name="Email" placeholder="you@example.com" required maxlength="80" autocomplete="email">
           </div>
         </div>
 
@@ -307,7 +307,7 @@ a:hover{color:#B45309}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           We only use your account number to license your EA — never your password.
         </div>
-        <p class="privacy-note">See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms</a>.</p>
+        <p class="privacy-note">We use your email for your licence and occasional updates about Scalper Grid EA. Unsubscribe any time. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms</a>.</p>
       </form>
 
       <!-- SUPPORT STRIP -->
@@ -527,6 +527,11 @@ a:hover{color:#B45309}
     // Honeypot: a bot filled the hidden field -> silently stop.
     var honey = form.querySelector('input[name="website_url_extra"]');
     if (honey && honey.value !== '') return;
+
+    var nameEl = document.getElementById('name'), emailEl = document.getElementById('email');
+    [nameEl, emailEl].forEach(function(el){ if (el) el.classList.remove('invalid'); });
+    if (nameEl && nameEl.value.trim().length < 2) { nameEl.classList.add('invalid'); showForm('Please enter your name.'); nameEl.focus(); return; }
+    if (emailEl && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim())) { emailEl.classList.add('invalid'); showForm('Please enter a valid email address.'); emailEl.focus(); return; }
 
     var acct = (realEl ? realEl.value : '').replace(/\D/g,'');
     if (!/^\d{5,12}$/.test(acct)) { showReal('Enter a valid MT5 account number (5–12 digits).'); if(realEl) realEl.focus(); return; }
