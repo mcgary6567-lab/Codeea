@@ -92,7 +92,16 @@ $real  = preg_replace('/\D/', '', (string)($in['Real Account'] ?? $in['real'] ??
 // Which product the page belongs to (thank-you-advancedea = Advanced; the old /thank-you now 301s there). Same licence file,
 // same EA-side check; the tag only makes the /panel and licenses.txt say which EA the customer bought.
 $product = strtolower(trim((string)($in['product'] ?? '')));
-if (!in_array($product, array('pro', 'advanced'), true)) $product = '';
+if (!in_array($product, array('pro', 'advanced', 'grid'), true)) $product = '';
+// Scalper Grid EA (free, /scalper-grid-thank-you) has its own list, metadata and log, so its
+// accounts never unlock a Gold Scalpers EA and show on their own panel page (/panel/grid.php).
+$LIST_TITLE = 'Gold Scalpers EA';
+if ($product === 'grid') {
+  $LICENSE_FILE = __DIR__ . '/licdata/grid-licenses.txt';
+  $META_FILE    = __DIR__ . '/licdata/.grid-accounts.json';
+  $LOG_FILE     = __DIR__ . '/licdata/.grid-activations.log';
+  $LIST_TITLE   = 'Scalper Grid EA';
+}
 
 if (!preg_match('/^\d{5,12}$/', $real)) out(false, 'Please enter a valid MT5 account number (5-12 digits).');
 if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 'Please enter a valid email address.');
@@ -117,7 +126,7 @@ $label = 'web ' . date('Y-m-d') . ($product !== '' ? ' ' . $product : '') . ($la
 
 // ---- append the account to licenses.txt (dedupe / re-enable) ----
 $content = is_file($LICENSE_FILE) ? (string)file_get_contents($LICENSE_FILE) : '';
-if (trim($content) === '') $content = "# Gold Scalpers EA - Licence File\n\n";
+if (trim($content) === '') $content = "# " . $LIST_TITLE . " - Licence File\n\n";
 $alreadyActive = (bool)preg_match('/^\s*' . preg_quote($real, '/') . '\b/m', $content);
 if (!$alreadyActive) {
   $content = preg_replace('/^\s*#\s*' . preg_quote($real, '/') . '\b.*$/m', '', $content); // drop disabled dup

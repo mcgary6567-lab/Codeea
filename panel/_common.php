@@ -57,6 +57,7 @@ function panel_foot() { echo '</div></body></html>'; }
 
 function panel_tabs($active) {
   $tabs = array('licences' => array('Licences', '/panel/index.php'),
+                'grid'     => array('Scalper Grid EA', '/panel/grid.php'),
                 'stats'    => array('Visitor stats', '/panel/stats.php'),
                 'ai'       => array('AI settings', '/panel/ai.php'));
   echo '<div class="tabs">';

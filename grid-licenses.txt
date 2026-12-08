@@ -1,0 +1,2 @@
+# Scalper Grid EA - Licence File
+# Placeholder: the live list is licdata/grid-licenses.txt (not in git), written by /activate.php and /panel/grid.php.

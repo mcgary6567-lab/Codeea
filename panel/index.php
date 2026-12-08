@@ -8,6 +8,16 @@
 //  + Hostinger "Password Protect Directories".
 // =====================================================================
 require __DIR__ . '/_common.php';   // session, login, tabs, stylesheet
+// One page, two lists. /panel/grid.php sets $PANEL_PRODUCT = 'grid' and includes this file;
+// everything below then works on the Scalper Grid EA list instead of the Gold Scalpers one.
+$PANEL_PRODUCT = (isset($PANEL_PRODUCT) && $PANEL_PRODUCT === 'grid') ? 'grid' : 'gold';
+$P = $PANEL_PRODUCT === 'grid'
+  ? array('tab' => 'grid', 'self' => 'grid.php', 'title' => 'Scalper Grid EA licences', 'ea' => 'Scalper Grid EA', 'public' => '/grid-licenses.txt')
+  : array('tab' => 'licences', 'self' => 'index.php', 'title' => 'Licence Panel', 'ea' => 'Gold Scalpers EA', 'public' => '/licenses.txt');
+if ($PANEL_PRODUCT === 'grid') {
+  $LICENSE_FILE = dirname($LICENSE_FILE) . '/grid-licenses.txt';
+  $META_FILE    = dirname($META_FILE) . '/.grid-accounts.json';
+}
 function fmt_dt($iso) { if (!$iso) return '—'; $t = strtotime($iso); return $t ? date('Y-m-d H:i', $t) : h($iso); }
 function flag_emoji($cc) {
   $cc = strtoupper(trim($cc));
@@ -31,7 +41,8 @@ function load_entries($file) {
   return $out;
 }
 function save_entries($file, $entries) {
-  $o  = "# Gold Scalpers EA - Licence File (managed via /panel)\n";
+  global $P;
+  $o  = "# " . $P['ea'] . " - Licence File (managed via /panel)\n";
   $o .= "# -----------------------------------------------\n";
   $o .= "# Listed accounts can run the EA.  '#' prefix = disabled.\n";
   $o .= "# -----------------------------------------------\n\n";
@@ -55,7 +66,7 @@ if (empty($_SESSION['auth'])) {
     if ($PANEL_PASSWORD === 'CHANGE-ME-NOW' && panel_pass_sha() === '') { $loginError = 'Set a password in panel/config.php first.'; }
     elseif (panel_password_ok((string)$_POST['password'])) {
       session_regenerate_id(true); $_SESSION['auth'] = true; $_SESSION['csrf'] = bin2hex(random_bytes(16));
-      header('Location: index.php'); exit;
+      header('Location: ' . $P['self']); exit;
     } else { $loginError = 'Wrong password.'; }
   }
 }
@@ -144,7 +155,7 @@ if ($authed) {
   $slice = array_slice($rows, ($page - 1) * $perPage, $perPage);
 }
 $csrf = $_SESSION['csrf'] ?? '';
-?><?php panel_head('Licences'); ?>
+?><?php panel_head($PANEL_PRODUCT === 'grid' ? 'Scalper Grid EA licences' : 'Licences'); ?>
 
 <?php if (!$authed): ?>
   <div class="card" style="max-width:380px;margin:3rem auto">
@@ -158,8 +169,9 @@ $csrf = $_SESSION['csrf'] ?? '';
   </div>
 
 <?php else: ?>
-  <?php panel_tabs('licences'); ?>
-  <div class="card"><div class="top"><h1 style="margin:0">Licence Panel</h1></div>
+  <?php panel_tabs($P['tab']); ?>
+  <div class="card"><div class="top"><h1 style="margin:0"><?= h($P['title']) ?></h1></div>
+    <?php if ($PANEL_PRODUCT === 'grid'): ?><p class="muted">Accounts allowed to run the free Scalper Grid EA. Users add their own account on <a href="/scalper-grid-thank-you" target="_blank" rel="noopener">/scalper-grid-thank-you</a>; the EA checks this list every 30 seconds, so adding, disabling or removing an account here takes effect within a minute.</p><?php endif; ?>
     <p class="muted"><?= $active ?> active &middot; <?= $total ?> total. Changes reach the EA within ~2 min.</p>
     <p class="muted" style="font-size:.78rem">Name, email, country &amp; date are captured for accounts added here or via the thank-you form. Accounts added earlier show &mdash; (no data was stored for them).</p>
     <?php $metaWritable = is_file($META_FILE) ? is_writable($META_FILE) : @is_writable(dirname($META_FILE)); if (!$metaWritable): ?><p class="err">Metadata file <code>.accounts.json</code> isn&rsquo;t writable &mdash; name/email/date can&rsquo;t be saved. In Hostinger File Manager, set the site root (or an empty <code>.accounts.json</code>) to permission <strong>664</strong>.</p><?php endif; ?>
@@ -186,7 +198,7 @@ $csrf = $_SESSION['csrf'] ?? '';
       <form method="get">
         <input type="search" name="q" value="<?= h($q) ?>" placeholder="Search account, name or email...">
         <button class="btn gray sm" type="submit">Search</button>
-        <?php if ($q !== ''): ?><a class="btn ghost sm" href="index.php" style="text-decoration:none">Clear</a><?php endif; ?>
+        <?php if ($q !== ''): ?><a class="btn ghost sm" href="<?= h($P['self']) ?>" style="text-decoration:none">Clear</a><?php endif; ?>
       </form>
     </div>
 
@@ -219,9 +231,10 @@ $csrf = $_SESSION['csrf'] ?? '';
         </div>
       <?php endif; ?>
     <?php endif; ?>
-    <p class="muted" style="margin-top:1rem">Live file: <a href="/licenses.txt" target="_blank" rel="noopener">/licenses.txt</a></p>
+    <p class="muted" style="margin-top:1rem">Live file: <a href="<?= h($P['public']) ?>" target="_blank" rel="noopener"><?= h($P['public']) ?></a></p>
   </div>
 
+  <?php if ($PANEL_PRODUCT !== 'grid'): ?>
   <div class="card"><h2>Panel password</h2>
     <p class="muted"><?= panel_pass_sha() !== '' ? 'A private password is set (stored above public_html, not in git).' : 'Still using the password from panel/config.php, which is visible in the public GitHub repo. Set a new one here.' ?></p>
     <form method="post"><input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="action" value="setpass">
@@ -233,9 +246,11 @@ $csrf = $_SESSION['csrf'] ?? '';
     </form>
   </div>
 
+  <?php endif; ?>
+
   <div class="card" style="border-color:#7f1d1d">
     <h2 style="color:#f87171">Danger zone</h2>
-    <p class="muted">Reset removes <strong>every</strong> authorized account from the licence list. The EA will block all accounts (except demos) until you add them again. Cannot be undone.</p>
+    <p class="muted">Reset removes <strong>every</strong> authorized account from the licence list. <?= h($P['ea']) ?> will block every account until you add them again. Cannot be undone.</p>
     <form method="post" onsubmit="return confirm('Remove ALL <?= $total ?> accounts and reset the licence list? This cannot be undone.')">
       <input type="hidden" name="csrf" value="<?= h($csrf) ?>"><input type="hidden" name="action" value="reset">
       <button class="btn red" type="submit">Reset licence list</button>
