@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Connect a Trading Bot to Coinbase (Safely)</title>
+<meta name="description" content="Step-by-step: create a Coinbase Advanced Trade (CDP) API key for a trading bot with View and Trade on, Transfer off, ECDSA and an IP allowlist, plus fixes for common errors.">
+<meta name="keywords" content="connect trading bot to Coinbase, Coinbase API key trading bot, Coinbase Advanced Trade API key, CDP API key permissions, Coinbase IP allowlist">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect a Trading Bot to Coinbase with API Keys (Safely)">
+<meta property="og:description" content="Step-by-step: create a Coinbase Advanced Trade (CDP) API key for a trading bot with View and Trade on, Transfer off, ECDSA and an IP allowlist, plus fixes for common errors.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-coinbase-api.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Connect a Trading Bot to Coinbase with API Keys (Safely)">
+<meta name="twitter:description" content="Step-by-step: create a Coinbase Advanced Trade (CDP) API key for a trading bot with View and Trade on, Transfer off, ECDSA and an IP allowlist, plus fixes for common errors.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-coinbase-api.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to Coinbase with API Keys (Safely)", "description": "Step-by-step: create a Coinbase Advanced Trade (CDP) API key for a trading bot with View and Trade on, Transfer off, ECDSA and an IP allowlist, plus fixes for common errors.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/og/connect-trading-bot-to-coinbase-api.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a trading bot to Coinbase?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when the API key has View and Trade on, Transfer off, and an IP allowlist with only your bot's address. The bot can then place and cancel orders, but it can't move money out of your Coinbase account."}}, {"@type": "Question", "name": "Where do I create a Coinbase API key for a trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "In the Coinbase Developer Platform at portal.cdp.coinbase.com: open API Keys, then Secret API Keys, then Create API key. Coinbase recommends these CDP keys over older legacy keys."}}, {"@type": "Question", "name": "Which Coinbase API permissions does a bot need?", "acceptedAnswer": {"@type": "Answer", "text": "View and Trade. View lets it read balances and orders, and Trade lets it place, edit and cancel orders. Leave Transfer off, because Transfer is the permission that moves funds."}}, {"@type": "Question", "name": "Should I choose ECDSA or Ed25519 for my Coinbase key?", "acceptedAnswer": {"@type": "Answer", "text": "ECDSA. Coinbase's guide for these keys says Ed25519 is not supported for its Coinbase App and Advanced Trade APIs, so pick ECDSA under Advanced Settings when you create the key."}}, {"@type": "Question", "name": "Can I trade Coinbase futures with Prometheus?", "acceptedAnswer": {"@type": "Answer", "text": "Prometheus's Coinbase futures connection was built for Coinbase International Exchange, which became read-only on October 1, 2026, when Coinbase moved those perpetuals to a new venue. Run Coinbase on spot and ask Prometheus support about futures before creating a futures key."}}, {"@type": "Question", "name": "I'm in the US. How should I use Coinbase with a bot?", "acceptedAnswer": {"@type": "Answer", "text": "Use Coinbase spot. The perpetual futures Coinbase offered through its international exchange were only for eligible non-US accounts."}}, {"@type": "Question", "name": "My Coinbase key stopped working. What should I check first?", "acceptedAnswer": {"@type": "Answer", "text": "The IP allowlist. If the bot's server address changed, requests from the new address are refused. Click Show my IP in Prometheus, then edit the key's API restrictions in the CDP portal and add the new address."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to Coinbase", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Connect a Trading Bot to Coinbase with API Keys", "description": "Create a Coinbase Advanced Trade API key in the Coinbase Developer Platform with View and Trade permissions, Transfer off, ECDSA and an IP allowlist, then connect it to your trading bot.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "A verified Coinbase account"}, {"@type": "HowToTool", "name": "Your trading bot (e.g. Prometheus AI)"}], "step": [{"@type": "HowToStep", "name": "Open the Coinbase Developer Platform", "text": "Sign in at portal.cdp.coinbase.com, open API Keys, choose the Secret API Keys tab and click Create API key. Enter a nickname.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api#steps"}, {"@type": "HowToStep", "name": "Set permissions and portfolio", "text": "Expand API restrictions, pick the portfolio that holds the funds the bot should trade, tick View and Trade, and leave Transfer unticked.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api#perms"}, {"@type": "HowToStep", "name": "Add your bot's IP to the allowlist", "text": "Add the IP address your bot shows (in Prometheus, the Show my IP button) to the key's IP allowlist.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api#steps"}, {"@type": "HowToStep", "name": "Choose ECDSA and create the key", "text": "Expand Advanced Settings, change the signature algorithm to ECDSA, click Create API key and copy the key name and the full private key.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api#steps"}, {"@type": "HowToStep", "name": "Connect the bot", "text": "In the bot's Exchange tab, pick Coinbase, choose spot, paste the key name and the whole private key including its BEGIN and END lines, and save. Check that your balance appears and start in demo mode first.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api#connect"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=2">
+<link rel="stylesheet" href="/css/header.css?v=2">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://wa.me/13106293398" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://wa.me/13106293398" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">How-To</span>
+  <h1>How to Connect a Trading Bot to Coinbase with API Keys (Safely)</h1>
+  <div class="bmeta"><span>📅 December 8, 2026</span><span>🔄 Updated December 8, 2026</span><span>⏱ 9 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Connect a trading bot to Coinbase"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g transform="translate(240,150)" fill="none" stroke="#ea6a0c" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#ea6a0c"/><line x1="26" y1="0" x2="120" y2="0"/><rect x="118" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/><rect x="140" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/></g><text x="470" y="158" fill="#0ea5a5" font-family="Poppins,Arial,sans-serif" font-size="26" font-weight="800">Coinbase</text><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">HOW-TO</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Coinbase lets a trading bot trade on your account through an API key from the Coinbase Developer Platform. The key's settings are the whole security story: let it view and trade, keep transfers off, and lock it to your bot's IP address. This guide shows how Coinbase Advanced Trade keys are created today, which settings to pick, how to connect the key to Prometheus, and what changed with Coinbase futures.</p>
+  <div class="keytake">Create a <b>CDP Secret API key</b> with <b>View and Trade on</b>, <b>Transfer off</b>, the <b>ECDSA</b> signature algorithm and an <b>IP allowlist</b>. Use Coinbase for spot trading, and read the futures notes first if you were planning futures on Coinbase: its international perpetuals moved to a new venue on October 1, 2026.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what">What the key does</a></li><li><a href="#steps">Create the key</a></li><li><a href="#perms">The right permissions</a></li><li><a href="#connect">Connect the bot</a></li><li><a href="#futures">Futures notes</a></li><li><a href="#fix">Troubleshooting</a></li><li><a href="#safe">Staying safe</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<h2 id="what">What a Coinbase API Key Does</h2>
+<p>Coinbase Advanced Trade is Coinbase's trading screen for active traders, and its API lets software place orders for you. Today, the keys for it are made in the <strong>Coinbase Developer Platform</strong> (CDP), not in the old settings page of the Coinbase app. Coinbase still accepts older "legacy" keys, but it recommends CDP keys, so that is what this guide uses.</p>
+<p>A CDP key has two parts: a <strong>key name</strong> and a <strong>private key</strong>. In Coinbase's own examples the key name looks like <code>organizations/&#123;org_id&#125;/apiKeys/&#123;key_id&#125;</code>, and the private key is a block of text that starts with <code>-----BEGIN EC PRIVATE KEY-----</code>. The bot needs both. Neither one is your Coinbase password, and the bot can't sign in to your account with them.</p>
+<p>Each key has up to three permissions: <strong>View</strong>, <strong>Trade</strong> and <strong>Transfer</strong>. A bot needs View and Trade. Transfer is the one that can move money, so it stays off. That keeps the setup <a href="/blog/non-custodial-crypto-trading-bot">non-custodial</a>: your funds stay in your Coinbase account, and the bot only trades them.</p>
+<h2 id="steps">Create the Key on Coinbase</h2>
+<ol>
+<li>Sign in to the Coinbase Developer Platform at <strong>portal.cdp.coinbase.com</strong> with your Coinbase account.</li>
+<li>Open <strong>API Keys</strong>, choose the <strong>Secret API Keys</strong> tab and click <strong>Create API key</strong>.</li>
+<li>Enter a nickname you will recognise, such as "Prometheus spot".</li>
+<li>Expand <strong>API restrictions</strong>. Pick the portfolio that holds the funds you want the bot to trade, then tick <strong>View</strong> and <strong>Trade</strong>. Leave <strong>Transfer</strong> unticked.</li>
+<li>In the <strong>IP allowlist</strong>, add your bot's IP address. Prometheus shows it with the <strong>Show my IP</strong> button.</li>
+<li>Expand <strong>Advanced Settings</strong> and change the signature algorithm to <strong>ECDSA</strong>. Coinbase's guide says Ed25519 is not supported for these APIs.</li>
+<li>Click <strong>Create API key</strong> and complete any security check Coinbase asks for.</li>
+<li>Copy the key name and the private key from the window that opens. Coinbase no longer downloads a key file by itself; use the <strong>Download API key</strong> button if you want a file. Keep the private key somewhere safe, such as a password manager.</li>
+</ol>
+<div class="bcta">
+  <h3>Let the bots trade while you don't</h3>
+  <p>Prometheus runs a managed, risk-controlled strategy 24/7 on your own exchange — non-custodial, with a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div><h2 id="perms">Set the Right Permissions</h2>
+<ul>
+<li>✅ <strong>View</strong>: lets the bot read balances, orders and fills. Coinbase describes it as access to APIs that do not move funds.</li>
+<li>✅ <strong>Trade</strong>: lets the bot place, edit and cancel orders. This is what an automated strategy needs.</li>
+<li>❌ <strong>Transfer</strong>: covers moving funds, for example between portfolios. Coinbase advises using it only when you need to create withdrawals or move funds. A bot needs neither, so leave it off.</li>
+<li>✅ <strong>IP allowlist</strong>: only the addresses you list can use the key. Coinbase recommends an allowlist for every key.</li>
+<li>✅ <strong>One portfolio</strong>: the key works with the portfolio you picked. That is a useful limit: put the money you want the bot to trade in that portfolio and keep the rest elsewhere.</li>
+</ul>
+<p>With View and Trade only, a leaked key could place trades, which is why the IP allowlist matters, but it could not send your crypto to another wallet.</p>
+<h2 id="connect">Connect the Bot in Prometheus</h2>
+<ol>
+<li>Open the Prometheus app and go to the <strong>Exchange</strong> tab.</li>
+<li>Click <strong>Show my IP</strong>. If that address isn't on your key yet, go back to the CDP portal, edit the key, open <strong>API restrictions</strong> and add it to the allowlist.</li>
+<li>Pick <strong>Coinbase</strong> as the exchange and choose <strong>spot</strong>.</li>
+<li>Paste the key name and the private key. Paste the whole private key, including the BEGIN and END lines. Coinbase's docs note that the line breaks inside the private key must be kept.</li>
+<li>Save, then check that your balance appears. Start in demo mode first, so you can watch a few trades before real money is involved.</li>
+</ol>
+<p>Prometheus uses fixed position sizing, puts a stop-loss on every trade and stops for the day at a daily loss cap. Those limits reduce risk; they don't remove it.</p>
+<h2 id="futures">Coinbase Futures Notes</h2>
+<p>Prometheus's Coinbase futures connection was built for <strong>Coinbase International Exchange</strong>, which offered USDC-margined perpetual futures to eligible non-US accounts, using its own API key made on that exchange rather than a CDP key. Coinbase has since changed this. Its developer docs say International Exchange perpetuals trading through the API ended on <strong>October 1, 2026</strong>, when derivatives moved to a Deribit-powered venue, and that Coinbase International Exchange is now read-only.</p>
+<ul>
+<li><strong>Run Coinbase on spot.</strong> The spot key and the steps above are not affected.</li>
+<li><strong>Don't create an International Exchange key for trading.</strong> It can no longer place orders. Ask Prometheus support which Coinbase futures setup the app supports before you create any futures key.</li>
+<li><strong>In the US, use Coinbase spot.</strong> Coinbase's perpetuals through the international exchange were only for eligible non-US accounts.</li>
+<li><strong>Outside the US and want futures now?</strong> Other exchanges the app supports have their own futures keys, for example <a href="/blog/connect-trading-bot-to-kraken-api">Kraken futures</a> where your country is eligible, or Bybit.</li>
+<li><strong>The general futures rule.</strong> On any exchange, activate the futures account first, then create a key with the futures permission. If you add futures later, create a new key.</li>
+</ul>
+<p>Futures use leverage, so losses can grow faster than on spot. Read <a href="/blog/spot-vs-futures-trading-bot">spot vs futures trading bots</a> before you choose.</p>
+<div class="bcta">
+  <h3>Prefer a guided setup?</h3>
+  <p>Prometheus is $267 one-time for lifetime access and includes a free done-for-you setup call, so someone can walk you through the keys. 90-day money-back guarantee.</p>
+  <a href="/checkout">See what's included &rarr;</a>
+</div><h2 id="fix">Troubleshooting Common Errors</h2>
+<ul>
+<li><strong>The key worked, now every request fails.</strong> The bot's server IP has most likely changed. Click <strong>Show my IP</strong> in Prometheus, then edit the key in the CDP portal, open API restrictions and add the new address to the allowlist.</li>
+<li><strong>Authentication fails right after setup.</strong> The key was usually pasted wrong: part of the key name is missing, or the private key lost its BEGIN and END lines or its line breaks. Copy both again in full. If you no longer have the private key, create a new key.</li>
+<li><strong>The key was made with Ed25519.</strong> Coinbase's guide says Ed25519 isn't supported for these APIs. Create a new key and choose ECDSA under Advanced Settings.</li>
+<li><strong>The balance loads but orders are refused.</strong> A permission is missing: the key probably has View only. Edit the key's API restrictions to add Trade, or create a new key with View and Trade.</li>
+<li><strong>The balance shows zero, but you have funds.</strong> The key is tied to a different portfolio. Move the funds into the key's portfolio yourself in Coinbase, or create a key for the portfolio that holds them.</li>
+<li><strong>Futures won't connect.</strong> This is the wrong key type or venue. A CDP spot key is not a futures key, and International Exchange keys can no longer trade since October 1, 2026. Run spot and check with support.</li>
+<li><strong>A market or product is missing.</strong> Coinbase offers different products in different countries. If a pair or product isn't available in your Coinbase account, the bot can't trade it either. Don't use a VPN to get around a regional limit; it can break the exchange's terms.</li>
+</ul>
+<h2 id="safe">Staying Safe</h2>
+<ul>
+<li>Keep <strong>Transfer off</strong> on every bot key. Always.</li>
+<li>Use the <strong>IP allowlist</strong>, so a copied key is useless from any other address.</li>
+<li>Give each bot its own key and its own portfolio, with clear names.</li>
+<li>Turn on two-factor authentication for your Coinbase account.</li>
+<li>Never send the private key by email or chat. No legitimate bot needs a key with Transfer switched on.</li>
+<li>If anything looks wrong, delete the key in the CDP portal. It stops working at once, and you can create a new one in a few minutes.</li>
+</ul>
+<p>For the bigger picture, see <a href="/blog/are-crypto-trading-bots-safe">are crypto trading bots safe?</a></p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Is it safe to connect a trading bot to Coinbase?</summary><div class="a">Yes, when the API key has View and Trade on, Transfer off, and an IP allowlist with only your bot's address. The bot can then place and cancel orders, but it can't move money out of your Coinbase account.</div></details><details><summary>Where do I create a Coinbase API key for a trading bot?</summary><div class="a">In the Coinbase Developer Platform at portal.cdp.coinbase.com: open API Keys, then Secret API Keys, then Create API key. Coinbase recommends these CDP keys over older legacy keys.</div></details><details><summary>Which Coinbase API permissions does a bot need?</summary><div class="a">View and Trade. View lets it read balances and orders, and Trade lets it place, edit and cancel orders. Leave Transfer off, because Transfer is the permission that moves funds.</div></details><details><summary>Should I choose ECDSA or Ed25519 for my Coinbase key?</summary><div class="a">ECDSA. Coinbase's guide for these keys says Ed25519 is not supported for its Coinbase App and Advanced Trade APIs, so pick ECDSA under Advanced Settings when you create the key.</div></details><details><summary>Can I trade Coinbase futures with Prometheus?</summary><div class="a">Prometheus's Coinbase futures connection was built for Coinbase International Exchange, which became read-only on October 1, 2026, when Coinbase moved those perpetuals to a new venue. Run Coinbase on spot and ask Prometheus support about futures before creating a futures key.</div></details><details><summary>I'm in the US. How should I use Coinbase with a bot?</summary><div class="a">Use Coinbase spot. The perpetual futures Coinbase offered through its international exchange were only for eligible non-US accounts.</div></details><details><summary>My Coinbase key stopped working. What should I check first?</summary><div class="a">The IP allowlist. If the bot's server address changed, requests from the new address are refused. Click Show my IP in Prometheus, then edit the key's API restrictions in the CDP portal and add the new address.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/connect-trading-bot-to-kraken-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Kraken</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-binance-api-keys"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Binance</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-bybit-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Bybit</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+<a href="https://wa.me/13106293398" aria-label="Chat with Prometheus AI on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1c.2-.6.2-1 .1-1.1l-.5-.2z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1c.2-.6.2-1 .1-1.1l-.5-.2z"/></svg><a href="https://wa.me/13106293398" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=8" data-video="ADvR1rBXF_E" data-wa="13106293398" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>
