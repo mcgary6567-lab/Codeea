@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Connect a Trading Bot to OKX with API Keys (Safely)</title>
+<meta name="description" content="Step-by-step: create an OKX API key for a trading bot, choose Read and Trade (never Withdraw), set the passphrase, bind the IP and fix common errors.">
+<meta name="keywords" content="connect trading bot to OKX, OKX API key trading bot, OKX API passphrase, OKX API setup, OKX trade-only API key">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect a Trading Bot to OKX with API Keys (Safely)">
+<meta property="og:description" content="Step-by-step: create an OKX API key for a trading bot, choose Read and Trade (never Withdraw), set the passphrase, bind the IP and fix common errors.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-okx-api.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Connect a Trading Bot to OKX with API Keys (Safely)">
+<meta name="twitter:description" content="Step-by-step: create an OKX API key for a trading bot, choose Read and Trade (never Withdraw), set the passphrase, bind the IP and fix common errors.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-okx-api.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to OKX with API Keys (Safely)", "description": "Step-by-step: create an OKX API key for a trading bot, choose Read and Trade (never Withdraw), set the passphrase, bind the IP and fix common errors.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/og/connect-trading-bot-to-okx-api.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a trading bot to OKX?", "acceptedAnswer": {"@type": "Answer", "text": "It is as safe as the key you create. Give the key Read and Trade only, leave Withdraw off, and bind it to the bot's IP address. A key set up that way can place trades but cannot withdraw crypto from your OKX account, and you can delete it at any time. Trading itself still carries risk of loss."}}, {"@type": "Question", "name": "What OKX API permissions does a trading bot need?", "acceptedAnswer": {"@type": "Answer", "text": "Read and Trade. Read lets the bot see balances, orders and history. Trade lets it place and cancel orders and change trading settings. Withdraw is never needed for a trading bot, so leave it off."}}, {"@type": "Question", "name": "What is the OKX API passphrase, and what if I forget it?", "acceptedAnswer": {"@type": "Answer", "text": "It is a password you choose for the API key when you create it, and the bot sends it with every request. OKX stores only a scrambled copy, so it cannot show it to you again or recover it. If you lose it, delete the key and create a new one."}}, {"@type": "Question", "name": "Why did my OKX API key stop working or disappear?", "acceptedAnswer": {"@type": "Answer", "text": "The two usual causes are an IP change and inactivity. If the bot's server IP changed, add the new IP to the key's allowlist. OKX also deletes keys that have trade or withdraw permission and no IP bound after 14 days without use, so always bind an IP."}}, {"@type": "Question", "name": "Do I need Futures mode to run a futures bot on OKX?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Spot mode OKX lets you trade spot and leverage products only. Futures mode adds perpetual futures, delivery futures and options. Switch it under Settings, Trading mode on the OKX website or app before you connect the bot."}}, {"@type": "Question", "name": "Can I connect an OKX sub-account instead of my main account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select the sub-account when you create the key, and use that sub-account's API key, secret key and passphrase in the bot. Do not mix them with the main account's details. A sub-account keeps the bot's funds separate from the rest of your balance."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to OKX", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Connect a Trading Bot to OKX with API Keys", "description": "Create an OKX API key with Read and Trade permissions, Withdraw off, an IP allowlist and a passphrase, then connect it to your trading bot.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "An OKX account with 2FA turned on"}, {"@type": "HowToTool", "name": "Your trading bot (e.g. Prometheus AI)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Copy the bot's IP address", "text": "In Prometheus, open the Exchange tab, choose OKX and click Show my IP. Copy the address so you can add it to the key's IP allowlist.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 2, "name": "Open API and connections", "text": "Log in to OKX on the web, go to your Profile, select API and connections and click Create API key. In the app, open Menu, scroll down to API and tap Create API key.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 3, "name": "Name the key and pick the account", "text": "Enter a name such as Prometheus bot, then select the Account (your main account or a sub-account) and what the key is Used for.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 4, "name": "Add the IP and set permissions", "text": "Paste the bot's IP into the IP address allowlist. Tick Read and Trade. Leave Withdraw off.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 5, "name": "Set the passphrase and confirm", "text": "Type a passphrase you have never used anywhere else and write it down, because OKX cannot show or recover it. Confirm with your 2FA codes, then copy the API key and secret key.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 6, "name": "Turn on futures if you need it", "text": "For perpetual futures, switch your account from Spot mode to Futures mode under Settings, Trading mode. This must be done on the OKX website or app, not through the API.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}, {"@type": "HowToStep", "position": 7, "name": "Connect the bot", "text": "Paste the API key, secret key and passphrase into the bot, choose spot or futures, save, and start in demo mode first to confirm everything works.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">How-To</span>
+  <h1>How to Connect a Trading Bot to OKX with API Keys (Safely)</h1>
+  <div class="bmeta"><span>📅 December 8, 2026</span><span>⏱ 8 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How-to: connect a trading bot to OKX"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g transform="translate(240,150)" fill="none" stroke="#ea6a0c" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#ea6a0c"/><line x1="26" y1="0" x2="120" y2="0"/><rect x="118" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/><rect x="140" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/></g><text x="470" y="158" fill="#0ea5a5" font-family="Poppins,Arial,sans-serif" font-size="26" font-weight="800">OKX</text><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">HOW-TO</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Connecting a trading bot to OKX takes about ten minutes. You create an API key, give it two permissions, Read and Trade, lock it to the bot's IP address, and paste three things into the bot: the API key, the secret key and the passphrase you choose. This guide walks through each screen, what to leave switched off, and how to fix the errors people hit most often.</p>
+  <div class="keytake">On OKX, create a key with <b>Read + Trade</b> ticked and <b>Withdraw</b> left off. Add the bot's IP to the key's allowlist and write down your <b>passphrase</b>: OKX can't show it again. For futures, move your account out of <b>Spot mode</b> first.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what">What the key does</a></li><li><a href="#before">Before you start</a></li><li><a href="#steps">Create the key</a></li><li><a href="#perms">The right permissions</a></li><li><a href="#passphrase">The passphrase</a></li><li><a href="#connect">Connect the bot</a></li><li><a href="#futures">Futures notes</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#safe">Staying safe</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="what">What an OKX API Key Does</h2>
+<p>An API key is a set of credentials that lets software act on your OKX account through OKX's official interface. Your login password stays with you; the bot never sees it. What the key can do depends entirely on the permissions you tick. OKX offers three main ones:</p>
+<ul><li><strong>Read</strong>: view account information such as balances, bills and order history.</li><li><strong>Trade</strong>: place and cancel orders, move funds between your own OKX accounts, and change trading settings such as leverage.</li><li><strong>Withdraw</strong>: make withdrawals off the exchange.</li></ul>
+<p>A trading bot needs the first two and never the third. That is what makes a <a href="/blog/non-custodial-crypto-trading-bot">non-custodial bot</a> work: your money stays in your own OKX account, and the bot can only trade it.</p>
+<h2 id="before">Before You Start</h2>
+<ul><li><strong>Turn on 2FA.</strong> OKX asks for your two-factor codes to confirm a new key.</li><li><strong>Check the balance rule.</strong> In some regions OKX requires at least 100 USD in assets before you can create an API key.</li><li><strong>Get the bot's IP address.</strong> In Prometheus, open the Exchange tab, choose OKX and click <strong>Show my IP</strong>. Keep that address handy.</li><li><strong>Pick the account.</strong> You can create the key on your main account or on a sub-account. A sub-account keeps the bot's funds apart from everything else, which makes it easy to see exactly what the bot is working with.</li></ul>
+<h2 id="steps">Create the Key on OKX</h2>
+<ol><li>Log in to OKX on the web, go to your <strong>Profile</strong> and select <strong>API and connections</strong>. (In the app: <strong>Menu</strong> &rarr; scroll down to <strong>API</strong>.)</li><li>Click <strong>Create API key</strong>.</li><li>Enter an <strong>API key name</strong> you will recognise later, such as "Prometheus bot".</li><li>Select the <strong>Account</strong> (main or sub-account) and what the key is <strong>Used for</strong>. The app calls this field <strong>Purpose</strong>.</li><li>Paste the bot's IP into the <strong>IP address allowlist</strong>. OKX accepts up to 20 addresses per key, separated by a comma or a space.</li><li>Under <strong>Permissions</strong>, tick <strong>Read</strong> and <strong>Trade</strong>. Leave <strong>Withdraw</strong> unticked.</li><li>Enter a <strong>passphrase</strong> and write it down (more on this below).</li><li>Confirm with your 2FA codes. OKX then shows the <strong>API key</strong> and <strong>secret key</strong>. Copy both straight into the bot or a password manager.</li></ol>
+<div class="bcta">
+  <h3>Connect OKX once, then let it run</h3>
+  <p>Prometheus AI trades 24/7 on your own OKX account with a trade-only key. One-time $267, lifetime access, a free setup call and a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div>
+<h2 id="perms">Set the Right Permissions</h2>
+<ul><li>✅ <strong>Read</strong>: so the bot can see your balance, open orders and positions.</li><li>✅ <strong>Trade</strong>: so the bot can open and close trades and set leverage on futures.</li><li>❌ <strong>Withdraw</strong>: never. A trading bot has no reason to send crypto anywhere.</li><li>✅ <strong>IP allowlist</strong>: bind the key to the bot's server so a copied key is useless from any other address.</li></ul>
+<p>On some accounts OKX also lists <strong>Transfer</strong>, <strong>Loan</strong> and <strong>Earn</strong>, and it says keys that already had Trade received these automatically. Transfer moves funds between your own OKX accounts, for example from funding to trading. Withdrawals off the exchange need the Withdraw permission, which is exactly why it stays off.</p>
+<h2 id="passphrase">The Passphrase: The Part People Miss</h2>
+<p>Unlike Binance or Bybit, OKX asks for a third credential. The bot needs all three: <strong>API key</strong>, <strong>secret key</strong> and <strong>passphrase</strong>. The passphrase is a password you invent for this key only, and it is sent with every request the bot makes.</p>
+<ul><li>OKX stores only a scrambled (hashed) copy, so it <strong>cannot show or recover it</strong>. If you lose it, delete the key and create a new one.</li><li>It must match exactly, including capitals and symbols. When you paste it, check for a stray space at the end.</li><li>Do not reuse your OKX login password or your email password. Store it in a password manager next to the key.</li></ul>
+<h2 id="connect">Connect the Bot</h2>
+<ol><li>In Prometheus, open the <strong>Exchange</strong> tab and choose <strong>OKX</strong>.</li><li>Paste the <strong>API key</strong>, <strong>secret key</strong> and <strong>passphrase</strong> into their own fields.</li><li>Choose <strong>spot</strong> or <strong>futures</strong>.</li><li>Click <strong>Show my IP</strong> and make sure that exact address is on the key's allowlist. If it isn't, go back to API and connections on OKX, <strong>Edit</strong> the key and add it.</li><li>Save, then start in <strong>demo mode</strong> first so you can confirm the bot reads your balance and behaves as expected before real funds are used.</li></ol>
+<p>If you would rather not do this alone, the free setup call covers it screen by screen.</p>
+<h2 id="futures">Futures Notes</h2>
+<p>OKX controls what you can trade with an account-level setting called <strong>Trading mode</strong>. In <strong>Spot mode</strong> you can trade spot and leverage products only. <strong>Futures mode</strong> adds perpetual futures, delivery futures and options.</p>
+<ul><li>Switch it in the app under <strong>Menu</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Trading mode</strong>, or from the trading page on the website. OKX says the account mode must be set on the web or app and cannot be changed through the API, so the bot cannot do it for you.</li><li>The same screen has <strong>Position mode</strong>: <strong>One-way</strong> (one direction per contract) or <strong>Two-way (Hedge)</strong> (long and short at once). If you are unsure which your setup needs, ask on the setup call.</li><li>Activate futures first, then connect the key. If you switched modes after connecting and futures orders still fail, create a fresh key and reconnect.</li></ul>
+<p>Futures use leverage, which makes losses larger as well as gains. If you are new to them, read <a href="/blog/spot-vs-futures-trading-bot">spot vs futures trading bots</a> before choosing.</p>
+<h2 id="trouble">Troubleshooting Common OKX Errors</h2>
+<table><thead><tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Key worked, now fails with an IP or allowlist error</td><td>The bot's server IP changed</td><td>Click Show my IP again and add the new address to the key's allowlist.</td></tr>
+<tr><td>Passphrase error</td><td>Typo, extra space, or the passphrase of a different key</td><td>Paste it again carefully. If it is lost, delete the key and create a new one.</td></tr>
+<tr><td>Balance shows, but orders are rejected</td><td>Trade permission not ticked</td><td>Edit the key and tick Trade, or create a new key with Read and Trade.</td></tr>
+<tr><td>Spot works, futures orders fail</td><td>Account still in Spot mode</td><td>Switch to Futures mode under Settings &rarr; Trading mode, then retry.</td></tr>
+<tr><td>"API key doesn't exist"</td><td>Key deleted, or created on a regional OKX site that uses a different domain (OKX US, for example, uses us.okx.com)</td><td>Check the key still exists on the OKX site you log in to. If your account is on a regional site, contact support before connecting.</td></tr>
+<tr><td>Key disappeared from your list</td><td>OKX deletes keys with trade permission and no IP bound after 14 days without use</td><td>Create a new key and bind the bot's IP so it doesn't expire this way.</td></tr>
+<tr><td>Environment mismatch error</td><td>A key from OKX's Demo Trading area used on the live account</td><td>Demo keys work only in OKX's demo environment. Create the key from your live account.</td></tr>
+</tbody></table>
+<h2 id="safe">Staying Safe</h2>
+<ul><li>Keep <strong>Withdraw off</strong> on every key you give a bot.</li><li>Always bind an <strong>IP allowlist</strong> and keep <strong>2FA</strong> on your OKX login.</li><li>Use <strong>one key per bot</strong> with a clear name, so you know exactly what to delete.</li><li>Never paste your key, secret or passphrase into a chat, email or screenshot. Real support never needs your OKX password.</li><li>If anything looks wrong, <strong>delete the key</strong> on the API page. Access stops at once, and a key without Withdraw could not have sent your funds anywhere.</li></ul>
+<p>For the wider picture, see <a href="/blog/are-crypto-trading-bots-safe">are crypto trading bots safe?</a> Setting up another exchange? The steps are similar for <a href="/blog/connect-trading-bot-to-binance-api-keys">Binance</a> and <a href="/blog/connect-trading-bot-to-bybit-api">Bybit</a>, minus the passphrase.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Is it safe to connect a trading bot to OKX?</summary><div class="a">It is as safe as the key you create. Give the key Read and Trade only, leave Withdraw off, and bind it to the bot's IP address. A key set up that way can place trades but cannot withdraw crypto from your OKX account, and you can delete it at any time. Trading itself still carries risk of loss.</div></details><details><summary>What OKX API permissions does a trading bot need?</summary><div class="a">Read and Trade. Read lets the bot see balances, orders and history. Trade lets it place and cancel orders and change trading settings. Withdraw is never needed for a trading bot, so leave it off.</div></details><details><summary>What is the OKX API passphrase, and what if I forget it?</summary><div class="a">It is a password you choose for the API key when you create it, and the bot sends it with every request. OKX stores only a scrambled copy, so it cannot show it to you again or recover it. If you lose it, delete the key and create a new one.</div></details><details><summary>Why did my OKX API key stop working or disappear?</summary><div class="a">The two usual causes are an IP change and inactivity. If the bot's server IP changed, add the new IP to the key's allowlist. OKX also deletes keys that have trade or withdraw permission and no IP bound after 14 days without use, so always bind an IP.</div></details><details><summary>Do I need Futures mode to run a futures bot on OKX?</summary><div class="a">Yes. In Spot mode OKX lets you trade spot and leverage products only. Futures mode adds perpetual futures, delivery futures and options. Switch it under Settings, Trading mode on the OKX website or app before you connect the bot.</div></details><details><summary>Can I connect an OKX sub-account instead of my main account?</summary><div class="a">Yes. Select the sub-account when you create the key, and use that sub-account's API key, secret key and passphrase in the bot. Do not mix them with the main account's details. A sub-account keeps the bot's funds separate from the rest of your balance.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/connect-trading-bot-to-kucoin-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to KuCoin</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-binance-api-keys"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Binance</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-bybit-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Bybit</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>

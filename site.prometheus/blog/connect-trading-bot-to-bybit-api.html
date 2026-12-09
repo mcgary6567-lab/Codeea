@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Connect a Trading Bot to Bybit (Safely)</title>
+<meta name="description" content="Step-by-step: how to connect a trading bot to Bybit using API keys — the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta name="keywords" content="connect trading bot to Bybit, Bybit API key trading bot, Bybit API setup, trade-only API key Bybit, Bybit bot connection">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect a Trading Bot to Bybit with API Keys (Safely)">
+<meta property="og:description" content="Step-by-step: how to connect a trading bot to Bybit using API keys — the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-bybit-api.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Connect a Trading Bot to Bybit with API Keys (Safely)">
+<meta name="twitter:description" content="Step-by-step: how to connect a trading bot to Bybit using API keys — the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-bybit-api.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to Bybit with API Keys (Safely)", "description": "Step-by-step: how to connect a trading bot to Bybit using API keys — the exact permissions to enable, what to disable, and how to keep your account safe.", "datePublished": "2026-08-25", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/core-img/og-prometheus.jpg?v=5", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a bot to Bybit?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the API key has trading enabled but withdrawals and transfers disabled and is bound to the bot's IP. In that setup the bot can trade but can never move funds off Bybit. Trading itself still carries a risk of loss."}}, {"@type": "Question", "name": "What Bybit API permissions does a bot need?", "acceptedAnswer": {"@type": "Answer", "text": "A Read-Write key with the trading permissions for your market: Orders and Positions for derivatives, and spot Trade if you trade spot. Leave everything under Assets off, including withdrawals and transfers, and bind the key to the bot's IP."}}, {"@type": "Question", "name": "Can a leaked Bybit API key drain my account?", "acceptedAnswer": {"@type": "Answer", "text": "Not if transfers and withdrawals are disabled on that key — it can only place trades. Bind it to the bot's IP and delete it if you're ever unsure."}}, {"@type": "Question", "name": "How do I create a Bybit API key for a trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "On the Bybit website, click the person icon, choose API, click Create New Key and pick System-generated API Keys. Set it to Read-Write, bind the bot's IP, tick only the trading permissions, submit with your 2FA code, and copy the key and secret into the bot."}}, {"@type": "Question", "name": "What's the difference between Bybit unified and classic API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Most Bybit accounts are now Unified Trading Accounts, where one key can cover spot and derivatives. Older classic accounts group the permission boxes by product instead, so the screen looks a little different. Either way, grant only trading permissions and never withdrawals or transfers."}}, {"@type": "Question", "name": "Can I create a Bybit API key in the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Bybit says API keys can only be created on the Bybit website. New accounts may also have to wait up to 48 hours after registration before they can create one."}}, {"@type": "Question", "name": "Why did my Bybit API key stop working?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the bot's server IP changed, a key without an IP bound reached its expiry date, or your account password was changed. Check the key in API Management, add the new IP from Show my IP, or create a fresh IP-bound key."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to Bybit", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Connect a Trading Bot to Bybit with API Keys","description":"Create a trade-only Bybit API key with withdrawals and transfers disabled and bound to your bot's IP, then connect it to your trading bot.","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"A Bybit account with Google Authenticator 2FA"},{"@type":"HowToTool","name":"Your trading bot (e.g. Prometheus AI)"}],"step":[{"@type":"HowToStep","name":"Create the API key","text":"On the Bybit website, click the person icon, choose API, click Create New Key and choose System-generated API Keys. Name the key and set it to Read-Write.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api"},{"@type":"HowToStep","name":"Set the right permissions","text":"Bind the key to your bot's IP, tick only the trading permissions (Orders and Positions, plus spot Trade if needed), and leave everything under Assets off, including withdrawals and transfers. Submit with your 2FA code and copy the key and secret.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api"},{"@type":"HowToStep","name":"Connect the bot","text":"Paste the API key and secret into your bot, select Bybit and your market, and save. Start in demo mode first.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">How-To</span>
+  <h1>How to Connect a Trading Bot to Bybit with API Keys (Safely)</h1>
+  <div class="bmeta"><span>📅 August 25, 2026</span><span>🔄 Updated December 8, 2026</span><span>⏱ 8 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HOW-TO"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g transform="translate(240,150)" fill="none" stroke="#ea6a0c" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#ea6a0c"/><line x1="26" y1="0" x2="120" y2="0"/><rect x="118" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/><rect x="140" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/></g><text x="470" y="158" fill="#0ea5a5" font-family="Poppins,Arial,sans-serif" font-size="26" font-weight="800">Bybit</text><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">HOW-TO</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Connecting a bot to Bybit takes about ten minutes, and the safety comes down to one setting: what the API key is allowed to do. Enable trading, leave withdrawals and transfers off, bind the key to your bot's IP, and a leaked key can't move your balance. Below: the current Bybit menus, step by step, and fixes for the most common errors.</p>
+  <div class="keytake">On Bybit, create a <b>Read-Write</b> key with <b>only the trading permissions</b> ticked, <b>nothing under Assets</b> (no withdrawals, no transfers), and <b>bound to the bot's IP</b>. A stolen key then still can't move your funds.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what">What the key does</a></li><li><a href="#before">Before you start</a></li><li><a href="#steps">Create the key</a></li><li><a href="#perms">The right permissions</a></li><li><a href="#connect">Connect the bot</a></li><li><a href="#example">A worked example</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#safe">Staying safe</a></li><li><a href="#who">Who this guide is for</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="what">What a Bybit API Key Does</h2>
+<p>An API key lets a bot read your balance and place and manage orders on your Bybit account through Bybit's official interface: the same actions you'd take in the app, automated. It never exposes your password, and with the right permissions it can't withdraw or transfer your funds.</p><p>That is the point of a <a href="/blog/non-custodial-crypto-trading-bot">non-custodial</a> bot: your money stays on Bybit, in your name, and the bot only trades.</p>
+<h2 id="before">Before You Start</h2>
+<ul><li><strong>Use the website, not the app.</strong> Bybit says API keys can only be created on the Bybit website; there is no option in the Bybit app.</li><li><strong>New account? Wait 48 hours.</strong> Bybit may block API key creation for the first 48 hours after registration as a risk control.</li><li><strong>Set up Google Authenticator 2FA.</strong> Bybit asks for the code when you submit the key.</li><li><strong>Open derivatives first if you want futures.</strong> Visit Bybit's derivatives trading page once and complete any steps it asks for before you create the key. Not sure you need futures? See <a href="/blog/spot-vs-futures-trading-bot">spot vs futures trading bots</a>.</li><li><strong>Check your region.</strong> Bybit is not available in some countries, including the United States (see the region section below).</li><li><strong>Have the bot's IP ready.</strong> In the Prometheus app, open the <strong>Exchange</strong> tab and press <strong>Show my IP</strong>.</li></ul>
+<h2 id="steps">Create the Key on Bybit</h2>
+<ol><li>Log in on the Bybit website, click the person icon at the top right and choose <strong>API</strong>. This opens the API Management page.</li><li>Click <strong>Create New Key</strong> and choose <strong>System-generated API Keys</strong>.</li><li>Choose the option for your own API use (shown as <strong>API Transaction</strong>) and give the key a name such as “Prometheus”. The other option, <strong>Connect to Third-Party Applications</strong>, is only for apps in Bybit's drop-down list.</li><li>Set the key to <strong>Read-Write</strong>. A Read-Only key can see your balance but can't place orders.</li><li>For IP access, choose the option that only allows the IPs you list, and paste the IP from Show my IP.</li><li>Tick the permissions in the next section, click <strong>Submit</strong>, and enter your Google Authenticator code.</li><li>Copy the <strong>API key</strong> and <strong>secret</strong> straight away and store them safely. If you lose the secret, delete the key and create a new one.</li></ol>
+<div class="bcta">
+  <h3>Let the bots trade while you don't</h3>
+  <p>Prometheus runs a managed, risk-controlled strategy 24/7 on your own exchange — non-custodial, with a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div><h2 id="perms">Set the Right Permissions</h2>
+<p>Bybit groups permissions into sections, and the exact labels shift a little between account types. The rule doesn't change: tick what trades, leave off anything that moves money.</p>
+<table><thead><tr><th>Permission area</th><th>Setting</th><th>Why</th></tr></thead><tbody><tr><td><strong>Unified Trading: Orders, Positions</strong></td><td>On</td><td>Lets the bot open, manage and close derivatives (contract) positions</td></tr><tr><td><strong>Unified Trading: spot Trade</strong></td><td>On if you trade spot</td><td>Lets the bot place spot orders</td></tr><tr><td><strong>Assets: Wallet (Account Transfer, Subaccount Transfer, Withdrawal)</strong></td><td>Off</td><td>These move money; a bot never needs them</td></tr><tr><td><strong>Assets: Exchange, plus Earn, P2P and the rest</strong></td><td>Off</td><td>Not needed for trading</td></tr><tr><td><strong>IP restriction</strong></td><td>Bot's IP only</td><td>A leaked key is useless anywhere else</td></tr></tbody></table>
+<p>Binding the IP has a second benefit. Bybit's API documentation says an expiry date applies to keys with no IP bound, or after the account password changes. An IP-bound key avoids the first case, so it won't quietly stop working on a fixed date.</p>
+<h2 id="connect">Connect the Bot</h2>
+<p>In the Prometheus app, open the <strong>Exchange</strong> tab, select Bybit and your market (spot or futures), paste the key and secret, and save.</p><p>Run in demo mode first and watch a few trades open and close, so you can confirm the position size and stop-loss behave the way you expect. When you go live, start small: you can begin with about $100 of your own trading funds, and they never leave your Bybit account.</p>
+<h2 id="example">A Worked Example</h2>
+<p>Say you hold $400 USDT in your Bybit Unified Trading Account. The bot uses fixed position sizing of $40 per trade with a stop-loss 2.5% from entry.</p><ul><li><strong>Planned loss at the stop:</strong> 2.5% of $40 = <strong>$1.00</strong>.</li><li><strong>Fees:</strong> at an illustrative 0.1% per side, about $0.04 to enter and $0.04 to exit, roughly <strong>$0.08</strong> a round trip. Check Bybit's fee page for your actual rate.</li><li><strong>Slippage:</strong> in a fast market a stop can fill a little past its price, so plan for slightly more than $1.08.</li></ul><p>Now the security side. With Assets permissions off and the IP bound, someone who copied that key could not withdraw the $400, transfer it to a sub-account, or send it to another user. Deleting the key in API Management cuts off access immediately.</p>
+<h2 id="troubleshooting">Troubleshooting: When the Connection Fails</h2>
+<h3>The bot's IP changed</h3>
+<p>If a key that worked stops working, the bot's server IP has likely changed. Press <strong>Show my IP</strong> again, then edit the key's IP list in Bybit's API Management and add the new address. If Bybit won't let you change it, delete the key and create a new one.</p>
+<h3>Futures not activated</h3>
+<p>Futures trading fails if derivatives aren't open on your account or the key lacks the Orders and Positions permissions. Activate derivatives trading on Bybit first, then make sure those boxes are ticked. If you added futures after creating the key and it still fails, create a new key.</p>
+<h3>Wrong permission</h3>
+<p>The most common slip is a Read-Only key, or a key with spot ticked when the bot is set to futures (or the other way round). Match the key to the market you picked. Never tick withdrawals or transfers to make an error go away.</p>
+<h3>Key expired or password changed</h3>
+<p>A key without an IP bound reaches an expiry date, and changing your Bybit password can affect existing keys. Check the key's status in API Management and create a fresh, IP-bound key if needed.</p>
+<h3>Region block</h3>
+<p>Bybit does not serve users in the United States and some other countries. US users can connect Binance.US instead; Binance.com users in the US must use Binance.US, which is spot only in the app. Kraken and Coinbase are other options; see <a href="/blog/connect-trading-bot-to-coinbase-api">how to connect a bot to Coinbase</a>.</p>
+<h2 id="safe">Staying Safe</h2>
+<ul><li>Keep <strong>withdrawals and transfers disabled</strong> on the key, always.</li><li>Use <strong>IP binding</strong> and Google Authenticator <strong>2FA</strong>.</li><li>Never paste the secret into email, chat or a screenshot.</li><li>Delete the key instantly if anything looks wrong. Access is revoked at once, and funds were never at withdrawal risk.</li></ul>
+<h2 id="who">Who This Guide Is For</h2>
+<p><strong>It is for</strong> Bybit users connecting a trading bot for the first time, and anyone who wants to check that an existing key is set up safely.</p><p><strong>It is not for</strong> people in countries Bybit doesn't serve, including the US, or anyone whose bot asks for withdrawal or transfer rights (walk away from that one). And since every bot takes losing trades, it is not for money you can't afford to lose.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Is it safe to connect a bot to Bybit?</summary><div class="a">Yes, if the API key has trading enabled but withdrawals and transfers disabled and is bound to the bot's IP. In that setup the bot can trade but can never move funds off Bybit. Trading itself still carries a risk of loss.</div></details><details><summary>What Bybit API permissions does a bot need?</summary><div class="a">A Read-Write key with the trading permissions for your market: Orders and Positions for derivatives, and spot Trade if you trade spot. Leave everything under Assets off, including withdrawals and transfers, and bind the key to the bot's IP.</div></details><details><summary>Can a leaked Bybit API key drain my account?</summary><div class="a">Not if transfers and withdrawals are disabled on that key — it can only place trades. Bind it to the bot's IP and delete it if you're ever unsure.</div></details><details><summary>How do I create a Bybit API key for a trading bot?</summary><div class="a">On the Bybit website, click the person icon, choose API, click Create New Key and pick System-generated API Keys. Set it to Read-Write, bind the bot's IP, tick only the trading permissions, submit with your 2FA code, and copy the key and secret into the bot.</div></details><details><summary>What's the difference between Bybit unified and classic API keys?</summary><div class="a">Most Bybit accounts are now Unified Trading Accounts, where one key can cover spot and derivatives. Older classic accounts group the permission boxes by product instead, so the screen looks a little different. Either way, grant only trading permissions and never withdrawals or transfers.</div></details><details><summary>Can I create a Bybit API key in the app?</summary><div class="a">No. Bybit says API keys can only be created on the Bybit website. New accounts may also have to wait up to 48 hours after registration before they can create one.</div></details><details><summary>Why did my Bybit API key stop working?</summary><div class="a">Usually the bot's server IP changed, a key without an IP bound reached its expiry date, or your account password was changed. Check the key in API Management, add the new IP from Show my IP, or create a fresh IP-bound key.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/connect-trading-bot-to-binance-api-keys"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Binance</b></a><a class="brel__card" href="/blog/are-crypto-trading-bots-safe"><span>Are Crypto Trading Bot</span><b>Are Crypto Trading Bots Safe?</b></a><a class="brel__card" href="/blog/non-custodial-crypto-trading-bot"><span>Non-Custodial Crypto T</span><b>Non-Custodial Crypto Trading Bots</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>
