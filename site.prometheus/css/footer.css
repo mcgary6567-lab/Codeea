@@ -44,3 +44,5 @@ footer.pf address{margin:0}
 /* Phones: bigger tap areas for footer links */
 @media (max-width:640px){.pf ul a,.pf__contact a,.pf__bar a{display:inline-block;padding:7px 0}
 .pf ul{gap:2px}}
+/* Trustpilot badge (footer, review, pricing, homepage) */
+.tp{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:32px;font-size:13.5px;line-height:1.4;color:inherit;text-decoration:none}.tp:hover span:last-child{text-decoration:underline}.tp__stars{color:#00b67a;font-size:16px;letter-spacing:1px;line-height:1}.tp__stars i{font-style:normal;color:#6b7684}.tp b{font-weight:700}.pf__brand .tp{margin:4px 0 14px;color:#c9d3de}
