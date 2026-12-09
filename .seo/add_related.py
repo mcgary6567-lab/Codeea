@@ -19,6 +19,8 @@ LINKS = {
     'ai-tools-solo-ad-marketing': ['subject-lines-for-solo-ads', 'email-swipe-templates', 'ab-testing-solo-ads'],
     'best-autoresponders-solo-ads': ['follow-up-email-sequence', 'funnel-build-for-solo-ads', 'clickmagick-solo-ad-tracking'],
     'solo-ads-vs-facebook-ads': ['are-solo-ads-worth-it', 'email-traffic-affiliate-funnels', 'solo-ads-cost'],
+    'solo-ads-2027': ['what-are-solo-ads', 'are-solo-ads-worth-it', 'how-to-run-a-solo-ad-campaign', 'best-autoresponders-solo-ads'],
+    'solo-ads-budget-2027': ['solo-ads-cost', 'solo-ad-roi', 'scaling-solo-ads', 'how-to-run-a-solo-ad-campaign'],
     'how-to-run-a-solo-ad-campaign': ['solo-ad-mistakes', 'funnel-build-for-solo-ads', 'follow-up-email-sequence', 'are-solo-ads-worth-it'],
     'solo-ads-for-ecommerce': ['best-niches-for-solo-ads', 'are-solo-ads-worth-it', 'solo-ads-vs-facebook-ads', 'what-are-solo-ads'],
 }
