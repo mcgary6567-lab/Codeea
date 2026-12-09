@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Connect a Trading Bot to KuCoin with API Keys (Safely)</title>
+<meta name="description" content="Step-by-step: create a KuCoin API key for a trading bot, choose General plus Spot or Futures, leave Withdrawal off, set the passphrase and IP restriction.">
+<meta name="keywords" content="connect trading bot to KuCoin, KuCoin API key trading bot, KuCoin API passphrase, KuCoin API setup, KuCoin trade-only API key">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect a Trading Bot to KuCoin with API Keys (Safely)">
+<meta property="og:description" content="Step-by-step: create a KuCoin API key for a trading bot, choose General plus Spot or Futures, leave Withdrawal off, set the passphrase and IP restriction.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-kucoin-api.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Connect a Trading Bot to KuCoin with API Keys (Safely)">
+<meta name="twitter:description" content="Step-by-step: create a KuCoin API key for a trading bot, choose General plus Spot or Futures, leave Withdrawal off, set the passphrase and IP restriction.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-kucoin-api.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to KuCoin with API Keys (Safely)", "description": "Step-by-step: create a KuCoin API key for a trading bot, choose General plus Spot or Futures, leave Withdrawal off, set the passphrase and IP restriction.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/og/connect-trading-bot-to-kucoin-api.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a trading bot to KuCoin?", "acceptedAnswer": {"@type": "Answer", "text": "It is as safe as the key you create. Tick General and the trading permissions the bot needs, leave Withdrawal and transfer permissions off, and turn on IP restriction. A key set up that way can trade but cannot withdraw your crypto, and you can delete it at any time. Trading itself still carries risk of loss."}}, {"@type": "Question", "name": "Which KuCoin API permissions does a trading bot need?", "acceptedAnswer": {"@type": "Answer", "text": "General, which is read-only, plus Spot for spot trading or Futures for futures trading. Leave Margin off unless your strategy uses it, and never tick Withdrawal or the transfer permissions."}}, {"@type": "Question", "name": "What is the KuCoin API passphrase? Is it my trading password?", "acceptedAnswer": {"@type": "Answer", "text": "No. The API passphrase is a separate password you choose when you create the key, and the bot needs it together with the API key and secret. KuCoin cannot recover it, so if you lose it you must create a new key."}}, {"@type": "Question", "name": "Why was my KuCoin API key deleted?", "acceptedAnswer": {"@type": "Answer", "text": "KuCoin automatically deletes keys with spot, margin or futures permissions that have no IP restriction after 30 days of inactivity. Keys with an IP restriction, or with General permission only, do not expire this way. Create a new key and add the bot's IP."}}, {"@type": "Question", "name": "Should I choose API-Based Trading or Link Third-Party Apps?", "acceptedAnswer": {"@type": "Answer", "text": "For a bot you connect by pasting a key, secret and passphrase, choose API-Based Trading. Link Third-Party Apps is for apps you pick from KuCoin's own list, and KuCoin does not support withdrawals through that option."}}, {"@type": "Question", "name": "Can I connect a KuCoin sub-account to my bot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. KuCoin says each sub-account must create its own API key, and keys from the master account cannot be used to trade for a sub-account. Create the key from the sub-account's page and use its key, secret and passphrase in the bot."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to KuCoin", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Connect a Trading Bot to KuCoin with API Keys", "description": "Create a KuCoin API key with General and trading permissions, Withdrawal and transfers off, an IP restriction and a passphrase, then connect it to your trading bot.", "totalTime": "PT10M", "tool": [{"@type": "HowToTool", "name": "A KuCoin account with a trading password and 2FA set up"}, {"@type": "HowToTool", "name": "Your trading bot (e.g. Prometheus AI)"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Copy the bot's IP address", "text": "In Prometheus, open the Exchange tab, choose KuCoin and click Show my IP. Copy the address for the key's IP restriction.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 2, "name": "Enable futures first if you need it", "text": "If you plan to trade futures, enable futures trading on your KuCoin account before you create the key.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 3, "name": "Open API Management", "text": "Log in at kucoin.com, click your avatar, select API Management and click Create API.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 4, "name": "Choose API-Based Trading", "text": "In the pop-up, choose API-Based Trading, then enter an API name and an API passphrase. Write the passphrase down.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 5, "name": "Set permissions and IP restriction", "text": "Tick General plus Spot, and Futures if you trade futures. Leave Withdrawal and any transfer permissions off. Turn on IP restriction and add the bot's IP.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 6, "name": "Complete security verification", "text": "Enter your trading password, email verification code and Google 2FA or SMS code, confirm, then copy the API key and secret.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}, {"@type": "HowToStep", "position": 7, "name": "Connect the bot", "text": "Paste the API key, secret and passphrase into the bot, choose spot or futures, save, and start in demo mode first to confirm everything works.", "url": "https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">How-To</span>
+  <h1>How to Connect a Trading Bot to KuCoin with API Keys (Safely)</h1>
+  <div class="bmeta"><span>📅 December 8, 2026</span><span>⏱ 7 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="How-to: connect a trading bot to KuCoin"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g transform="translate(240,150)" fill="none" stroke="#ea6a0c" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#ea6a0c"/><line x1="26" y1="0" x2="120" y2="0"/><rect x="118" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/><rect x="140" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/></g><text x="470" y="158" fill="#0ea5a5" font-family="Poppins,Arial,sans-serif" font-size="26" font-weight="800">KuCoin</text><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">HOW-TO</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Connecting a trading bot to KuCoin takes about ten minutes. You create an API key in API Management, tick only the trading permissions the bot needs, restrict it to the bot's IP address, and paste three things into the bot: the API key, the secret and the passphrase you choose. Here is each step, what to leave switched off, and how to fix the errors that come up most.</p>
+  <div class="keytake">On KuCoin, choose <b>API-Based Trading</b>, tick <b>General + Spot</b> (and <b>Futures</b> if you trade futures), leave <b>Withdrawal</b> and transfer permissions off, and turn on <b>IP restriction</b>. Write down the <b>passphrase</b>: KuCoin can't recover it.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what">What the key does</a></li><li><a href="#before">Before you start</a></li><li><a href="#steps">Create the key</a></li><li><a href="#perms">The right permissions</a></li><li><a href="#passphrase">The passphrase</a></li><li><a href="#connect">Connect the bot</a></li><li><a href="#futures">Futures notes</a></li><li><a href="#trouble">Troubleshooting</a></li><li><a href="#safe">Staying safe</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="what">What a KuCoin API Key Does</h2>
+<p>An API key lets software act on your KuCoin account through KuCoin's official interface. Your login password stays with you, and the key can only do what its permissions allow. KuCoin's documentation describes them like this:</p>
+<ul><li><strong>General</strong>: read-only. Query account information, statements and orders. It cannot place orders or withdraw.</li><li><strong>Spot</strong>, <strong>Margin</strong> and <strong>Futures</strong>: place and cancel orders in that market.</li><li><strong>Withdrawal</strong>: withdraw assets. KuCoin only allows it with IP restriction on.</li><li><strong>Transfer</strong> and <strong>FlexTransfers</strong>: move assets by API. KuCoin warns that API transfers skip email and Google verification.</li></ul>
+<p>A trading bot needs General plus one or two trading permissions, nothing more. That is how a <a href="/blog/non-custodial-crypto-trading-bot">non-custodial bot</a> works: the money stays in your KuCoin account, and the bot can only trade it.</p>
+<h2 id="before">Before You Start</h2>
+<ul><li><strong>Set a trading password and 2FA.</strong> KuCoin asks for your trading password, an email code and a Google 2FA or SMS code to create a key.</li><li><strong>Get the bot's IP address.</strong> In Prometheus, open the Exchange tab, choose KuCoin and click <strong>Show my IP</strong>.</li><li><strong>Enable futures first</strong> if you plan to trade them (see Futures notes below).</li><li><strong>Pick the account.</strong> You can use your main account or a sub-account. KuCoin says each sub-account must create its own API key, from the sub-account's page (<strong>Configure</strong> &rarr; <strong>View API</strong> &rarr; <strong>Create API</strong>); master account keys can't trade for a sub-account.</li></ul>
+<h2 id="steps">Create the Key on KuCoin</h2>
+<ol><li>Log in at kucoin.com, click your <strong>avatar</strong> and select <strong>API Management</strong>.</li><li>Click <strong>Create API</strong>.</li><li>In the pop-up, choose <strong>API-Based Trading</strong>. (<strong>Link Third-Party Apps</strong> is for apps picked from KuCoin's own list.)</li><li>Enter an <strong>API name</strong> you will recognise, such as "Prometheus bot", and an <strong>API passphrase</strong>. Write the passphrase down.</li><li>Set the permissions and turn on <strong>IP restriction</strong> with the bot's IP (details below).</li><li>Complete the security check: <strong>trading password</strong>, <strong>email verification code</strong>, and <strong>Google 2FA</strong> or <strong>SMS code</strong>.</li><li>Confirm. Copy the <strong>API key</strong> and <strong>secret</strong> straight into the bot or a password manager.</li></ol>
+<div class="bcta">
+  <h3>Connect KuCoin once, then let it run</h3>
+  <p>Prometheus AI trades 24/7 on your own KuCoin account with a trade-only key. One-time $267, lifetime access, a free setup call and a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div>
+<h2 id="perms">Set the Right Permissions</h2>
+<ul><li>✅ <strong>General</strong>: so the bot can read balances and orders.</li><li>✅ <strong>Spot</strong>: for spot trading. The form may label it "Spot Trading".</li><li>✅ <strong>Futures</strong>: only if you will run futures.</li><li>➖ <strong>Margin</strong>: leave off unless your setup uses margin trading.</li><li>❌ <strong>Withdrawal</strong>, <strong>Transfer</strong> and <strong>FlexTransfers</strong>: never. A trading bot has no reason to move funds.</li><li>❌ <strong>Earn</strong> and <strong>LeadtradeFutures</strong> (copy-trading leads): not needed.</li><li>✅ <strong>IP restriction</strong>: on, with the bot's IP.</li></ul>
+<p>Turning on IP restriction does not switch on withdrawals. It only means the key works from the addresses you list, which is exactly what you want.</p>
+<h2 id="passphrase">The Passphrase: The Part People Miss</h2>
+<p>KuCoin keys have three parts, and the bot needs all of them: <strong>API key</strong>, <strong>secret</strong> and <strong>passphrase</strong>. The passphrase is a password you invent while creating the key. It is <strong>not</strong> your login password or your trading password, and you should not reuse either.</p>
+<ul><li>KuCoin says the key, secret and passphrase can't be recovered once lost. If you forget the passphrase, delete the key and make a new one.</li><li>It must match exactly, including capitals and symbols. Watch for a stray space when you paste.</li><li>Keep it in a password manager next to the key and secret.</li></ul>
+<h2 id="connect">Connect the Bot</h2>
+<ol><li>In Prometheus, open the <strong>Exchange</strong> tab and choose <strong>KuCoin</strong>.</li><li>Paste the <strong>API key</strong>, <strong>secret</strong> and <strong>passphrase</strong> into their own fields.</li><li>Choose <strong>spot</strong> or <strong>futures</strong>.</li><li>Click <strong>Show my IP</strong> and check that exact address is in the key's IP restriction list on KuCoin.</li><li>Save, then start in <strong>demo mode</strong> to confirm the bot reads your balance and behaves as expected before real funds are used.</li></ol>
+<p>Prefer help? The free setup call walks through it with you.</p>
+<h2 id="futures">Futures Notes</h2>
+<ul><li><strong>Enable futures on the account first.</strong> Open Futures on KuCoin and follow the prompt to enable futures trading. KuCoin says users in restricted countries and regions can't enable it.</li><li><strong>Then create the key with Futures ticked.</strong> If you made the key before enabling futures, or forgot the Futures permission, create a new key and reconnect.</li><li><strong>Put margin where futures trade.</strong> On a classic KuCoin account, futures use a separate Futures account, so transfer the funds you want the bot to use into it.</li><li><strong>Unified Account.</strong> If you upgraded to KuCoin's Unified Account, its help centre says the Unified Account option must be selected when you create the key, or API trading under that account won't work. Check with support which account type your setup expects.</li></ul>
+<p>Futures use leverage, which makes losses larger as well as gains. New to them? Read <a href="/blog/spot-vs-futures-trading-bot">spot vs futures trading bots</a> first.</p>
+<h2 id="trouble">Troubleshooting Common KuCoin Errors</h2>
+<table><thead><tr><th>What you see</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>400006 "The IP address is not on the API whitelist"</td><td>The bot's server IP changed</td><td>Click Show my IP again and add the new address to the key's IP restriction.</td></tr>
+<tr><td>400004 "KC-API-PASSPHRASE error"</td><td>Typo, extra space, or another key's passphrase</td><td>Paste it again carefully. If it is lost, delete the key and create a new one.</td></tr>
+<tr><td>400007 "Access Denied" (insufficient permissions)</td><td>Spot or Futures permission missing</td><td>Create a new key with General plus the trading permission you need.</td></tr>
+<tr><td>400003 "KC-API-KEY does not exist"</td><td>Key deleted, or copied wrongly</td><td>Check API Management. Keys with trading permission and no IP restriction are deleted after 30 days of inactivity.</td></tr>
+<tr><td>Spot works, futures orders fail</td><td>Futures not enabled, no funds in the Futures account, or key made before futures</td><td>Enable futures, move funds in, then create a new key with Futures ticked.</td></tr>
+<tr><td>40010 "Unavailable to place orders" (restricted region)</td><td>KuCoin limits accounts in some countries and regions</td><td>A bot can't change this. Use another supported exchange such as OKX, Bybit or Binance where available to you.</td></tr>
+</tbody></table>
+<h2 id="safe">Staying Safe</h2>
+<ul><li>Keep <strong>Withdrawal and transfer permissions off</strong> on every bot key.</li><li>Always use <strong>IP restriction</strong>; it also stops the 30-day inactivity deletion.</li><li>Use <strong>one key per bot</strong> with a clear name, so you know what to delete.</li><li>Never share your key, secret or passphrase in a chat, email or screenshot. KuCoin itself warns not to disclose your API key.</li><li>If anything looks wrong, <strong>delete the key</strong> in API Management. Access stops at once.</li></ul>
+<p>For more, see <a href="/blog/are-crypto-trading-bots-safe">are crypto trading bots safe?</a> The same idea applies on <a href="/blog/connect-trading-bot-to-bybit-api">Bybit</a> and <a href="/blog/connect-trading-bot-to-binance-api-keys">Binance</a>, just without a passphrase.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Is it safe to connect a trading bot to KuCoin?</summary><div class="a">It is as safe as the key you create. Tick General and the trading permissions the bot needs, leave Withdrawal and transfer permissions off, and turn on IP restriction. A key set up that way can trade but cannot withdraw your crypto, and you can delete it at any time. Trading itself still carries risk of loss.</div></details><details><summary>Which KuCoin API permissions does a trading bot need?</summary><div class="a">General, which is read-only, plus Spot for spot trading or Futures for futures trading. Leave Margin off unless your strategy uses it, and never tick Withdrawal or the transfer permissions.</div></details><details><summary>What is the KuCoin API passphrase? Is it my trading password?</summary><div class="a">No. The API passphrase is a separate password you choose when you create the key, and the bot needs it together with the API key and secret. KuCoin cannot recover it, so if you lose it you must create a new key.</div></details><details><summary>Why was my KuCoin API key deleted?</summary><div class="a">KuCoin automatically deletes keys with spot, margin or futures permissions that have no IP restriction after 30 days of inactivity. Keys with an IP restriction, or with General permission only, do not expire this way. Create a new key and add the bot's IP.</div></details><details><summary>Should I choose API-Based Trading or Link Third-Party Apps?</summary><div class="a">For a bot you connect by pasting a key, secret and passphrase, choose API-Based Trading. Link Third-Party Apps is for apps you pick from KuCoin's own list, and KuCoin does not support withdrawals through that option.</div></details><details><summary>Can I connect a KuCoin sub-account to my bot?</summary><div class="a">Yes. KuCoin says each sub-account must create its own API key, and keys from the master account cannot be used to trade for a sub-account. Create the key from the sub-account's page and use its key, secret and passphrase in the bot.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/connect-trading-bot-to-okx-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to OKX</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-binance-api-keys"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Binance</b></a><a class="brel__card" href="/blog/connect-trading-bot-to-bybit-api"><span>How to Connect a Tradi</span><b>Connect a Trading Bot to Bybit</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>
