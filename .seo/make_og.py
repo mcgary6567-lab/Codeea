@@ -36,6 +36,7 @@ LABELS = {
     'best-solo-ads-vendors.html': 'Vendor comparison',
     'udimi-alternative.html': 'Vendor comparison',
     'igor-solo-ads-alternative.html': 'Vendor comparison',
+    '10dollarsoloads-alternative.html': 'Vendor comparison',
     'petar-solo-ads-alternative.html': 'Vendor comparison',
     'ihsan-solo-ads-review.html': 'Honest review',
     'privacy.html': 'Policy',

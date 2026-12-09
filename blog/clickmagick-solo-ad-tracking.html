@@ -41,7 +41,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "author": {"@type": "Person", "@id": "https://ihsansoloads.com/about#ihsan", "name": "Ihsan", "url": "https://ihsansoloads.com/about", "jobTitle": "Founder, Ihsan Solo Ads"},
   "publisher": {"@type": "Organization", "name": "Ihsan Solo Ads", "logo": {"@type": "ImageObject", "url": "https://ihsansoloads.com/images/logo.svg"}, "url": "https://ihsansoloads.com/"},
   "datePublished": "2026-04-26",
-  "dateModified": "2026-05-11",
+  "dateModified": "2026-12-09",
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://ihsansoloads.com/blog/clickmagick-solo-ad-tracking"},
   "image": {"@type": "ImageObject", "url": "https://ihsansoloads.com/images/og/blog-clickmagick-solo-ad-tracking.jpg"}
 }
@@ -130,7 +130,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="section">
   <article class="article">
     <div class="meta">
-      <span>By Ihsan</span> · <span><time datetime="2026-04-26">April 26, 2026</time></span> · <span class="la-updated">Updated <time datetime="2026-05-11">May 11, 2026</time></span> · <span>8 min read</span>
+      <span>By Ihsan</span> · <span><time datetime="2026-04-26">April 26, 2026</time></span> · <span class="la-updated">Updated <time datetime="2026-12-09">December 9, 2026</time></span> · <span>8 min read</span>
     </div>
 
     <p>Most affiliates ordering solo ads have one tracking number — the click count the vendor sent them. That number is mostly useless, because it tells you what the vendor wants you to know, not what actually happened. Independent tracking is non-negotiable if you want to spend $200+ on solo ads.</p>
@@ -208,6 +208,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li>Tagged opt-ins in autoresponder: ___</li>
     </ul>
     <p>Healthy ratios: tracker should show within 5–10% of vendor count. Opt-in rate should be 30–45% on a tight squeeze.</p>
+
+    <h2 id="track-each-lead">How to track each lead's click, not just totals</h2>
+    <p>Totals tell you whether a vendor delivered. To know which click became which subscriber, and later which buyer, carry an ID from the click all the way into your list:</p>
+    <ol>
+      <li><strong>Add sub-IDs to your tracking link.</strong> Most trackers, ClickMagick included, let you add extra values to a link. Put the vendor's name in one and the swipe version in another, so every click is labelled.</li>
+      <li><strong>Pass the click ID to your opt-in page.</strong> Set the tracker to add the click ID (or your sub-ID) to the page address, for example <code>?cid=…</code>.</li>
+      <li><strong>Save it with the lead.</strong> Put a hidden field in your opt-in form that reads that value, and map it to a custom field or tag in your autoresponder. Now each subscriber carries the click that brought them.</li>
+      <li><strong>Count opt-ins and sales in the tracker.</strong> Add the tracker's conversion code (pixel or postback) to your thank-you page for opt-ins and to the order confirmation page for sales.</li>
+      <li><strong>Read it per vendor.</strong> After 30 days, filter by the vendor sub-ID: clicks, opt-ins, sales and money in, per vendor and per swipe.</li>
+    </ol>
+    <p>If your page builder cannot read URL values into a hidden field, use one tracking link and one autoresponder tag per vendor. It is less detailed, but still tells you which vendor's leads buy.</p>
 
     <h2>Red flags to watch for</h2>
 
@@ -310,6 +321,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/udimi-alternative">vs Udimi</a></li>
           <li><a href="/petar-solo-ads-alternative">vs Petar Solo Ads</a></li>
           <li><a href="/igor-solo-ads-alternative">vs Igor Solo Ads</a></li>
+          <li><a href="/10dollarsoloads-alternative">vs 10DollarSoloAds</a></li>
           <li><a href="/best-solo-ads-vendors">Best Vendors 2026</a></li>
           <li><a href="/solo-ads-industry-stats">Industry Stats</a></li>
         </ul>
