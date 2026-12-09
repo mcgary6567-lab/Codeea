@@ -22,13 +22,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css?v=2">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to Binance with API Keys (Safely)", "description": "Step-by-step: how to connect a trading bot to Binance using API keys — with the exact permissions to enable, what to disable, and how to keep your account safe.", "datePublished": "2026-08-25", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/core-img/og-prometheus.jpg?v=5", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a trading bot to Binance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you create a trade-only API key with withdrawals disabled and access restricted to your bot's IP. In that setup the bot can place trades but can never withdraw your funds, so even a leaked key can't drain your account. Trading itself still carries a risk of loss."}}, {"@type": "Question", "name": "What Binance API permissions does a trading bot need?", "acceptedAnswer": {"@type": "Answer", "text": "Enable Reading, Enable Spot & Margin Trading, and Enable Futures only if you trade futures. Leave Enable Withdrawals off and restrict access to the bot's IP. That's everything a bot needs to trade and nothing it needs to move money out."}}, {"@type": "Question", "name": "Can someone steal my crypto with my API key?", "acceptedAnswer": {"@type": "Answer", "text": "Not if withdrawals are disabled on that key — it can only trade, not transfer funds off Binance. Never enable withdrawal permission for a bot, and delete any key you're unsure about."}}, {"@type": "Question", "name": "How do I create a Binance API key for a trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "Go to Profile, Account, API Management, click Create API, choose System-generated, name the key and confirm with 2FA. Then click Edit restrictions, restrict access to your bot's IP, tick Enable Spot & Margin Trading (and Enable Futures if you need it) and leave withdrawals off. Paste the key and secret into the bot and keep the secret private."}}, {"@type": "Question", "name": "Should I enable IP restrictions on my Binance API key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Binance only lets a system-generated key trade when access is restricted to trusted IPs, and the restriction makes a leaked key useless anywhere else. If your bot's IP changes, add the new one under Edit restrictions."}}, {"@type": "Question", "name": "Why does Binance say \"Invalid API-key, IP, or permissions for action\"?", "acceptedAnswer": {"@type": "Answer", "text": "The request came from an IP that is not on the key's list, the key lacks the permission for the market you chose, or the key or secret was copied wrongly. Check the IP with Show my IP, check the permission boxes, and paste the key and secret again."}}, {"@type": "Question", "name": "Can I use Binance.com from the United States?", "acceptedAnswer": {"@type": "Answer", "text": "No. Binance.com does not serve US users. Use Binance.US instead, which the Prometheus app supports for spot trading only, and check that Binance.US is available in your state."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to Binance", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Connect a Trading Bot to Binance with API Keys","description":"Create a trade-only Binance API key with withdrawals disabled and access restricted to your bot's IP, then connect it to your trading bot.","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"A Binance account with 2FA and identity verification"},{"@type":"HowToTool","name":"Your trading bot (e.g. Prometheus AI)"}],"step":[{"@type":"HowToStep","name":"Create the API key","text":"In Binance, go to Profile, Account, API Management, click Create API, choose System-generated, name the key and confirm with 2FA. Copy the API Key and Secret Key and keep the secret private.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"},{"@type":"HowToStep","name":"Set the right permissions","text":"Click Edit restrictions, choose Restrict access to trusted IPs only and add your bot's IP, tick Enable Spot & Margin Trading (and Enable Futures if you trade futures), and leave Enable Withdrawals off. Save and confirm with 2FA.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"},{"@type":"HowToStep","name":"Connect the bot","text":"Paste the API Key and Secret Key into your bot, select Binance or Binance.US and your market, and save. Start in demo mode first.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}]}</script>
-<link rel="stylesheet" href="/css/footer.css?v=2">
-<link rel="stylesheet" href="/css/header.css?v=2">
+<link rel="stylesheet" href="/css/footer.css?v=3">
+<link rel="stylesheet" href="/css/header.css?v=3">
 </head>
 <body>
 <header class="pmh" id="pm-header">
@@ -41,7 +41,7 @@
 <a href="/checkout">Pricing</a>
 </nav>
 <div class="pmh__r">
-<a class="pmh__jono" href="https://wa.me/13106293398" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
 <a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
 <button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
 </div>
@@ -51,7 +51,7 @@
 <a href="/#reviews" data-pm-go="reviews">Reviews</a>
 <a href="/#faq" data-pm-go="faq">FAQ</a>
 <a href="/checkout">Pricing</a>
-<a href="https://wa.me/13106293398" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
 </div>
 </header>
 <div class="pmh-sp" aria-hidden="true"></div>
@@ -120,7 +120,6 @@
 <a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
 <a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
 <a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
-<a href="https://wa.me/13106293398" aria-label="Chat with Prometheus AI on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1c.2-.6.2-1 .1-1.1l-.5-.2z"/></svg></a>
 </div>
 </div>
 <nav aria-label="Product"><h3>Product</h3><ul>
@@ -147,7 +146,6 @@
 <div class="pf__contact"><h3>Contact</h3><ul>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1c.2-.6.2-1 .1-1.1l-.5-.2z"/></svg><a href="https://wa.me/13106293398" target="_blank" rel="noopener">WhatsApp</a></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
 </ul></div>
 </div>
@@ -188,7 +186,7 @@
 </div>
 </footer>
 <script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
-<script defer src="/js/talk-to-jono.js?v=8" data-video="ADvR1rBXF_E" data-wa="13106293398" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
 <script defer src="/js/header.js?v=3"></script>
 </body>
 </html>

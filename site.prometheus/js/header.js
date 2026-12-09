@@ -35,7 +35,7 @@
   var fromHash = { "#how-it-works": "how", "#reviews": "reviews", "#faq": "faq" }[location.hash];
   if (fromHash) window.addEventListener("load", function () { var t = target(fromHash); if (t) setTimeout(function () { go(t); }, 150); });
 
-  // "Talk to Jono": open the popup when it is on the page, otherwise WhatsApp (the link's own href).
+  // "Talk to Jono": open the popup when it is on the page, otherwise Telegram (the link's own href).
   h.querySelectorAll("[data-pm-jono]").forEach(function (a) {
     a.addEventListener("click", function (e) { if (typeof window.ttjOpen === "function") { e.preventDefault(); close(); window.ttjOpen("header"); } });
   });

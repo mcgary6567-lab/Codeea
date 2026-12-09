@@ -2,7 +2,7 @@
  * "Talk directly to Jono Armstrong" popup — Prometheus AI
  *
  * Centered spotlight card over a dimmed page, with a click-to-play video,
- * Jono's photo and WhatsApp / Telegram buttons. Clicking the backdrop,
+ * Jono's photo and a Telegram button. Clicking the backdrop,
  * the X or Escape closes it.
  *
  * Behaviour (conversion settings):
@@ -12,12 +12,11 @@
  *  - Hides the purchase-notification card while open so they never overlap.
  *  - Loads nothing (no CSS, no thumbnail) until it is actually shown.
  *  - Fires Google Ads / gtag events: jono_popup_open, jono_video_play,
- *    jono_whatsapp_click, jono_telegram_click, jono_popup_close.
+ *    jono_telegram_click, jono_popup_close.
  *  - Escape closes; dialog is labelled for screen readers.
  *
  * Config via data-attributes on the <script> tag:
  *   data-video  YouTube id            (default ADvR1rBXF_E)
- *   data-wa     WhatsApp number, digits only incl. country code
  *   data-tg     Telegram URL
  *   data-auto   "off" = never auto-open (opened only by the header button)
  */
@@ -25,10 +24,7 @@
   "use strict";
   var me = document.currentScript || (function () { var s = document.getElementsByTagName("script"); return s[s.length - 1]; })();
   var VIDEO = (me && me.getAttribute("data-video")) || "ADvR1rBXF_E";
-  var WA = (me && me.getAttribute("data-wa")) || "13106293398";
   var TG = (me && me.getAttribute("data-tg")) || "https://t.me/prometheusaibot";
-  var WA_TEXT = "Hi Jono, I'm looking at Prometheus AI and have a question.";
-  var WA_URL = "https://wa.me/" + WA + "?text=" + encodeURIComponent(WA_TEXT);
   // Poster is Jono's own photo, not the YouTube thumbnail (which carries an earnings claim).
 
   var MIN_DELAY = 5000;      // never before 5 s
@@ -45,7 +41,6 @@
     } catch (e) {}
   }
 
-  var ICON_WA = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.1.6 2.8.5a2.4 2.4 0 0 0 1.6-1.1c.2-.6.2-1 .1-1.1l-.5-.2z"/></svg>';
   var ICON_TG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.8 15.5l-.4 5c.5 0 .8-.2 1.1-.5l2.6-2.5 5.3 3.9c1 .5 1.7.3 1.9-.9l3.5-16.2c.3-1.4-.5-2-1.5-1.6L1.6 10.4c-1.4.5-1.4 1.3-.2 1.6l5.2 1.6 12-7.6c.6-.4 1.1-.2.7.2L9.8 15.5z"/></svg>';
   var ICON_PLAY = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath d='M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.4 0 34 0 34 0S12.6 0 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.6 48 34 48 34 48s21.4 0 26.6-1.7c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z' fill='%23ff0000'/%3E%3Cpath d='M45 24L27 14v20' fill='%23fff'/%3E%3C/svg%3E";
 
@@ -73,7 +68,7 @@
     ".ttj p{margin:0 0 14px;font-size:13.5px;line-height:1.55;color:#9fb3c8}" +
     ".ttj-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 16px;border-radius:12px;color:#fff!important;text-decoration:none!important;font-weight:700;font-size:15.5px;line-height:1.2}" +
     ".ttj-btn svg{width:20px;height:20px;flex:none}" +
-    ".ttj-btn+.ttj-btn{margin-top:10px}.ttj-wa{background:#25D366}.ttj-tg{background:#229ED9}.ttj-btn:hover{filter:brightness(1.06)}" +
+    ".ttj-btn+.ttj-btn{margin-top:10px}.ttj-tg{background:#229ED9}.ttj-btn:hover{filter:brightness(1.06)}" +
     ".ttj-foot{margin-top:12px;font-size:11.5px;color:#6b7a8c;text-align:center}" +
     "body.ttj-open .sp2{display:none!important}" +
     "@media (max-width:640px){.ttj{width:calc(100vw - 24px);border-radius:18px}.ttj-body{padding:16px 18px 18px}.ttj h3{font-size:18px}" +
@@ -98,7 +93,6 @@
         '<div class="ttj-who"><div class="ttj-av" aria-hidden="true"></div><div><b>Jono Armstrong</b><span>Founder, Prometheus AI &middot; <em>&#9679; online</em></span></div></div>' +
         '<h3>Want to talk to me directly?</h3>' +
         '<p>Not sure if Prometheus is right for you? Message me &mdash; I answer personally, no sales team.</p>' +
-        '<a class="ttj-btn ttj-wa" href="' + WA_URL + '" target="_blank" rel="noopener">' + ICON_WA + 'Chat on WhatsApp</a>' +
         '<a class="ttj-btn ttj-tg" href="' + TG + '" target="_blank" rel="noopener">' + ICON_TG + 'Message on Telegram</a>' +
         '<div class="ttj-foot">Usually replies within minutes &middot; no obligation</div>' +
       '</div>';
@@ -118,7 +112,6 @@
       box.innerHTML = ""; box.appendChild(f); box.style.cursor = "default";
       track("jono_video_play");
     });
-    card.querySelector(".ttj-wa").addEventListener("click", function () { track("jono_whatsapp_click"); });
     card.querySelector(".ttj-tg").addEventListener("click", function () { track("jono_telegram_click"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && card && card.classList.contains("on")) close(true); });
   }

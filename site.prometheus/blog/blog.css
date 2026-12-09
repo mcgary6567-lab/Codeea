@@ -116,3 +116,13 @@ td{color:#333b47}
 .pcard p{color:var(--mut);font-size:14px;margin:0 0 12px}
 .pcard .m{color:var(--faint);font-size:12.5px}
 @media(max-width:640px){.bindex__grid{grid-template-columns:1fr}}
+/* Phones: keep tables, code and labels readable and inside the screen */
+code{overflow-wrap:anywhere;word-break:break-word}
+pre{white-space:pre-wrap;overflow-x:auto}
+.btag{font-size:12px}
+.brel__card span,.pcard span.t{font-size:12px}
+@media(max-width:480px){
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:13.5px}
+th,td{padding:8px 9px;overflow-wrap:anywhere;hyphens:auto}
+}
+@media(max-width:640px){.toc a{display:inline-block;padding:7px 0}.toc li{margin:0}}

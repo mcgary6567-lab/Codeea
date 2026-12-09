@@ -41,3 +41,6 @@ footer.pf li::before,footer.pf li::marker{content:none}
 footer.pf p{font-family:inherit}
 footer.pf img{max-width:none;display:inline-block}
 footer.pf address{margin:0}
+/* Phones: bigger tap areas for footer links */
+@media (max-width:640px){.pf ul a,.pf__contact a,.pf__bar a{display:inline-block;padding:7px 0}
+.pf ul{gap:2px}}

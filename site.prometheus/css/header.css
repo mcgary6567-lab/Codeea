@@ -30,3 +30,5 @@ header.pmh.pmh--checkout .pmh__cta{display:none}
 @media (max-width:900px){header.pmh .pmh__nav{display:none}}
 .pmh__s{display:none}
 @media (max-width:520px){.pmh__l{display:none}.pmh__s{display:inline}}
+/* Phones: taller tap area for the logo */
+@media (max-width:640px){.pmh__logo{padding:10px 0}}
