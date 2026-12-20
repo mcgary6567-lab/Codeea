@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMA Crossover Strategy for Crypto (9/21), Explained</title>
+<meta name="description" content="The EMA crossover strategy for crypto explained: how the 9/21 cross works, why a trend filter matters, entries and exits, and how to automate it.">
+<meta name="keywords" content="EMA crossover strategy crypto, 9 21 EMA strategy, EMA crossover trading, moving average crossover crypto, EMA trend filter">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The EMA Crossover Strategy for Crypto (9/21 + Trend Filter), Explained">
+<meta property="og:description" content="The EMA crossover strategy for crypto explained: how the 9/21 EMA cross works, why a trend filter matters, entries and exits, and how to automate it without emotion.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/ema-crossover-strategy-crypto.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The EMA Crossover Strategy for Crypto (9/21 + Trend Filter), Explained">
+<meta name="twitter:description" content="The EMA crossover strategy for crypto explained: how the 9/21 EMA cross works, why a trend filter matters, entries and exits, and how to automate it without emotion.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/ema-crossover-strategy-crypto.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The EMA Crossover Strategy for Crypto (9/21 + Trend Filter), Explained", "description": "The EMA crossover strategy for crypto explained: how the 9/21 EMA cross works, why a trend filter matters, entries and exits, and how to automate it without emotion.", "datePublished": "2026-08-25", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/core-img/og-prometheus.jpg?v=5", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto"}, "articleSection": "Strategy", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 9/21 EMA crossover strategy?", "acceptedAnswer": {"@type": "Answer", "text": "It's a momentum strategy: go long when the 9-period EMA crosses above the 21-period EMA, and exit or go short when it crosses below. It works best when filtered by a longer-term trend EMA so you only trade crossovers in the direction of the dominant trend."}}, {"@type": "Question", "name": "Does the EMA crossover strategy work in crypto?", "acceptedAnswer": {"@type": "Answer", "text": "It is a sound, simple framework, but no strategy wins every trade or makes money in every market. A raw crossover whipsaws in sideways markets. A trend filter, a closed-candle confirmation and a fixed-risk stop make it a complete plan you can test, but results still depend on market conditions."}}, {"@type": "Question", "name": "Why add a trend filter to an EMA crossover?", "acceptedAnswer": {"@type": "Answer", "text": "Because a bare crossover fires constantly, including in choppy markets where it loses. A longer-term trend filter keeps you trading only with the dominant trend, which removes many of the losing whipsaws."}}, {"@type": "Question", "name": "What timeframe is best for the EMA crossover strategy?", "acceptedAnswer": {"@type": "Answer", "text": "Higher timeframes like the 1-hour and 4-hour tend to give cleaner EMA crossover signals with fewer false whipsaws than 1-minute charts, at the cost of fewer trades. The built-in strategy in the Prometheus app runs the 9/21 cross on the 1-hour chart with a 100-EMA trend filter."}}, {"@type": "Question", "name": "What are the best EMA settings for crypto?", "acceptedAnswer": {"@type": "Answer", "text": "The 9 and 21 EMAs are a popular, responsive pair for crypto's volatility, but there's no single best setting. Slower pairs like 21/55 trade less and whipsaw less. Rather than hunt for magic numbers, add a trend filter and fixed risk, and test any setting before trusting it live."}}, {"@type": "Question", "name": "How much should I risk per EMA crossover trade?", "acceptedAnswer": {"@type": "Answer", "text": "Many traders risk a small fixed share of the account per trade, often around 1%. Set the stop first, then size the position so that hitting the stop loses only that amount. This keeps a losing streak survivable."}}, {"@type": "Question", "name": "Can I use the EMA crossover strategy on futures?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same signals work on futures, and they let you trade the short side too. But leverage magnifies losses and adds liquidation risk, so keep leverage low and use a stop on every trade. Beginners are usually better off starting on spot."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "The EMA Crossover Strategy for Crypto", "item": "https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">Strategy</span>
+  <h1>The EMA Crossover Strategy for Crypto (9/21 + Trend Filter), Explained</h1>
+  <div class="bmeta"><span>📅 August 25, 2026</span><span>🔄 Updated December 8, 2026</span><span>⏱ 9 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STRATEGY"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="60,200 160,150 260,170 360,120 460,140 560,90 670,70" stroke="#0ea5a5"/><polyline points="60,150 160,160 260,140 360,150 460,120 560,120 670,100" stroke="#ea6a0c"/><polyline points="60,230 670,180" stroke="#b9c6d3" stroke-dasharray="4 6"/></g><circle cx="330" cy="135" r="9" fill="none" stroke="#12a05c" stroke-width="4"/><text x="300" y="118" fill="#12a05c" font-family="Poppins,Arial,sans-serif" font-size="11" font-weight="700">cross</text><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">STRATEGY</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">The EMA crossover is one of the most popular crypto strategies because it is simple, mechanical and easy to automate. It is also easy to trade badly. Here is how the 9/21 EMA cross actually works, why a trend filter is the piece most people skip, how to set the stop and size a trade with real numbers, and how to run it without emotion.</p>
+  <div class="keytake">A raw 9/21 crossover whipsaws in choppy markets. Adding a <b>longer-term trend filter</b> (like a 100-EMA), a closed-candle confirmation and a <b>fixed-risk stop</b> turns it into a complete, rules-based plan. It still has losing trades; no setting removes them.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what">What an EMA is</a></li><li><a href="#cross">The 9/21 crossover</a></li><li><a href="#filter">Why the trend filter matters</a></li><li><a href="#entries">Entries, stops &amp; exits</a></li><li><a href="#example">A worked example</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#auto">Automating it</a></li><li><a href="#who">Who it suits</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="what">First, What an EMA Is</h2>
+<p>An <strong>Exponential Moving Average (EMA)</strong> is the average closing price over a set number of candles, weighted toward the most recent ones so it reacts faster than a simple average. A <em>fast</em> EMA (like 9) hugs price closely; a <em>slow</em> EMA (like 21) is smoother and lags a little.</p><p>The number counts candles, not days. On a 1-hour chart, the 9-EMA looks at roughly the last 9 hours and the 21-EMA at roughly the last 21, with the newest candles counting most. On a 4-hour chart the same settings look four times further back.</p><p>When the fast EMA is above the slow one, short-term momentum points up; when it is below, momentum points down. That relationship is the heart of the strategy.</p>
+<h2 id="cross">The 9/21 Crossover Signal</h2>
+<p>The rule is simple:</p><ul><li><strong>Bullish cross:</strong> the 9-EMA crosses <em>above</em> the 21-EMA → momentum turning up → a potential long.</li><li><strong>Bearish cross:</strong> the 9-EMA crosses <em>below</em> the 21-EMA → momentum turning down → a potential short or exit.</li></ul><p>On its own, though, this signal fires constantly, including in sideways markets where price drifts back and forth through both averages. Each of those crosses looks like the start of a trend and then fails. Traders call this a <strong>whipsaw</strong>, and it is where most of the losses in a bare crossover come from.</p>
+<div class="bcta">
+  <h3>Let the bots trade while you don't</h3>
+  <p>Prometheus runs a managed, risk-controlled strategy 24/7 on your own exchange — non-custodial, with a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div><h2 id="filter">Why the Trend Filter Matters Most</h2>
+<p>The fix is a <strong>longer-term trend filter</strong>, for example a 100-EMA. You only take crossovers <em>in the direction of the bigger trend</em>:</p><ul><li>Price above the 100-EMA? Take <strong>bullish</strong> crosses only.</li><li>Price below the 100-EMA? Take <strong>bearish</strong> crosses only.</li></ul><p>This one rule removes many of the whipsaws, because you stop taking signals against the dominant direction. The cost is that you take fewer trades and will sometimes miss the very start of a new trend. That is the trade-off: fewer signals, each with the larger trend behind it.</p><p>The built-in strategy in the Prometheus app is built this way: a 9/21 EMA cross on the 1-hour chart, confirmed by a 100-EMA trend filter, plus a whipsaw filter that pauses new entries after too many crosses in a short window.</p>
+<h2 id="entries">Entries, Stops and Exits</h2>
+<ul><li><strong>Entry:</strong> wait for the candle to close. A cross in the middle of a candle can undo itself before the close. Many systems also wait for one or two confirming candles, then enter at the open of the next one.</li><li><strong>Stop-loss:</strong> place it beyond something meaningful, such as the recent swing low for a long or just beyond the 21-EMA, not a random round number. If price gets there, the idea was wrong.</li><li><strong>Take-profit:</strong> a common approach is to close part of the position at a fixed multiple of the risk (for example 1R, where R is the distance from entry to stop), then trail the stop on the rest.</li><li><strong>Counter-cross exit:</strong> if the 9-EMA crosses back the other way, the momentum that justified the trade is gone, so close what is left.</li></ul><p>Every one of these is a rule you can write down before the trade. That is what makes the strategy testable, and what makes it easy to automate.</p>
+<h2 id="example">A Worked Example With Numbers</h2>
+<p>Here is how the pieces fit, using round numbers. They show how risk and fees work, not a result you should expect.</p><ul><li><strong>Account:</strong> $2,000. Risk per trade: 1%, so the most this trade may lose is $20.</li><li><strong>Setup:</strong> on the 1-hour BTC/USDT chart, price is above the 100-EMA and a candle closes with the 9-EMA above the 21-EMA. You enter at $60,000.</li><li><strong>Stop:</strong> the recent swing low is $59,100, so the stop sits $900 below entry, a 1.5% distance.</li><li><strong>Position size:</strong> $20 ÷ 1.5% = about $1,333 of BTC (roughly 0.022 BTC), not the whole $2,000.</li><li><strong>Fees:</strong> at an illustrative 0.1% per side, buying and selling about $1,333 costs roughly $2.70 in total. That is more than 13% of the $20 you planned to risk.</li></ul><p>If the stop is hit, the loss is about $20 plus fees, around 1% of the account. Ten such losses in a row would cost about 10%: painful, but survivable. Compare that with putting the full $2,000 in with no stop, where one bad move could cost many times more.</p><p>Notice the order: the stop distance decides the position size, not the other way round. A wide stop means a smaller position and a tight stop allows a larger one, with the same dollar risk either way. Fees are the other lesson: on small, frequent trades they take a real bite, which our <a href="/blog/crypto-trading-bot-fees-explained">guide to trading bot fees</a> breaks down.</p>
+<h2 id="mistakes">Common Mistakes With EMA Crossovers</h2>
+<ul><li><strong>Trading every cross.</strong> Without the trend filter, sideways markets produce cross after cross, and each one costs fees and a small loss.</li><li><strong>Acting before the candle closes.</strong> Crosses inside a candle often reverse. Use closed candles only.</li><li><strong>Hunting for perfect settings.</strong> Changing 9/21 to 8/23 because it looked better last month is curve-fitting. Test any change on data it was not tuned on, as our <a href="/blog/how-to-backtest-a-crypto-strategy">backtesting guide</a> explains.</li><li><strong>Moving the stop.</strong> Widening a stop because the trade "should" come back turns a planned 1% loss into an unplanned large one.</li><li><strong>Ignoring fees on low timeframes.</strong> On 1-minute or 5-minute charts, the sheer number of trades can make fees the biggest cost.</li><li><strong>Risking too much per trade.</strong> Even a sound rule set has losing streaks. Size every trade so a streak is survivable.</li></ul>
+<h2 id="auto">Why This Strategy Suits Automation</h2>
+<p>Every rule here is mechanical: an EMA relationship, a trend condition, a closed candle, a structural stop, fixed-risk sizing. There is no judgment call, which is exactly what software does consistently, without hesitating at the entry or second-guessing the stop. Our explainer on <a href="/blog/how-crypto-trading-bots-work">how crypto trading bots work</a> walks through that loop step by step.</p><p>Prometheus runs this style 24/7 on your own exchange account through an API key with withdrawals disabled, with fixed position sizing, a stop-loss on every trade and a daily loss cap. The app's Profit Simulator replays the strategy on past market data, and demo mode lets you watch it on live prices before any real money is involved.</p><p>Automation removes emotion; it does not remove risk. A bot running a sound rule set will still have losing trades and losing weeks.</p>
+<div class="bcta">
+  <h3>Watch it in demo mode first</h3>
+  <p>Prometheus is $267 one-time for lifetime access, with a free done-for-you setup call and a 90-day money-back guarantee. There is no monthly fee. Start in demo mode and go live only when you are ready.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div><h2 id="who">Who This Strategy Is For (and Not For)</h2>
+<p><strong>It suits</strong> traders who want clear, written rules; people who would rather follow trends than guess tops and bottoms; and anyone happy with fewer, filtered trades and a stop on every one.</p><p><strong>It is not for</strong> anyone who expects a high win rate (trend strategies often lose more trades than they win and rely on the winners being larger than the losers), anyone who wants constant action on very low timeframes, or anyone who cannot sit through a run of small losses in a choppy market. If you plan to run it on futures, read our <a href="/blog/spot-vs-futures-trading-bot">spot vs futures guide</a> first: leverage changes the risk a lot.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>What is the 9/21 EMA crossover strategy?</summary><div class="a">It's a momentum strategy: go long when the 9-period EMA crosses above the 21-period EMA, and exit or go short when it crosses below. It works best when filtered by a longer-term trend EMA so you only trade crossovers in the direction of the dominant trend.</div></details><details><summary>Does the EMA crossover strategy work in crypto?</summary><div class="a">It is a sound, simple framework, but no strategy wins every trade or makes money in every market. A raw crossover whipsaws in sideways markets. A trend filter, a closed-candle confirmation and a fixed-risk stop make it a complete plan you can test, but results still depend on market conditions.</div></details><details><summary>Why add a trend filter to an EMA crossover?</summary><div class="a">Because a bare crossover fires constantly, including in choppy markets where it loses. A longer-term trend filter keeps you trading only with the dominant trend, which removes many of the losing whipsaws.</div></details><details><summary>What timeframe is best for the EMA crossover strategy?</summary><div class="a">Higher timeframes like the 1-hour and 4-hour tend to give cleaner EMA crossover signals with fewer false whipsaws than 1-minute charts, at the cost of fewer trades. The built-in strategy in the Prometheus app runs the 9/21 cross on the 1-hour chart with a 100-EMA trend filter.</div></details><details><summary>What are the best EMA settings for crypto?</summary><div class="a">The 9 and 21 EMAs are a popular, responsive pair for crypto's volatility, but there's no single best setting. Slower pairs like 21/55 trade less and whipsaw less. Rather than hunt for magic numbers, add a trend filter and fixed risk, and test any setting before trusting it live.</div></details><details><summary>How much should I risk per EMA crossover trade?</summary><div class="a">Many traders risk a small fixed share of the account per trade, often around 1%. Set the stop first, then size the position so that hitting the stop loses only that amount. This keeps a losing streak survivable.</div></details><details><summary>Can I use the EMA crossover strategy on futures?</summary><div class="a">Yes. The same signals work on futures, and they let you trade the short side too. But leverage magnifies losses and adds liquidation risk, so keep leverage low and use a stop on every trade. Beginners are usually better off starting on spot.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/how-crypto-trading-bots-work"><span>How Do Crypto Trading </span><b>How Do Crypto Trading Bots Work?</b></a><a class="brel__card" href="/blog/do-crypto-trading-bots-really-work"><span>Do Crypto Trading Bots</span><b>Do Crypto Trading Bots Really Work?</b></a><a class="brel__card" href="/blog/best-ai-crypto-trading-bot-2026"><span>Best AI Crypto Trading</span><b>Best AI Crypto Trading Bot in 2026</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>

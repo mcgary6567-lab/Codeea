@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Connect a Trading Bot to Binance (Safely)</title>
+<meta name="description" content="Step-by-step: how to connect a trading bot to Binance using API keys — with the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta name="keywords" content="connect trading bot to Binance, Binance API key trading bot, how to create Binance API key, trading bot API setup, trade-only API key">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Connect a Trading Bot to Binance with API Keys (Safely)">
+<meta property="og:description" content="Step-by-step: how to connect a trading bot to Binance using API keys — with the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-binance-api-keys.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Connect a Trading Bot to Binance with API Keys (Safely)">
+<meta name="twitter:description" content="Step-by-step: how to connect a trading bot to Binance using API keys — with the exact permissions to enable, what to disable, and how to keep your account safe.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/connect-trading-bot-to-binance-api-keys.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to Connect a Trading Bot to Binance with API Keys (Safely)", "description": "Step-by-step: how to connect a trading bot to Binance using API keys — with the exact permissions to enable, what to disable, and how to keep your account safe.", "datePublished": "2026-08-25", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/core-img/og-prometheus.jpg?v=5", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}, "articleSection": "How-To", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to connect a trading bot to Binance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you create a trade-only API key with withdrawals disabled and access restricted to your bot's IP. In that setup the bot can place trades but can never withdraw your funds, so even a leaked key can't drain your account. Trading itself still carries a risk of loss."}}, {"@type": "Question", "name": "What Binance API permissions does a trading bot need?", "acceptedAnswer": {"@type": "Answer", "text": "Enable Reading, Enable Spot & Margin Trading, and Enable Futures only if you trade futures. Leave Enable Withdrawals off and restrict access to the bot's IP. That's everything a bot needs to trade and nothing it needs to move money out."}}, {"@type": "Question", "name": "Can someone steal my crypto with my API key?", "acceptedAnswer": {"@type": "Answer", "text": "Not if withdrawals are disabled on that key — it can only trade, not transfer funds off Binance. Never enable withdrawal permission for a bot, and delete any key you're unsure about."}}, {"@type": "Question", "name": "How do I create a Binance API key for a trading bot?", "acceptedAnswer": {"@type": "Answer", "text": "Go to Profile, Account, API Management, click Create API, choose System-generated, name the key and confirm with 2FA. Then click Edit restrictions, restrict access to your bot's IP, tick Enable Spot & Margin Trading (and Enable Futures if you need it) and leave withdrawals off. Paste the key and secret into the bot and keep the secret private."}}, {"@type": "Question", "name": "Should I enable IP restrictions on my Binance API key?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Binance only lets a system-generated key trade when access is restricted to trusted IPs, and the restriction makes a leaked key useless anywhere else. If your bot's IP changes, add the new one under Edit restrictions."}}, {"@type": "Question", "name": "Why does Binance say \"Invalid API-key, IP, or permissions for action\"?", "acceptedAnswer": {"@type": "Answer", "text": "The request came from an IP that is not on the key's list, the key lacks the permission for the market you chose, or the key or secret was copied wrongly. Check the IP with Show my IP, check the permission boxes, and paste the key and secret again."}}, {"@type": "Question", "name": "Can I use Binance.com from the United States?", "acceptedAnswer": {"@type": "Answer", "text": "No. Binance.com does not serve US users. Use Binance.US instead, which the Prometheus app supports for spot trading only, and check that Binance.US is available in your state."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "Connect a Trading Bot to Binance", "item": "https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to Connect a Trading Bot to Binance with API Keys","description":"Create a trade-only Binance API key with withdrawals disabled and access restricted to your bot's IP, then connect it to your trading bot.","totalTime":"PT10M","tool":[{"@type":"HowToTool","name":"A Binance account with 2FA and identity verification"},{"@type":"HowToTool","name":"Your trading bot (e.g. Prometheus AI)"}],"step":[{"@type":"HowToStep","name":"Create the API key","text":"In Binance, go to Profile, Account, API Management, click Create API, choose System-generated, name the key and confirm with 2FA. Copy the API Key and Secret Key and keep the secret private.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"},{"@type":"HowToStep","name":"Set the right permissions","text":"Click Edit restrictions, choose Restrict access to trusted IPs only and add your bot's IP, tick Enable Spot & Margin Trading (and Enable Futures if you trade futures), and leave Enable Withdrawals off. Save and confirm with 2FA.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"},{"@type":"HowToStep","name":"Connect the bot","text":"Paste the API Key and Secret Key into your bot, select Binance or Binance.US and your market, and save. Start in demo mode first.","url":"https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">How-To</span>
+  <h1>How to Connect a Trading Bot to Binance with API Keys (Safely)</h1>
+  <div class="bmeta"><span>📅 August 25, 2026</span><span>🔄 Updated December 8, 2026</span><span>⏱ 9 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HOW-TO"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g transform="translate(250,150)" fill="none" stroke="#ea6a0c" stroke-width="6"><circle cx="0" cy="0" r="26"/><circle cx="0" cy="0" r="10" fill="#ea6a0c"/><line x1="26" y1="0" x2="120" y2="0"/><rect x="118" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/><rect x="140" y="-9" width="16" height="18" fill="#ea6a0c" stroke="none"/></g><g transform="translate(500,150)"><rect x="-34" y="-8" width="68" height="52" rx="8" fill="#0ea5a5" opacity=".15" stroke="#0ea5a5" stroke-width="3"/><path d="M-20,-8 v-14 a20,20 0 0 1 40,0 v14" fill="none" stroke="#0ea5a5" stroke-width="4"/><circle cx="0" cy="14" r="6" fill="#0ea5a5"/><rect x="-3" y="16" width="6" height="16" fill="#0ea5a5"/></g><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">HOW-TO</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Connecting a bot to Binance takes about ten minutes, and the safety comes down to one thing: what you allow the API key to do. Turn trading on, keep withdrawals off, lock the key to your bot's IP address, and a leaked key cannot move your coins off Binance. Below: the current Binance menus, step by step, and fixes for the most common errors.</p>
+  <div class="keytake">Create the key with <b>trading enabled</b>, <b>withdrawals disabled</b> and <b>access restricted to your bot's IP</b>. On Binance, a system-generated key can't trade at all until that IP restriction is in place.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#what-is">What an API key is</a></li><li><a href="#before">Before you start</a></li><li><a href="#steps">Create the key</a></li><li><a href="#permissions">The right permissions</a></li><li><a href="#connect">Connect the bot</a></li><li><a href="#example">What the key can and can't do</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#safety">Staying safe</a></li><li><a href="#who">Who this guide is for</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="what-is">What an API Key Actually Is</h2>
+<p>An API key is a pair of codes, a <em>key</em> and a <em>secret</em>, that let an app act on your exchange account through Binance's official interface. A trading bot uses it to read your balance and to place and close orders, the same actions the Binance app takes when you tap buy or sell.</p><p>The key never gives anyone your password or login. And with the right permissions, it can't withdraw your money either.</p>
+<h2 id="before">Before You Start</h2>
+<p>A few minutes of preparation prevents the most common failed connections:</p>
+<ul><li><strong>Turn on 2FA.</strong> Binance asks for your authenticator code or passkey when you create and edit a key.</li><li><strong>Finish identity verification and make a first deposit.</strong> Binance lists both (a deposit of any amount to your Spot account) as requirements before you can create API keys.</li><li><strong>Open your Futures account first if you want futures.</strong> Binance says a key created <em>before</em> the Futures account was enabled can't be given the futures permission later. Not sure you need futures at all? Read <a href="/blog/spot-vs-futures-trading-bot">spot vs futures trading bots</a> first.</li><li><strong>Check your region.</strong> Binance.com does not serve users in the United States. US residents create the key on Binance.US instead, and in the Prometheus app Binance.US is spot only.</li><li><strong>Have the bot's IP ready.</strong> In the Prometheus app, open the <strong>Exchange</strong> tab and press <strong>Show my IP</strong>. You will paste that address into Binance in step 5.</li></ul>
+<h2 id="steps">Steps 1–4: Create the Key on Binance</h2>
+<ol><li>Log in on the Binance website and go to <strong>Profile → Account → API Management</strong>. In the Binance app, the same page is under <strong>More → Others → API Management</strong>.</li><li>Click <strong>Create API</strong> and choose <strong>System-generated</strong>. This gives you an API Key and a Secret Key to paste into the bot.</li><li>Give the key a label you will recognise later, such as “Prometheus”, and confirm with your 2FA code or passkey.</li><li>Binance shows the <strong>API Key</strong> and <strong>Secret Key</strong>. Copy both to a safe place straight away. Treat the secret like a password: if you lose it, delete the key and create a new one rather than trying to recover it.</li></ol>
+<div class="bcta">
+  <h3>Let the bots trade while you don't</h3>
+  <p>Prometheus runs a managed, risk-controlled strategy 24/7 on your own exchange — non-custodial, with a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div><h2 id="permissions">Step 5: Set the Right Permissions (The Important Part)</h2>
+<p>A new key starts with only <strong>Enable Reading</strong> ticked. Click <strong>Edit restrictions</strong> on the key and set it up like this:</p>
+<ol><li>Under IP access, choose <strong>Restrict access to trusted IPs only</strong>, paste the IP from the app's Show my IP button and confirm it.</li><li>Tick <strong>Enable Spot &amp; Margin Trading</strong> so the bot can place spot orders.</li><li>If you trade futures, also tick <strong>Enable Futures</strong>. It only becomes available once the IP restriction is set and your Futures account is open.</li><li>Leave <strong>Enable Withdrawals</strong> unticked. Never turn it on for a bot.</li><li>Leave every other permission off unless your bot's own guide asks for it, then click <strong>Save</strong> and confirm with 2FA.</li></ol>
+<table><thead><tr><th>Setting</th><th>Spot bot</th><th>Futures bot</th></tr></thead><tbody><tr><td><strong>Enable Reading</strong></td><td>On</td><td>On</td></tr><tr><td><strong>Enable Spot &amp; Margin Trading</strong></td><td>On</td><td>Optional</td></tr><tr><td><strong>Enable Futures</strong></td><td>Off</td><td>On</td></tr><tr><td><strong>Enable Withdrawals</strong></td><td>Off</td><td>Off</td></tr><tr><td><strong>Trusted IPs only</strong></td><td>On (bot's IP)</td><td>On (bot's IP)</td></tr></tbody></table>
+<p>Why the IP step is not optional: since January 2023, Binance only lets a system-generated key with unrestricted IP access <em>read</em> data. To trade, the key has to be locked to trusted IPs. That rule works in your favour, because a leaked key is useless from any other computer.</p>
+<h2 id="connect">Step 6: Connect the Bot</h2>
+<p>In the Prometheus app, open the <strong>Exchange</strong> tab, pick <strong>Binance</strong> (or <strong>Binance.US</strong> if you are in the US), choose spot or futures, paste the API Key and Secret Key, and save.</p><p>Run the bot in demo mode first. Watch a few trades open and close so you know the connection, position size and stop-loss behave the way you expect. When you go live, start small: you can begin with about $100 of your own trading funds, which stay in your Binance account the whole time.</p>
+<h2 id="example">A Worked Example: What the Key Can and Can't Do</h2>
+<p>Say you keep $500 USDT in your Binance Spot account and connect a key with trading on, withdrawals off and the bot's IP whitelisted. You set fixed position sizing to $50 per trade, with a stop-loss 3% below entry.</p><ul><li><strong>Planned loss at the stop:</strong> 3% of $50 = <strong>$1.50</strong>.</li><li><strong>Trading fees:</strong> Binance's base spot fee for regular users is about 0.1% per side, so roughly $0.05 to buy and $0.05 to sell, about <strong>$0.10</strong> a round trip.</li><li><strong>Realistic worst case for that trade:</strong> a little over $1.60. In a fast market a stop can fill below its price (slippage), so treat the stop as a limit you plan around, not an exact promise.</li></ul><p>What the key <em>cannot</em> do: send that $500 to another wallet, move it to someone else's account, or change your login. A thief would also need the bot's IP address to use it, and deleting the key stops everything instantly.</p>
+<h2 id="troubleshooting">Troubleshooting: When the Connection Fails</h2>
+<p>Most failures come back from Binance as one message: <strong>“Invalid API-key, IP, or permissions for action.”</strong> It means one of the following.</p>
+<h3>The bot's IP changed</h3>
+<p>If a key that worked yesterday stops working today, the bot's server IP has most likely changed. Press <strong>Show my IP</strong> again in the Exchange tab, then in Binance open the key, click <strong>Edit restrictions</strong>, add the new IP, save and confirm with 2FA.</p>
+<h3>Futures not activated</h3>
+<p>Choosing futures in the bot fails if the key has no futures permission. Open your Futures account on Binance first. If the key was created before that, Enable Futures can't be added to it: delete the key and create a new one, then tick Enable Futures. Binance also notes that turning on Portfolio Margin removes Enable Futures from existing keys.</p>
+<h3>Wrong permission</h3>
+<p>The key may still be on Enable Reading only, or you ticked spot trading but picked futures in the bot (or the other way round). Match the key's boxes to the market you chose. Never “fix” a connection by enabling withdrawals: no trading bot needs that permission.</p>
+<h3>Region block</h3>
+<p>Binance.com users in the US must use Binance.US, which is spot only in the app. Binance.US itself is not available in every US state, so check its site for yours. In some other countries Binance does not offer futures, so Enable Futures never appears; trade spot instead.</p>
+<h2 id="safety">Keeping the Connection Safe</h2>
+<ul><li>Keep <strong>withdrawals disabled</strong> on the key, always.</li><li>Use <strong>trusted-IP restriction</strong> so only the bot's server can use it.</li><li>Keep <strong>2FA</strong> on for your Binance account.</li><li>Never paste the secret into email, chat or a screenshot.</li><li>Review API Management now and then, and <strong>delete keys you no longer use</strong>. Deleting a key revokes access instantly, and your funds were never at withdrawal risk anyway.</li></ul><p>For the wider picture, including what a bot can and can't protect you from, see <a href="/blog/are-crypto-trading-bots-safe">are crypto trading bots safe?</a></p>
+<h2 id="who">Who This Guide Is For</h2>
+<p><strong>It is for</strong> Binance or Binance.US users connecting a trading bot for the first time, and anyone who wants to check that an existing key is set up safely.</p><p><strong>It is not for</strong> US residents trying to use Binance.com (use Binance.US), or anyone whose bot asks for withdrawal access (walk away from that one). And because every bot takes losing trades, it is not for money you can't afford to lose. Read <a href="/blog/can-you-lose-money-with-a-trading-bot">can you lose money with a trading bot?</a> before you go live.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Is it safe to connect a trading bot to Binance?</summary><div class="a">Yes, if you create a trade-only API key with withdrawals disabled and access restricted to your bot's IP. In that setup the bot can place trades but can never withdraw your funds, so even a leaked key can't drain your account. Trading itself still carries a risk of loss.</div></details><details><summary>What Binance API permissions does a trading bot need?</summary><div class="a">Enable Reading, Enable Spot &amp; Margin Trading, and Enable Futures only if you trade futures. Leave Enable Withdrawals off and restrict access to the bot's IP. That's everything a bot needs to trade and nothing it needs to move money out.</div></details><details><summary>Can someone steal my crypto with my API key?</summary><div class="a">Not if withdrawals are disabled on that key — it can only trade, not transfer funds off Binance. Never enable withdrawal permission for a bot, and delete any key you're unsure about.</div></details><details><summary>How do I create a Binance API key for a trading bot?</summary><div class="a">Go to Profile, Account, API Management, click Create API, choose System-generated, name the key and confirm with 2FA. Then click Edit restrictions, restrict access to your bot's IP, tick Enable Spot &amp; Margin Trading (and Enable Futures if you need it) and leave withdrawals off. Paste the key and secret into the bot and keep the secret private.</div></details><details><summary>Should I enable IP restrictions on my Binance API key?</summary><div class="a">Yes. Binance only lets a system-generated key trade when access is restricted to trusted IPs, and the restriction makes a leaked key useless anywhere else. If your bot's IP changes, add the new one under Edit restrictions.</div></details><details><summary>Why does Binance say "Invalid API-key, IP, or permissions for action"?</summary><div class="a">The request came from an IP that is not on the key's list, the key lacks the permission for the market you chose, or the key or secret was copied wrongly. Check the IP with Show my IP, check the permission boxes, and paste the key and secret again.</div></details><details><summary>Can I use Binance.com from the United States?</summary><div class="a">No. Binance.com does not serve US users. Use Binance.US instead, which the Prometheus app supports for spot trading only, and check that Binance.US is available in your state.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/are-crypto-trading-bots-safe"><span>Are Crypto Trading Bot</span><b>Are Crypto Trading Bots Safe?</b></a><a class="brel__card" href="/blog/non-custodial-crypto-trading-bot"><span>Non-Custodial Crypto T</span><b>Non-Custodial Crypto Trading Bots</b></a><a class="brel__card" href="/blog/automated-crypto-trading-for-beginners"><span>Automated Crypto Tradi</span><b>Automated Crypto Trading for Beginners</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-cryptohopper">Prometheus vs Cryptohopper</a></li>
+<li><a href="https://www.prometheusai.tech/blog/prometheus-vs-pionex">Prometheus vs Pionex</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-okx-api">Connect a bot to OKX</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kucoin-api">Connect a bot to KuCoin</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-kraken-api">Connect a bot to Kraken</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-coinbase-api">Connect a bot to Coinbase</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>

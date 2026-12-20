@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCA vs Grid vs Trend Trading Bots: Which Fits You?</title>
+<meta name="description" content="DCA vs grid vs trend trading bots compared: how each strategy works, when it wins, when it blows up, and which type of bot suits your goals and risk tolerance.">
+<meta name="keywords" content="DCA vs grid trading bot, grid vs trend bot, trading bot strategies compared, best trading bot strategy, dca grid trend bot">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DCA vs Grid vs Trend Trading Bots: Which Strategy Fits You?">
+<meta property="og:description" content="DCA vs grid vs trend trading bots compared: how each strategy works, when it wins, when it blows up, and which type of bot suits your goals and risk tolerance.">
+<meta property="og:url" content="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">
+<meta property="og:image" content="https://www.prometheusai.tech/img/og/dca-vs-grid-vs-trend-trading-bots.jpg">
+<meta property="og:site_name" content="Prometheus AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DCA vs Grid vs Trend Trading Bots: Which Strategy Fits You?">
+<meta name="twitter:description" content="DCA vs grid vs trend trading bots compared: how each strategy works, when it wins, when it blows up, and which type of bot suits your goals and risk tolerance.">
+<meta name="twitter:image" content="https://www.prometheusai.tech/img/og/dca-vs-grid-vs-trend-trading-bots.jpg">
+<link rel="icon" href="/img/core-img/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "DCA vs Grid vs Trend Trading Bots: Which Strategy Fits You?", "description": "DCA vs grid vs trend trading bots compared: how each strategy works, when it wins, when it blows up, and which type of bot suits your goals and risk tolerance.", "datePublished": "2026-08-25", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Prometheus AI", "url": "https://www.prometheusai.tech"}, "publisher": {"@type": "Organization", "name": "Prometheus AI", "logo": {"@type": "ImageObject", "url": "https://www.prometheusai.tech/img/core-img/logo.png"}}, "image": "https://www.prometheusai.tech/img/core-img/og-prometheus.jpg?v=5", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots"}, "articleSection": "Strategy", "inLanguage": "en", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".lead", ".keytake"]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is better: DCA, grid, or trend bot?", "acceptedAnswer": {"@type": "Answer", "text": "None is universally better — each tends to do well in a specific market. DCA and grid tend to do better in ranging or accumulating conditions; trend bots tend to do better in sustained moves. Match the engine to the market, and make sure whichever you use has strict risk control."}}, {"@type": "Question", "name": "Are grid bots safe?", "acceptedAnswer": {"@type": "Answer", "text": "Grid bots are fine in ranging markets but risky in strong trends, where a breakout can leave them holding losers with no exit. A grid bot without a stop-loss on a trending move is a common cause of blow-ups."}}, {"@type": "Question", "name": "What strategy does Prometheus use?", "acceptedAnswer": {"@type": "Answer", "text": "Prometheus offers strategies for rising, falling and sideways markets, on spot and futures. Each uses fixed position sizing, a stop-loss on every trade and a daily loss cap. You can run it in demo mode first to see how it behaves."}}, {"@type": "Question", "name": "Which bot strategy is best for a beginner?", "acceptedAnswer": {"@type": "Answer", "text": "Many beginners find a strategy with a clear stop-loss on every trade easiest to understand, because the most each trade can lose is known in advance. Grid and DCA bots can look smooth in a range but hide large risk if price trends hard against them. Whatever you choose, demo it first and keep size small."}}, {"@type": "Question", "name": "Do grid bots work in a bear market?", "acceptedAnswer": {"@type": "Answer", "text": "Grid bots thrive in sideways, choppy ranges and struggle in strong trends — a sustained downtrend can leave a grid bot holding a stack of losing buys with no stop. If you run one, pair it with a trend filter or a hard stop so a one-way move doesn't trap the whole grid."}}, {"@type": "Question", "name": "Do DCA bots need a stop-loss?", "acceptedAnswer": {"@type": "Answer", "text": "A DCA bot needs some limit, even if it is not a classic stop-loss. Cap how many extra buys it can make and how much money it can use, and decide in advance where you exit. Without limits, a long downtrend can tie up most of your account in one coin."}}, {"@type": "Question", "name": "Why do grid bots trade so often, and does it matter?", "acceptedAnswer": {"@type": "Answer", "text": "A grid places many buy and sell orders close together, so it fills lots of small trades. Each one pays an exchange fee, so on a narrow grid fees can take a large share of each small trade. Check your exchange's fee rate and space the grid levels wide enough to cover it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.prometheusai.tech"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.prometheusai.tech/blog/"}, {"@type": "ListItem", "position": 3, "name": "DCA vs Grid vs Trend Bots", "item": "https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots"}]}</script>
+<link rel="stylesheet" href="/css/footer.css?v=4">
+<link rel="stylesheet" href="/css/header.css?v=3">
+</head>
+<body>
+<header class="pmh" id="pm-header">
+<div class="pmh__in">
+<a class="pmh__logo" href="/" aria-label="Prometheus AI home"><img src="/index_files/unnamed-1-.webp" alt="Prometheus AI" width="313" height="48"></a>
+<nav class="pmh__nav" aria-label="Main">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+</nav>
+<div class="pmh__r">
+<a class="pmh__jono" href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="26" height="26">Talk to Jono</a>
+<a class="pmh__cta" href="/checkout"><span class="pmh__l">Get Prometheus AI &raquo;</span><span class="pmh__s">Get It Now &raquo;</span></a>
+<button class="pmh__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="pmh-drop"><i></i></button>
+</div>
+</div>
+<div class="pmh__drop" id="pmh-drop">
+<a href="/#how-it-works" data-pm-go="how">How it works</a>
+<a href="/#reviews" data-pm-go="reviews">Reviews</a>
+<a href="/#faq" data-pm-go="faq">FAQ</a>
+<a href="/checkout">Pricing</a>
+<a href="https://t.me/prometheusaibot" data-pm-jono><img src="/img/jono.webp" alt="" width="28" height="28">Talk to Jono</a>
+</div>
+</header>
+<div class="pmh-sp" aria-hidden="true"></div>
+<header class="bhero"><div class="bhero__in">
+  <span class="btag">Strategy</span>
+  <h1>DCA vs Grid vs Trend Trading Bots: Which Strategy Fits You?</h1>
+  <div class="bmeta"><span>📅 August 25, 2026</span><span>🔄 Updated December 8, 2026</span><span>⏱ 8 min read</span></div>
+  <div class="bbyline">By the Prometheus AI Team</div>
+</div></header>
+<div class="bhero__img"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="STRATEGY"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6fafe"/><stop offset="1" stop-color="#eef4fb"/></linearGradient></defs><rect width="720" height="300" fill="url(#g)"/><g stroke="#e2e9f2" stroke-width="1"><line x1="0" y1="75" x2="720" y2="75"/><line x1="0" y1="150" x2="720" y2="150"/><line x1="0" y1="225" x2="720" y2="225"/><line x1="180" y1="0" x2="180" y2="300"/><line x1="360" y1="0" x2="360" y2="300"/><line x1="540" y1="0" x2="540" y2="300"/></g><g stroke="#c9d5e5" stroke-width="1"><line x1="120" y1="60" x2="120" y2="230"/><line x1="160" y1="60" x2="160" y2="230"/><line x1="200" y1="60" x2="200" y2="230"/><line x1="240" y1="60" x2="240" y2="230"/><line x1="280" y1="60" x2="280" y2="230"/><line x1="320" y1="60" x2="320" y2="230"/><line x1="360" y1="60" x2="360" y2="230"/><line x1="400" y1="60" x2="400" y2="230"/><line x1="440" y1="60" x2="440" y2="230"/><line x1="480" y1="60" x2="480" y2="230"/><line x1="520" y1="60" x2="520" y2="230"/><line x1="560" y1="60" x2="560" y2="230"/><line x1="600" y1="60" x2="600" y2="230"/><line x1="640" y1="60" x2="640" y2="230"/><line x1="680" y1="60" x2="680" y2="230"/><line x1="120" y1="60" x2="680" y2="60"/><line x1="120" y1="94" x2="680" y2="94"/><line x1="120" y1="128" x2="680" y2="128"/><line x1="120" y1="162" x2="680" y2="162"/><line x1="120" y1="196" x2="680" y2="196"/><line x1="120" y1="230" x2="680" y2="230"/></g><polyline points="120,180 200,140 280,190 360,120 440,160 520,90 620,110" fill="none" stroke="#12a05c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ea6a0c"><circle cx="200" cy="200" r="6"/><circle cx="360" cy="200" r="6"/><circle cx="520" cy="200" r="6"/></g><text x="36" y="270" fill="#8a94a3" font-family="Poppins,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">STRATEGY</text></svg></div>
+<main class="wrap bbody">
+  <p class="lead">Most crypto bots run one of three engines: DCA, grid or trend. Each tends to do well in one kind of market and badly in another. Pick the wrong one for the conditions and even a well-built bot loses money. Here is how they differ, with a worked example and the settings that matter most.</p>
+  <div class="keytake">DCA and grid bots tend to do best in <b>ranging</b> markets and struggle in strong one-way moves; trend bots tend to do best in <b>trending</b> markets and get chopped up in ranges. No single engine wins everywhere. Risk control is what keeps any of them alive.</div>
+  <div class="toc"><strong>On this page</strong><ul><li><a href="#dca">DCA bots</a></li><li><a href="#grid">Grid bots</a></li><li><a href="#trend">Trend bots</a></li><li><a href="#example">One market, three bots</a></li><li><a href="#table">Side by side</a></li><li><a href="#checklist">Before you switch one on</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#pick">Which fits you</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <h2 id="dca">DCA Bots (Dollar-Cost Averaging)</h2>
+<p>A DCA bot buys in steps: at set intervals, or each time price drops by a set amount. Each extra buy lowers your average entry price. Many DCA bots then sell the whole position once price rises a set amount above that average.</p><p>It is simple, and it suits people building up a position in a coin they plan to hold anyway.</p><p><strong>Risk:</strong> a DCA bot that keeps buying a falling coin ties up more and more money in a losing position. With no limit on the number of extra buys (often called safety orders) and no exit plan, a long downtrend can leave most of your account stuck in one coin. Cap the extra buys and decide your exit in advance.</p>
+  <h2 id="grid">Grid Bots</h2>
+<p>A grid bot places a ladder of buy orders below the price and sell orders above it. Each time price drops to a buy level and then rises to the next sell level, the grid completes a small trade. It is built for price bouncing back and forth inside a range.</p><p><strong>Risk:</strong> grids struggle in strong trends. If price breaks down out of the range, the grid keeps buying on the way down and ends up holding a stack of losing positions. If price breaks up, the grid sells early and sits in cash. Many grid blow-ups come from running with no stop-loss below the range. Fees matter too: a grid makes many small trades, and each one pays an exchange fee.</p>
+<div class="bcta">
+  <h3>Let the bots trade while you don't</h3>
+  <p>Prometheus runs a managed, risk-controlled strategy 24/7 on your own exchange — non-custodial, with a 90-day money-back guarantee.</p>
+  <a href="/checkout">Get Lifetime Access &rarr;</a>
+</div>
+  <h2 id="trend">Trend Bots</h2>
+<p>A trend bot (for example an <a href="/blog/ema-crossover-strategy-crypto">EMA crossover</a> system) enters in the direction of momentum, holds while the move lasts and cuts losing trades quickly at a stop-loss. It aims to catch sustained moves.</p><p><strong>Risk:</strong> in choppy, sideways markets it gets whipsawed: it enters, gets stopped out, then enters again. Many trend systems lose more trades than they win and rely on occasional larger moves, so losing streaks are normal and must be survivable. A trend filter and fixed risk per trade matter.</p><p>Prometheus offers strategies for rising, falling and sideways markets, each with fixed position sizing, a stop-loss on every trade and a daily loss cap.</p>
+  <h2 id="example">One Market, Three Bots: A Worked Example</h2>
+<p>Imagine $1,000 on one coin that starts at $100 and then falls steadily to $70 over a few weeks. The numbers are simplified and ignore fees, just to show how each engine behaves.</p>
+<ul><li><strong>DCA bot:</strong> it buys $200 at $100, then $200 more at each $10 drop: $90, $80 and $70. It now holds $800 of buys at an average price of about $83.50, worth about $671 at $70. That is an unrealised loss of about $129, with only $200 cash left.</li><li><strong>Grid bot:</strong> its range is $90 to $110, with buys of $250 at $95 and $90. Price falls through both, fills them, then leaves the range. With no stop, those buys are worth about $379 at $70, a loss of about $121. With a stop-loss at $85, below the range, the loss would have been about $40.</li><li><strong>Trend bot:</strong> on a steady fall it may not buy at all, or it buys and gets stopped out. With 1% risk ($10) and a stop 2% below entry, a stop-out costs about $10 plus fees. A trend bot that can also sell short on futures might trade the fall instead, with risks of its own.</li></ul><p>Now reverse it: if price spends weeks bouncing between $95 and $105, the grid keeps completing small trades while the trend bot gets stopped out again and again. The point is not which bot is best. Each engine has a market that hurts it, and a stop-loss or limit decides how much.</p>
+  <h2 id="table">Side by Side</h2>
+<table><thead><tr><th>&nbsp;</th><th>DCA</th><th>Grid</th><th>Trend</th></tr></thead><tbody><tr><td><strong>Best market</strong></td><td>Accumulating</td><td>Ranging</td><td>Trending</td></tr><tr><td><strong>Weak market</strong></td><td>Long downtrend</td><td>Breakout</td><td>Choppy range</td></tr><tr><td><strong>Main risk</strong></td><td>Capital in losers</td><td>Trend breakout</td><td>Whipsaw</td></tr><tr><td><strong>Trade frequency</strong></td><td>Low to medium</td><td>High</td><td>Low to medium</td></tr><tr><td><strong>Fee impact</strong></td><td>Moderate</td><td>High</td><td>Moderate</td></tr><tr><td><strong>Needs a stop?</strong></td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table>
+  <h2 id="checklist">Before You Switch Any Bot On: A Checklist</h2>
+<ol><li><strong>Risk per trade:</strong> know the most you can lose on one trade, in dollars.</li><li><strong>An exit for losers:</strong> for DCA, a cap on extra buys plus an exit point; for grids, a stop below the range; for trend bots, a stop-loss on every trade.</li><li><strong>A daily loss cap</strong>, so a bad day stops trading instead of getting worse.</li><li><strong>Fees:</strong> check your exchange's fee rate, especially for grids that trade often.</li><li><strong>Spot or futures:</strong> futures add leverage and liquidation risk. Read <a href="/blog/spot-vs-futures-trading-bot">spot vs futures bots</a> first.</li><li><strong>A safe API key:</strong> trading enabled, withdrawals disabled, IP whitelist on.</li><li><strong>Demo mode first</strong>, then a small live amount.</li></ol>
+  <h2 id="mistakes">Common Mistakes With Each Type</h2>
+<ul><li><strong>DCA:</strong> unlimited extra buys, or using money you will need soon. A deep drop can lock it up for months.</li><li><strong>Grid:</strong> a range that is too narrow, no stop below it, or forgetting that dozens of small trades each pay a fee.</li><li><strong>Trend:</strong> quitting after a normal losing streak, or raising risk to “make it back”.</li><li><strong>All three:</strong> judging a strategy on one good or bad week, and copying settings from a backtest without testing them yourself (see <a href="/blog/how-to-backtest-a-crypto-strategy">how to backtest a strategy</a>).</li></ul>
+  <h2 id="pick">Which One Fits You?</h2>
+<p>Choose <strong>DCA</strong> if you are building a long-term position and accept that money can stay tied up in a falling coin. Choose a <strong>grid</strong> if you expect a coin to range and will set a stop below that range. Choose a <strong>trend</strong> bot if you want to follow directional moves, cut losing trades fast and can sit through losing streaks.</p><p><strong>Not a fit for any of them:</strong> money you need for bills, or an expectation of a fixed monthly result. Comparing platforms built around these engines? See <a href="/blog/prometheus-vs-pionex">Prometheus vs Pionex</a> for grid bots and <a href="/blog/prometheus-vs-3commas">Prometheus vs 3Commas</a> for DCA bots. Whatever you pick, the deciding factor is not the engine. It is whether it enforces fixed risk and a stop.</p>
+
+  <h2 id="faq">Frequently Asked Questions</h2>
+  <div class="bfaq"><details open><summary>Which is better: DCA, grid, or trend bot?</summary><div class="a">None is universally better — each tends to do well in a specific market. DCA and grid tend to do better in ranging or accumulating conditions; trend bots tend to do better in sustained moves. Match the engine to the market, and make sure whichever you use has strict risk control.</div></details><details><summary>Are grid bots safe?</summary><div class="a">Grid bots are fine in ranging markets but risky in strong trends, where a breakout can leave them holding losers with no exit. A grid bot without a stop-loss on a trending move is a common cause of blow-ups.</div></details><details><summary>What strategy does Prometheus use?</summary><div class="a">Prometheus offers strategies for rising, falling and sideways markets, on spot and futures. Each uses fixed position sizing, a stop-loss on every trade and a daily loss cap. You can run it in demo mode first to see how it behaves.</div></details><details><summary>Which bot strategy is best for a beginner?</summary><div class="a">Many beginners find a strategy with a clear stop-loss on every trade easiest to understand, because the most each trade can lose is known in advance. Grid and DCA bots can look smooth in a range but hide large risk if price trends hard against them. Whatever you choose, demo it first and keep size small.</div></details><details><summary>Do grid bots work in a bear market?</summary><div class="a">Grid bots thrive in sideways, choppy ranges and struggle in strong trends — a sustained downtrend can leave a grid bot holding a stack of losing buys with no stop. If you run one, pair it with a trend filter or a hard stop so a one-way move doesn't trap the whole grid.</div></details><details><summary>Do DCA bots need a stop-loss?</summary><div class="a">A DCA bot needs some limit, even if it is not a classic stop-loss. Cap how many extra buys it can make and how much money it can use, and decide in advance where you exit. Without limits, a long downtrend can tie up most of your account in one coin.</div></details><details><summary>Why do grid bots trade so often, and does it matter?</summary><div class="a">A grid places many buy and sell orders close together, so it fills lots of small trades. Each one pays an exchange fee, so on a narrow grid fees can take a large share of each small trade. Check your exchange's fee rate and space the grid levels wide enough to cover it.</div></details></div>
+  <p class="bdisc">This article is for information only and is not financial advice. Cryptocurrency trading involves substantial risk of loss and is not suitable for everyone. Past performance does not guarantee future results. Never trade money you cannot afford to lose.</p>
+</main>
+<section class="wrap brel"><h3>Keep reading</h3><div class="brel__grid"><a class="brel__card" href="/blog/ema-crossover-strategy-crypto"><span>The EMA Crossover Stra</span><b>The EMA Crossover Strategy for Crypto</b></a><a class="brel__card" href="/blog/how-crypto-trading-bots-work"><span>How Do Crypto Trading </span><b>How Do Crypto Trading Bots Work?</b></a><a class="brel__card" href="/blog/best-ai-crypto-trading-bot-2026"><span>Best AI Crypto Trading</span><b>Best AI Crypto Trading Bot in 2026</b></a></div></section>
+<footer class="pf">
+<div class="pf__in">
+<div class="pf__cta">
+<div><h2>Ready to automate your crypto trading?</h2><p>One-time $267 &middot; lifetime access &middot; 90-day money-back guarantee.</p></div>
+<a class="pf__btn" href="/checkout">Get Prometheus AI &raquo;</a>
+</div>
+<div class="pf__grid">
+<div class="pf__brand">
+<a href="https://www.prometheusai.tech/" class="pf__logo" aria-label="Prometheus AI home"><img loading="lazy" decoding="async" src="/img/core-img/logo.png" alt="Prometheus AI" width="34" height="34"><span>Prometheus AI</span></a>
+<p><strong style="color:#c9d3de;font-weight:600">Prometheus AI Trading Bot</strong> &mdash; automated, non-custodial AI crypto trading that runs 24/7 on your own exchange account.</p>
+<a class="tp" href="https://www.trustpilot.com/review/www.prometheusai.tech" target="_blank" rel="noopener"><span class="tp__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;<i>&#9733;</i></span><span>Rated <b>4.0</b> out of 5 on Trustpilot &middot; 23 reviews</span></a>
+<div class="pf__social">
+<a href="https://www.facebook.com/prometheusaisystem/" aria-label="Prometheus AI on Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.3l.4-2.7h-2.7V9.5c0-.8.2-1.3 1.3-1.3h1.4V5.8c-.2 0-1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v1.9H8.5V14h2v7h3z"/></svg></a>
+<a href="https://www.youtube.com/channel/UCKXDzlnd74YXm7m7UY4nAcw" aria-label="Prometheus AI on YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.5a2.5 2.5 0 0 0 1.8-1.8C23 15.2 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+<a href="https://t.me/prometheusaibot" aria-label="Prometheus AI on Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg></a>
+</div>
+</div>
+<nav aria-label="Product"><h3>Product</h3><ul>
+<li><a href="/checkout">Get Prometheus AI</a></li>
+<li><a href="https://www.prometheusai.tech/pricing">Pricing</a></li>
+<li><a href="https://www.prometheusai.tech/review">Review</a></li>
+<li><a href="https://www.prometheusai.tech/blog/">Blog</a></li>
+</ul></nav>
+<nav aria-label="Popular guides"><h3>Guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026">Best AI crypto trading bot</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-safe">Are trading bots safe?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-crypto-trading-bots-work">How trading bots work</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-binance-api-keys">Connect a bot to Binance</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-fees-explained">Trading bot fees explained</a></li>
+</ul></nav>
+<nav aria-label="Legal"><h3>Legal</h3><ul>
+<li><a href="https://www.prometheusai.tech/terms">Terms</a></li>
+<li><a href="https://www.prometheusai.tech/privacy">Privacy Policy</a></li>
+<li><a href="https://www.prometheusai.tech/refund">Refund Policy</a></li>
+<li><a href="https://www.prometheusai.tech/disclaimer">Disclaimer</a></li>
+<li><a href="https://www.prometheusai.tech/acceptableuse">Acceptable Use</a></li>
+<li><a href="https://www.prometheusai.tech/advertiseragreement">Advertiser Agreement</a></li>
+</ul></nav>
+<div class="pf__contact"><h3>Contact</h3><ul>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.4V17h16V7.4l-8 4.8zM19.2 7H4.8L12 11.3 19.2 7z"/></svg><a href="mailto:support@prometheusai.tech">support@prometheusai.tech</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.27l-3.3 15.56c-.25 1.1-.9 1.37-1.83.85l-5.05-3.72-2.44 2.35c-.27.27-.5.5-1.02.5l.36-5.17 9.4-8.5c.41-.36-.09-.56-.63-.2L6.09 13.2l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.53c.9-.33 1.69.22 1.4 1.77z"/></svg><a href="https://t.me/prometheusaibot" target="_blank" rel="noopener">Telegram support</a></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><address style="font-style:normal">1954 West Lullaby Lane<br>Anaheim, CA 92804, US</address></li>
+</ul></div>
+</div>
+<nav class="pf__more" aria-label="More guides"><h3>More guides</h3><ul>
+<li><a href="https://www.prometheusai.tech/blog/do-crypto-trading-bots-really-work">Do trading bots really work?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/best-crypto-trading-bot-for-beginners">Best bot for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners">Automated trading for beginners</a></li>
+<li><a href="https://www.prometheusai.tech/blog/non-custodial-crypto-trading-bot">Non-custodial trading bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/can-you-lose-money-with-a-trading-bot">Can you lose money with a bot?</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-mistakes-to-avoid">7 bot mistakes to avoid</a></li>
+<li><a href="https://www.prometheusai.tech/blog/connect-trading-bot-to-bybit-api">Connect a bot to Bybit</a></li>
+<li><a href="https://www.prometheusai.tech/blog/dca-vs-grid-vs-trend-trading-bots">DCA vs grid vs trend bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/spot-vs-futures-trading-bot">Spot vs futures bots</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-vs-manual-trading">Bot vs manual trading</a></li>
+<li><a href="https://www.prometheusai.tech/blog/ema-crossover-strategy-crypto">EMA crossover strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/how-to-backtest-a-crypto-strategy">How to backtest a strategy</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic">Bot income: realistic expectations</a></li>
+<li><a href="https://www.prometheusai.tech/blog/crypto-trading-bot-taxes">Trading bot taxes</a></li>
+<li><a href="https://www.prometheusai.tech/blog/are-crypto-trading-bots-legal">Are trading bots legal?</a></li>
+</ul></nav>
+<div class="pf__trust">
+<span><b>&#10003;</b> Non-custodial &mdash; funds stay on your exchange</span>
+<span><b>&#10003;</b> Trade-only API keys</span>
+<span><b>&#10003;</b> 90-day money-back guarantee</span>
+<span><b>&#10003;</b> Free setup call</span>
+</div>
+<div class="pf__bar">
+<span>&copy; <span id="ps-year">2026</span> Prometheus AI. All rights reserved. Crypto trading involves risk; nothing here is financial advice.</span>
+<nav aria-label="Footer legal"><a href="https://www.prometheusai.tech/terms">Terms</a><a href="https://www.prometheusai.tech/privacy">Privacy</a><a href="https://www.prometheusai.tech/support">Contact</a></nav>
+</div>
+</div>
+</footer>
+<script>(function(){var y=document.getElementById("ps-year");if(y)y.textContent=new Date().getFullYear();})();</script>
+<script defer src="/js/talk-to-jono.js?v=9" data-video="ADvR1rBXF_E" data-tg="https://t.me/prometheusaibot" data-auto="off"></script>
+<script defer src="/js/header.js?v=3"></script>
+</body>
+</html>
