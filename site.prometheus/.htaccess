@@ -25,6 +25,9 @@ RewriteRule ^(content|comment)\.php$ - [G,L,NC]
 RewriteRule ^meriahtoto(/.*)?$ - [G,L,NC]
 RewriteRule ^index_files/.+\.html$ - [G,L,NC]
 RewriteRule ^(prometheus-ai-vps|virual-private-server)/?$ - [G,L,NC]
+RewriteRule ^(vps|casino-[a-z0-9-]*)/?$ - [G,L,NC]
+# numbers-only paths left by the 2025 spam injection (Bing still lists them)
+RewriteRule ^[0-9]{6,}/?$ - [G,L]
 
 # --- Old pages -> their current page (one hop, junk query strings dropped) ---
 RewriteRule ^(about-us|about|jono-armstrong|future-of-trading-with-prometheus-ai-power-bot)/?$ https://www.prometheusai.tech/? [R=301,L,NC]
@@ -34,6 +37,11 @@ RewriteRule ^terms-of-services?(\.html)?/?$ https://www.prometheusai.tech/terms?
 RewriteRule ^refund-policy(\.html)?/?$ https://www.prometheusai.tech/refund? [R=301,L,NC]
 RewriteRule ^testimonials(\.html)?/?$ https://www.prometheusai.tech/review? [R=301,L,NC]
 RewriteRule ^prometheus-affiliate-program(/.*)?$ https://www.prometheusai.tech/advertiseragreement? [R=301,L,NC]
+RewriteRule ^(affiliate|affiliate-program)/?$ https://www.prometheusai.tech/advertiseragreement? [R=301,L,NC]
+RewriteRule ^refund-form/?$ https://www.prometheusai.tech/refund? [R=301,L,NC]
+RewriteRule ^why-prometheus-ai-system-leads-ai-trading-2025/?$ https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026? [R=301,L,NC]
+RewriteRule ^10-prometheus-ai-system-crypto-trading-success/?$ https://www.prometheusai.tech/review? [R=301,L,NC]
+RewriteRule ^steps-to-master-in-trading-prometheus-ai-system/?$ https://www.prometheusai.tech/blog/automated-crypto-trading-for-beginners? [R=301,L,NC]
 RewriteRule ^blogs(/.*)?$ https://www.prometheusai.tech/blog/? [R=301,L,NC]
 RewriteRule ^prometheus-ai-system-tranforms-passive-income/?$ https://www.prometheusai.tech/blog/crypto-trading-bot-passive-income-realistic? [R=301,L,NC]
 RewriteRule ^(top-10-ai-trading-bots-you-must-try|blog/top-10-ai-trading-bots-2026|blog/how-to-choose-ai-trading-bot|blog/ai-bot-for-forex)(\.html)?/?$ https://www.prometheusai.tech/blog/best-ai-crypto-trading-bot-2026? [R=301,L,NC]
