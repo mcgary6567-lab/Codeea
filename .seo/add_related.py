@@ -22,6 +22,7 @@ LINKS = {
     'solo-ads-2027': ['what-are-solo-ads', 'are-solo-ads-worth-it', 'how-to-run-a-solo-ad-campaign', 'best-autoresponders-solo-ads'],
     'solo-ads-budget-2027': ['solo-ads-cost', 'solo-ad-roi', 'scaling-solo-ads', 'how-to-run-a-solo-ad-campaign'],
     'how-to-run-a-solo-ad-campaign': ['solo-ad-mistakes', 'funnel-build-for-solo-ads', 'follow-up-email-sequence', 'are-solo-ads-worth-it'],
+    'solo-ads-for-mlm': ['best-niches-for-solo-ads', 'solo-ads-for-make-money-online', 'what-are-solo-ads', 'email-traffic-affiliate-funnels'],
     'solo-ads-for-ecommerce': ['best-niches-for-solo-ads', 'are-solo-ads-worth-it', 'solo-ads-vs-facebook-ads', 'what-are-solo-ads'],
 }
 
