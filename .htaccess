@@ -45,10 +45,10 @@ RewriteRule ^blog/top-5-reasons-ihsan-solo-ads-is-best-choice/?$ /ihsan-solo-ads
 RewriteRule ^blog/(page|category)/ /blog [R=301,L]
 RewriteRule ^blog/(blogs|https-ihsan-solo-ads-com-blog)/?$ /blog [R=301,L]
 
-# 4c. Old WordPress post IDs (/blog/?p=1234) are gone for good: 410 tells
-#     Google and Bing to drop them faster than a 404.
+# 4c. Old WordPress post IDs (/blog/?p=1234, and /?p=1234 on the home page) are
+#     gone for good: 410 tells Google and Bing to drop them faster than a 404.
 RewriteCond %{QUERY_STRING} (^|&)p=[0-9]+
-RewriteRule ^blog/?$ - [G,L]
+RewriteRule ^(blog/?)?$ - [G,L]
 
 # 4d. A post address without /blog/ (/solo-ad-mistakes) -> /blog/solo-ad-mistakes.
 #     Old links pointed there; Google and Bing logged them as 404s.
