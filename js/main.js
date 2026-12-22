@@ -133,3 +133,44 @@
     el.textContent = new Date().getFullYear();
   });
 })();
+
+/* -------- Live chat (tawk.to) --------
+   Loaded after the first scroll, tap, key press or pointer move (or after 8 s), so it does not slow the first paint.
+   Sits bottom right; on phones it is raised above the order bar.
+   tawk.to puts its box on top of everything. While the chat is closed the box is lowered under the menu,
+   the order sheet and the pop-up; while the chat is open it goes back on top. */
+(function () {
+  'use strict';
+  if (window.__chat) return; window.__chat = 1;
+  var api = window.Tawk_API = window.Tawk_API || {};
+  api.customStyle = {
+    visibility: {
+      desktop: { position: 'br', xOffset: 20, yOffset: 20 },
+      mobile: { position: 'br', xOffset: 12, yOffset: 86 }
+    }
+  };
+  function level(open) {
+    var m = document.getElementById('min-widget');
+    var box = m && m.parentNode;
+    if (box && box !== document.body) box.style.setProperty('z-index', open ? '2000000000' : '890', 'important');
+  }
+  api.onLoad = function () { level(typeof api.isChatMaximized === 'function' && api.isChatMaximized()); };
+  api.onChatMaximized = function () { level(true); };
+  api.onChatMinimized = function () { level(false); };
+  var events = ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown'];
+  var opts = { passive: true };
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    events.forEach(function (e) { window.removeEventListener(e, load, opts); });
+    window.Tawk_LoadStart = new Date();
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://embed.tawk.to/61fb6b239bd1f31184dab0fe/1fqv1l1gg';
+    s.charset = 'UTF-8';
+    s.setAttribute('crossorigin', '*');
+    document.head.appendChild(s);
+  }
+  events.forEach(function (e) { window.addEventListener(e, load, opts); });
+  setTimeout(load, 8000);
+})();

@@ -69,20 +69,3 @@
   .ft-contact a.ft-fb, .ft-contact a.ft-yt { width: 44px; height: 44px; }
   .ft-brand .logo { min-height: 44px; }
 }
-
-/* Messenger chat button, bottom right on every page (link to the Page's Messenger chat).
-   On phones it is icon-only and sits above the order bar while that bar is showing. */
-.fbc { position: fixed; right: 20px; bottom: 20px; z-index: 890; display: inline-flex; align-items: center; gap: 0.5rem; height: 56px; padding: 0 1.15rem 0 0.95rem; border-radius: 999px; background: #0866FF; color: #fff; font-size: 0.95rem; font-weight: 700; line-height: 1; text-decoration: none; box-shadow: 0 10px 26px -8px rgba(8, 102, 255, 0.6), 0 2px 6px rgba(15, 23, 42, 0.18); transition: transform 0.2s, bottom 0.25s; }
-.fbc svg { width: 28px; height: 28px; flex: none; }
-.fbc:hover, .fbc:focus-visible { color: #fff; transform: translateY(-2px); }
-.fbc:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #0866FF; }
-@media (max-width: 768px) {
-  .fbc { right: 14px; bottom: calc(88px + env(safe-area-inset-bottom)); width: 54px; height: 54px; padding: 0; justify-content: center; }
-  .fbc span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-@supports selector(:has(*)) {
-  /* Low position when no bottom bar is showing. The Lead Agent offer page has its own always-on bar (.la-buybar) and no order dock. */
-  @media (max-width: 768px) { body:not(:has(.od-bar)):not(:has(.la-buybar)) .fbc, body:has(.od-bar):not(:has(.od-bar.on)) .fbc { bottom: calc(16px + env(safe-area-inset-bottom)); } }
-}
-@media (prefers-reduced-motion: reduce) { .fbc { transition: none; } .fbc:hover, .fbc:focus-visible { transform: none; } }
-@media print { .fbc { display: none; } }
