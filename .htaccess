@@ -122,6 +122,10 @@ AddCharset UTF-8 .md
     Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set X-Robots-Tag "noindex, nofollow"
   </Files>
+  # Form endpoint, not a page: keep it out of search results
+  <Files "activate.php">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </Files>
   <Files "grid-licenses.txt">
     Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set X-Robots-Tag "noindex, nofollow"

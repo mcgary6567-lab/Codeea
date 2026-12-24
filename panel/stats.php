@@ -173,7 +173,7 @@ if ($n < 30) {
   foreach ($bySrc as $s) {
     if ($s['n'] >= 20 && $s['n'] >= 0.2 * $n && $s['co'] === 0) {
       $alerts[] = array('amber', $s['name'] . ' sends traffic that never reaches checkout', $s['n'] . ' sessions (' . number_format($rate($s['n'], $n), 0) . '% of all) and 0 reached checkout.');
-      $steps[] = 'Treat ' . $s['name'] . ' visitors as readers, not buyers: offer them the free MQL5 edition or the backtest instead of the $140 button.';
+      $steps[] = 'Treat ' . $s['name'] . ' visitors as readers, not buyers: offer them the free MQL5 edition or the backtest instead of the $99 button.';
       break;
     }
   }
