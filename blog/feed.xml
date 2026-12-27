@@ -9,7 +9,7 @@
     <managingEditor>support@goldscalpers.com (Gold Scalpers Research Team)</managingEditor>
     <webMaster>support@goldscalpers.com (Gold Scalpers Research Team)</webMaster>
     <pubDate>Fri, 04 Sep 2026 09:00:00 GMT</pubDate>
-    <lastBuildDate>Fri, 27 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 06:00:00 GMT</lastBuildDate>
     <atom:link href="https://goldscalpers.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://goldscalpers.com/og-image.png</url>
@@ -17,6 +17,22 @@
       <link>https://goldscalpers.com</link>
     </image>
 
+    <item>
+      <title>Order Blocks in Gold (XAUUSD): How to Find and Trade Them</title>
+      <link>https://goldscalpers.com/blog/order-blocks-gold-xauusd</link>
+      <guid isPermaLink="true">https://goldscalpers.com/blog/order-blocks-gold-xauusd</guid>
+      <pubDate>Sun, 27 Dec 2026 06:00:00 GMT</pubDate>
+      <category>Gold</category>
+      <description>Order blocks in gold (XAUUSD) explained: mark a buy or sell zone in 4 steps, tell a strong zone from a dead one and place the stop. With real gold charts.</description>
+    </item>
+    <item>
+      <title>Liquidity Sweep in Gold (XAUUSD): Where Stop-Losses Sit</title>
+      <link>https://goldscalpers.com/blog/liquidity-sweep-gold-xauusd</link>
+      <guid isPermaLink="true">https://goldscalpers.com/blog/liquidity-sweep-gold-xauusd</guid>
+      <pubDate>Sun, 27 Dec 2026 06:00:00 GMT</pubDate>
+      <category>Gold</category>
+      <description>A liquidity sweep in gold (XAUUSD) explained: where stop-losses cluster, buy-side vs sell-side liquidity, sweep vs breakout, and a rule set you can test.</description>
+    </item>
     <item>
       <title>XAUUSD Volatility by Hour: 2026 Data (GMT)</title>
       <link>https://goldscalpers.com/blog/xauusd-volatility-by-hour</link>

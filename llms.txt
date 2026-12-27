@@ -54,6 +54,8 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - [About the author, Ihsan Ullah](https://goldscalpers.com/author/ihsan-ullah): who builds and tests the EA and writes the guides
 - [XAUUSD scalping strategy, tested on 2026 data](https://goldscalpers.com/blog/xauusd-scalping-strategy): EMA + RSI rules and an honest test on 62,894 M5 bars
 - [XAUUSD volatility by hour](https://goldscalpers.com/blog/xauusd-volatility-by-hour): original 2026 data, free to cite
+- [Order blocks in gold (XAUUSD)](https://goldscalpers.com/blog/order-blocks-gold-xauusd): how to mark, grade and trade buy and sell zones, with real chart examples
+- [Liquidity sweeps in gold (XAUUSD)](https://goldscalpers.com/blog/liquidity-sweep-gold-xauusd): where stop-losses cluster, buy-side vs sell-side liquidity, sweep vs breakout
 - [Gold Scalpers Pro review, written by the developer](https://goldscalpers.com/blog/gold-scalpers-pro-review): strengths, weaknesses and the full backtest numbers
 - [Backtest results](https://goldscalpers.com/results): the Strategy Tester report and the eight-month table
 - [Settings guide](https://goldscalpers.com/blog/gold-scalpers-pro-settings-guide): lot size by account, prop-firm inputs, sessions, news
