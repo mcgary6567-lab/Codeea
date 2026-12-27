@@ -1086,7 +1086,7 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
   <button type="button" class="ea-lb-close" id="eaLbClose" aria-label="Close viewer">&times;</button>
   <button type="button" class="ea-lb-nav ea-lb-prev" id="eaLbPrev" aria-label="Previous screenshot">&#8249;</button>
   <figure class="ea-lb-figure">
-    <img id="eaLbImg" src="" alt="">
+    <img id="eaLbImg" alt="Gold Scalpers Pro screenshot, enlarged">
     <figcaption id="eaLbCap"></figcaption>
   </figure>
   <button type="button" class="ea-lb-nav ea-lb-next" id="eaLbNext" aria-label="Next screenshot">&#8250;</button>
@@ -1120,7 +1120,7 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
     closeBtn.focus();
   }
   function close(){
-    lb.hidden = true; document.body.style.overflow = ''; imgEl.src = '';
+    lb.hidden = true; document.body.style.overflow = ''; imgEl.removeAttribute('src');
     if(lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function go(d){ if(list.length < 2) return; idx = (idx + d + list.length) % list.length; render(); }
@@ -1188,8 +1188,8 @@ section[id],div[id="buy"]{scroll-margin-top:84px}
         <small>Free, with no signup. It installs from your browser, so there is no app store. Analysis only, not financial advice.</small>
       </div>
       <div class="gsapp-phones" aria-hidden="true">
-        <div class="gsapp-ph b"><img src="/assets/app/app-plan.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div>
-        <div class="gsapp-ph a"><img src="/assets/app/app-signals.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div>
+        <div class="gsapp-ph b"><img src="/assets/app/app-plan.webp" width="780" height="1688" alt="Gold Scalpers AI app: trade plan screen with entry, stop and targets" loading="lazy" decoding="async"></div>
+        <div class="gsapp-ph a"><img src="/assets/app/app-signals.webp" width="780" height="1688" alt="Gold Scalpers AI app: gold signals screen" loading="lazy" decoding="async"></div>
       </div>
     </div>
   </div>
