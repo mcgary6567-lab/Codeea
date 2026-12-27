@@ -9,7 +9,7 @@
     <managingEditor>support@goldscalpers.com (Gold Scalpers Research Team)</managingEditor>
     <webMaster>support@goldscalpers.com (Gold Scalpers Research Team)</webMaster>
     <pubDate>Fri, 04 Sep 2026 09:00:00 GMT</pubDate>
-    <lastBuildDate>Sun, 27 Dec 2026 06:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://goldscalpers.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://goldscalpers.com/og-image.png</url>
@@ -17,6 +17,30 @@
       <link>https://goldscalpers.com</link>
     </image>
 
+    <item>
+      <title>Fair Value Gap in Gold (XAUUSD): Rules and 2026 Fill Data</title>
+      <link>https://goldscalpers.com/blog/fair-value-gap-gold-xauusd</link>
+      <guid isPermaLink="true">https://goldscalpers.com/blog/fair-value-gap-gold-xauusd</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Gold</category>
+      <description>A fair value gap in gold (XAUUSD) explained: the 3-candle rule, how often gaps fill on 2026 data, what a plain gap entry returned, and a rule set to test.</description>
+    </item>
+    <item>
+      <title>Break of Structure vs Change of Character in Gold (XAUUSD)</title>
+      <link>https://goldscalpers.com/blog/break-of-structure-vs-change-of-character-gold</link>
+      <guid isPermaLink="true">https://goldscalpers.com/blog/break-of-structure-vs-change-of-character-gold</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Gold</category>
+      <description>Break of structure vs change of character in gold (XAUUSD): the exact difference, fixed marking rules, and what followed 206 real CHoCH signals in 2026.</description>
+    </item>
+    <item>
+      <title>Asian Range and London Open Sweep in Gold (XAUUSD)</title>
+      <link>https://goldscalpers.com/blog/asian-range-london-open-gold</link>
+      <guid isPermaLink="true">https://goldscalpers.com/blog/asian-range-london-open-gold</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Gold</category>
+      <description>The Asian range and London open sweep in gold (XAUUSD), measured on 252 days of 2026: how often London breaks the range, how often it fails, and the rules.</description>
+    </item>
     <item>
       <title>Order Blocks in Gold (XAUUSD): How to Find and Trade Them</title>
       <link>https://goldscalpers.com/blog/order-blocks-gold-xauusd</link>
