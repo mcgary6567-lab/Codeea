@@ -70,6 +70,10 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - [Gold on CPI day](https://goldscalpers.com/blog/gold-cpi-day-xauusd): 12 US CPI releases of 2026; median $34.60 range in the first five minutes against $8.16 on other days; about half of it a net move
 - [Gold on FOMC day](https://goldscalpers.com/blog/gold-fomc-day-xauusd): 8 Fed decisions of 2026; median range $38.45 in the statement half hour and $69.53 in the press conference hour; first move held two hours 5 times in 8
 - [The London gold fix](https://goldscalpers.com/blog/london-gold-fix-xauusd): LBMA Gold Price auctions at 10:30 and 15:00 London time; the 10:25 candle closed lower on 68% of 250 days in 2026
+- [What is RSI in trading](https://goldscalpers.com/blog/what-is-rsi-in-trading): RSI explained and tested; a 30/70 reversal rule made 534 trades on 2026 gold with a profit factor of 0.84
+- [The 1% rule in forex risk management](https://goldscalpers.com/blog/forex-risk-management-1-percent-rule): the same 534 trades at 0.5% to 10% risk; $10,000 ended at $6,143 with 1% risk and $511 with 5%
+- [How to read forex charts](https://goldscalpers.com/blog/how-to-read-forex-charts-beginners-guide): candle anatomy and statistics from 67,247 gold candles on five timeframes
+- [Trading robots in 2027](https://goldscalpers.com/blog/best-forex-trading-robots-2027): 24 simulated grid and martingale robots on 2026 gold, 19 wiped out, 15 within 30 days; a buyer checklist
 - [Gold Scalpers Pro review, written by the developer](https://goldscalpers.com/blog/gold-scalpers-pro-review): strengths, weaknesses and the full backtest numbers
 - [Backtest results](https://goldscalpers.com/results): the Strategy Tester report and the eight-month table
 - [Settings guide](https://goldscalpers.com/blog/gold-scalpers-pro-settings-guide): lot size by account, prop-firm inputs, sessions, news
