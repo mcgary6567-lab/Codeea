@@ -59,6 +59,11 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - [Fair value gaps in gold (XAUUSD)](https://goldscalpers.com/blog/fair-value-gap-gold-xauusd): the 3-candle rule and fill rates measured on 14,527 gaps in 2026, with a control against random levels
 - [Break of structure vs change of character in gold](https://goldscalpers.com/blog/break-of-structure-vs-change-of-character-gold): fixed marking rules and what followed 206 CHoCH signals in 2026
 - [Asian range and London open sweep in gold](https://goldscalpers.com/blog/asian-range-london-open-gold): how often London breaks the Asian range and how often the break fails, 252 days of 2026
+- [XAUUSD average daily range, 2026](https://goldscalpers.com/blog/xauusd-average-daily-range): average $119.68 and median $99.91 over 250 trading days, monthly table, share of the range in place by session
+- [Best day to trade gold](https://goldscalpers.com/blog/best-day-to-trade-gold): daily range by weekday in 2026 and the day that sets the weekly high or low
+- [Previous day high and low in gold](https://goldscalpers.com/blog/previous-day-high-low-gold): gold broke one of the two levels on 84% of days; 52% of breaks closed beyond the level; mirror-level control test
+- [Round numbers in gold](https://goldscalpers.com/blog/gold-round-numbers-xauusd): $50 and $100 levels turned price back less often than random control levels in 2026
+- [XAUUSD lot size and pip value](https://goldscalpers.com/blog/xauusd-lot-size-pip-value): contract size, the two pip conventions, lot size formula, calculator and margin tables
 - [Gold Scalpers Pro review, written by the developer](https://goldscalpers.com/blog/gold-scalpers-pro-review): strengths, weaknesses and the full backtest numbers
 - [Backtest results](https://goldscalpers.com/results): the Strategy Tester report and the eight-month table
 - [Settings guide](https://goldscalpers.com/blog/gold-scalpers-pro-settings-guide): lot size by account, prop-firm inputs, sessions, news
