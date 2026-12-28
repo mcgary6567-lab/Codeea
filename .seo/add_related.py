@@ -28,6 +28,9 @@ LINKS = {
     'find-business-leads-google-maps': ['ai-tools-solo-ad-marketing', 'subject-lines-for-solo-ads'],
     'ezine-ads-vs-solo-ads': ['what-are-solo-ads', 'solo-ads-vs-facebook-ads', 'free-solo-ads', 'solo-ads-cost'],
     'solo-ads-for-ecommerce': ['best-niches-for-solo-ads', 'are-solo-ads-worth-it', 'solo-ads-vs-facebook-ads', 'what-are-solo-ads'],
+    'cheap-solo-ads': ['solo-ads-cost', 'free-solo-ads', 'are-solo-ads-worth-it', 'solo-ads-budget-2027'],
+    'udimi-review': ['spot-bad-solo-ad-vendors', 'what-are-solo-ads', 'solo-ads-cost'],
+    'solo-ads-marketplace': ['what-are-solo-ads', 'spot-bad-solo-ad-vendors', 'how-to-run-a-solo-ad-campaign'],
 }
 
 
