@@ -67,6 +67,9 @@ Read on each firm's own rule pages on 13 November 2026. Firms change rules often
 - [Gold weekend gap](https://goldscalpers.com/blog/gold-weekend-gap): median gap $13.25 on 50 weekends of 2026; 76% filled within 24 hours, 90% within the week; continuation was as common as the fill
 - [Gold on NFP day](https://goldscalpers.com/blog/gold-nfp-trading-xauusd): 11 US jobs reports of 2026; median $43.94 range in the first five minutes against $8.34 on other days; the first move held for an hour every time
 - [Gold vs the US dollar index](https://goldscalpers.com/blog/gold-vs-us-dollar-index): daily correlation -0.46 in 2026, opposite directions on 67% of days, rolling 30-day range -0.82 to -0.04
+- [Gold on CPI day](https://goldscalpers.com/blog/gold-cpi-day-xauusd): 12 US CPI releases of 2026; median $34.60 range in the first five minutes against $8.16 on other days; about half of it a net move
+- [Gold on FOMC day](https://goldscalpers.com/blog/gold-fomc-day-xauusd): 8 Fed decisions of 2026; median range $38.45 in the statement half hour and $69.53 in the press conference hour; first move held two hours 5 times in 8
+- [The London gold fix](https://goldscalpers.com/blog/london-gold-fix-xauusd): LBMA Gold Price auctions at 10:30 and 15:00 London time; the 10:25 candle closed lower on 68% of 250 days in 2026
 - [Gold Scalpers Pro review, written by the developer](https://goldscalpers.com/blog/gold-scalpers-pro-review): strengths, weaknesses and the full backtest numbers
 - [Backtest results](https://goldscalpers.com/results): the Strategy Tester report and the eight-month table
 - [Settings guide](https://goldscalpers.com/blog/gold-scalpers-pro-settings-guide): lot size by account, prop-firm inputs, sessions, news
