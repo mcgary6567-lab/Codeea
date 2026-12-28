@@ -31,6 +31,7 @@ LINKS = {
     'cheap-solo-ads': ['solo-ads-cost', 'free-solo-ads', 'are-solo-ads-worth-it', 'solo-ads-budget-2027'],
     'udimi-review': ['spot-bad-solo-ad-vendors', 'what-are-solo-ads', 'solo-ads-cost'],
     'solo-ads-marketplace': ['what-are-solo-ads', 'spot-bad-solo-ad-vendors', 'how-to-run-a-solo-ad-campaign'],
+    'how-to-buy-solo-ads': ['what-are-solo-ads', 'how-to-run-a-solo-ad-campaign', 'solo-ads-for-affiliate-beginners', 'cheap-solo-ads', 'solo-ads-marketplace', 'solo-ad-mistakes'],
 }
 
 
